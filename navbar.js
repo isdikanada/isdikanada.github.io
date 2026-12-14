@@ -15,7 +15,7 @@ const SITE_CONFIG = {
     {
       label: "TPA",
       icon: "book-open",
-      url: "tpa-presensi.html",
+      url: "tpa-rekap.html",
       submenus: [
         { label: "Rekap Presensi", url: "tpa-rekap.html" },
         { label: "Capaian Hafalan", url: "tpa-hafalan.html" },
@@ -35,7 +35,7 @@ const SITE_CONFIG = {
     {
       label: "Praktik Al-Islam",
       icon: "clipboard-check",
-      url: "praktik-islam.html",
+      url: "rubrik-praktik-islam.html",
       submenus: [
         { label: "Instrumen Praktik", url: "rubrik-praktik-islam.html" },
         { label: "Nilai Praktik", url: "nilai-praktik.html" },
