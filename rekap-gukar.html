@@ -1,1 +1,2124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REKAPITULASI PRESENSI - SMK MUHAMMADIYAH WONOSARI</title>
 
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (Tambahan untuk Navbar) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- jsPDF & AutoTable untuk Export PDF Profesional -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              950: '#022c22',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --emerald-primary: #064e3b;
+      --emerald-accent: #047857;
+      --morph-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #ecf3ef 0%, #f8fbf9 48%, #e3eee8 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Zorin + iOS 28 Glow Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(85px);
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.55;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -20px) scale(1.06); }
+    }
+
+    /* iOS 28 White Glass Surface + Zorin Crisp Elevation */
+    .ios-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      box-shadow:
+        0 14px 36px -10px rgba(6, 78, 59, 0.08),
+        0 4px 12px -2px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
+      transition: transform 0.35s var(--smooth-ease), box-shadow 0.35s var(--smooth-ease);
+    }
+
+    /* iOS 28 Inputs & Selects */
+    .ios-input {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(6, 78, 59, 0.14);
+      border-radius: 16px;
+      transition: all 0.25s var(--smooth-ease);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .ios-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.10);
+    }
+
+    /* Morphing Tab Switcher */
+    .tab-pill-indicator {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      box-shadow: 0 6px 18px -4px rgba(6, 78, 59, 0.42);
+      transition: left 0.46s var(--morph-ease), width 0.46s var(--morph-ease);
+      z-index: 0;
+    }
+
+    /* Morph Transition for Tab Panels */
+    .morph-panel {
+      transition:
+        opacity 0.42s var(--smooth-ease),
+        transform 0.46s var(--morph-ease),
+        filter 0.38s var(--smooth-ease);
+      transform-origin: top center;
+    }
+
+    .morph-hidden {
+      opacity: 0;
+      transform: scale(0.975) translateY(10px);
+      filter: blur(8px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+
+    .morph-visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+      pointer-events: auto;
+      position: relative;
+      visibility: visible;
+    }
+
+    /* Calendar Accordion Morph */
+    .calendar-morph-wrapper {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition:
+        grid-template-rows 0.45s var(--smooth-ease),
+        opacity 0.38s var(--smooth-ease),
+        transform 0.45s var(--morph-ease),
+        margin 0.38s var(--smooth-ease);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .calendar-morph-wrapper.collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: scale(0.97);
+      margin-bottom: 0 !important;
+      pointer-events: none;
+    }
+
+    .calendar-morph-inner {
+      overflow: hidden;
+    }
+
+    /* Bar Chart Smooth Morph Animation */
+    .bar-fill {
+      transition: height 0.72s var(--morph-ease), background 0.4s ease;
+    }
+
+    /* Button Micro-interaction */
+    .btn-morph {
+      transition: transform 0.25s var(--morph-ease), box-shadow 0.25s var(--smooth-ease), background 0.25s ease;
+    }
+    .btn-morph:hover {
+      transform: translateY(-1.5px);
+    }
+    .btn-morph:active {
+      transform: scale(0.96);
+    }
+
+    /* Eye-catching Row Hover */
+    .rekap-row {
+      transition: background-color 0.22s ease, transform 0.22s ease;
+    }
+    .rekap-row:hover {
+      background-color: rgba(6, 78, 59, 0.045);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(6, 78, 59, 0.04);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(6, 78, 59, 0.22);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(6, 78, 59, 0.38);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-800 selection:text-white">
+
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb w-96 h-96 bg-emerald-200/60 -top-20 -left-20"></div>
+  <div class="ambient-orb w-80 h-80 bg-teal-200/50 top-1/3 -right-16" style="animation-delay: -5s;"></div>
+  <div class="ambient-orb w-96 h-96 bg-emerald-100/70 bottom-0 left-1/3" style="animation-delay: -9s;"></div>
+
+  <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col min-h-screen">
+
+    <!-- HEADER -->
+    <header class="ios-glass px-5 py-4 sm:px-7 sm:py-5 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-700 text-white flex items-center justify-center shadow-lg shadow-emerald-900/25 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-emerald-950 leading-tight">
+            REKAPITULASI PRESENSI GIAT GUKAR
+          </h1>
+          <p class="text-xs sm:text-sm font-semibold tracking-wide text-emerald-800/80 uppercase mt-0.5">
+            SMK MUHAMMADIYAH WONOSARI
+          </p>
+        </div>
+      </div>
+
+      <!-- Tanggal Hari Ini (Kanan, Kecil & Menarik) + Status Sync -->
+      <div class="flex items-center justify-between sm:justify-end gap-2.5 self-start sm:self-center">
+        <div id="sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-900/5 border border-emerald-800/10 text-[11px] font-semibold text-emerald-900">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="sync-text">Memuat data...</span>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-emerald-900/12 shadow-sm text-xs font-semibold text-emerald-950">
+          <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="4" ry="4"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span id="header-today-date">--</span>
+        </div>
+
+        <button onclick="loadSpreadsheetData(true)" title="Segarkan Data Spreadsheet" class="btn-morph p-2 rounded-full bg-white/90 border border-emerald-900/12 text-emerald-900 hover:bg-emerald-900 hover:text-white shadow-sm">
+          <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS (iOS 28 Morphing Pill Dock) -->
+    <div class="flex justify-center mb-5">
+      <div id="tab-dock" class="relative inline-flex items-center p-1.5 rounded-full bg-white/75 backdrop-blur-xl border border-white/90 shadow-md shadow-emerald-950/5">
+        <div id="tab-pill" class="tab-pill-indicator"></div>
+
+        <button id="btn-tab-rekap" onclick="switchTab('rekap')" class="relative z-10 flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-colors duration-300 text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          <span>Rekapitulasi</span>
+        </button>
+
+        <button id="btn-tab-info" onclick="switchTab('info')" class="relative z-10 flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-colors duration-300 text-emerald-950/75 hover:text-emerald-950">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+          <span>Infografis</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="relative flex-1">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: REKAPITULASI                                       -->
+      <!-- ========================================================= -->
+      <section id="panel-rekap" class="morph-panel morph-visible space-y-4">
+
+        <!-- Action Bar: Toggle Kalender & Export PDF -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="toggle-calendar-btn" onclick="toggleCalendar()" class="btn-morph inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/85 hover:bg-white border border-emerald-900/12 text-xs font-bold text-emerald-950 shadow-sm">
+              <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="4" ry="4"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span id="toggle-calendar-label">Sembunyikan Kalender</span>
+            </button>
+
+            <!-- Indikator Filter Aktif -->
+            <div id="active-filter-badge" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-900/10 border border-emerald-800/20 text-xs font-bold text-emerald-900">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span id="active-filter-count">0 Filter Aktif</span>
+            </div>
+          </div>
+
+          <button onclick="exportFilteredPDF()" class="btn-morph inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-900 to-emerald-700 hover:from-emerald-800 hover:to-emerald-600 text-white text-xs font-bold shadow-md shadow-emerald-900/20">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>Export PDF</span>
+          </button>
+        </div>
+
+        <!-- KALENDER COMPACT & HARI LIBUR INDONESIA -->
+        <div id="calendar-wrapper" class="calendar-morph-wrapper">
+          <div class="calendar-morph-inner">
+            <div class="ios-glass p-4 sm:p-5">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+                <!-- Kalender Ukuran Lebih Kecil (7 kolom) -->
+                <div class="lg:col-span-7 bg-white/65 rounded-2xl p-3.5 border border-white/95 shadow-sm">
+                  <!-- Navigasi Kalender -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="changeCalendarMonth(-1)" title="Bulan Sebelumnya" class="btn-morph p-1.5 rounded-xl bg-white hover:bg-emerald-900 hover:text-white text-emerald-950 border border-emerald-900/10 shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                      </button>
+
+                      <select id="cal-month-select" onchange="jumpCalendarMonthYear()" class="ios-input px-2.5 py-1.5 text-xs font-bold text-emerald-950 cursor-pointer">
+                        <option value="0">Januari</option>
+                        <option value="1">Februari</option>
+                        <option value="2">Maret</option>
+                        <option value="3">April</option>
+                        <option value="4">Mei</option>
+                        <option value="5">Juni</option>
+                        <option value="6">Juli</option>
+                        <option value="7">Agustus</option>
+                        <option value="8">September</option>
+                        <option value="9">Oktober</option>
+                        <option value="10">November</option>
+                        <option value="11">Desember</option>
+                      </select>
+
+                      <!-- Fitur Lompat ke Tahun -->
+                      <select id="cal-year-select" onchange="jumpCalendarMonthYear()" title="Lompat ke Tahun" class="ios-input px-2.5 py-1.5 text-xs font-bold text-emerald-950 cursor-pointer"></select>
+
+                      <button onclick="changeCalendarMonth(1)" title="Bulan Berikutnya" class="btn-morph p-1.5 rounded-xl bg-white hover:bg-emerald-900 hover:text-white text-emerald-950 border border-emerald-900/10 shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <button onclick="jumpToToday()" class="btn-morph px-3 py-1.5 rounded-xl bg-emerald-900 text-white hover:bg-emerald-800 text-[11px] font-bold shadow-xs">
+                      Hari Ini
+                    </button>
+                  </div>
+
+                  <!-- Header Nama Hari Singkat -->
+                  <div class="grid grid-cols-7 gap-1 text-center mb-1.5">
+                    <div class="text-[11px] font-extrabold text-rose-600 py-1">Aha</div>
+                    <div class="text-[11px] font-bold text-slate-600 py-1">Sen</div>
+                    <div class="text-[11px] font-bold text-slate-600 py-1">Sel</div>
+                    <div class="text-[11px] font-bold text-slate-600 py-1">Rab</div>
+                    <div class="text-[11px] font-bold text-slate-600 py-1">Kam</div>
+                    <div class="text-[11px] font-bold text-emerald-800 py-1">Jum</div>
+                    <div class="text-[11px] font-bold text-slate-600 py-1">Sab</div>
+                  </div>
+
+                  <!-- Grid Tanggal -->
+                  <div id="calendar-days-grid" class="grid grid-cols-7 gap-1"></div>
+
+                  <!-- Legenda Kalender -->
+                  <div class="flex flex-wrap items-center gap-3 mt-3 pt-2.5 border-t border-slate-200/70 text-[10px] font-semibold text-slate-600">
+                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Libur / Tanggal Merah</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Ada Data Presensi</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-md bg-emerald-900"></span> Filter Tanggal Dipilih</span>
+                  </div>
+                </div>
+
+                <!-- Panel Info Hari Libur Indonesia Bulan Ini (5 kolom) -->
+                <div class="lg:col-span-5 bg-white/65 rounded-2xl p-3.5 border border-white/95 shadow-sm flex flex-col justify-between h-full">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs font-extrabold text-emerald-950 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        Hari Libur Nasional &amp; Cuti Bersama
+                      </span>
+                      <span id="holiday-month-label" class="text-[11px] font-bold text-emerald-800 bg-emerald-900/8 px-2.5 py-0.5 rounded-full"></span>
+                    </div>
+                    <div id="holiday-list-container" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
+                  </div>
+                  <p class="text-[10px] text-slate-500 mt-3 pt-2 border-t border-slate-200/60">
+                    Klik tanggal pada kalender untuk memfilter data presensi pada tanggal tersebut. Klik kembali untuk membatalkan.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILTER PENCARIAN & DROPDOWN -->
+        <div class="ios-glass p-4 sm:p-5 space-y-3.5">
+          <!-- Baris 1: Pencarian Cepat + Tombol Reset -->
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-emerald-800/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                id="rekap-search-input"
+                oninput="applyRekapFilters()"
+                placeholder="Pencarian cepat (Nama, Giat, Kehadiran, Tanggal, Jam, Keterangan)..."
+                class="ios-input w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400"
+              />
+            </div>
+
+            <button onclick="resetRekapFilters()" class="btn-morph inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200/90 text-xs font-bold shadow-xs shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              <span>Reset Filter</span>
+            </button>
+          </div>
+
+          <!-- Baris 2: 5 Dropdown Filter -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-950/70 mb-1 ml-1">Nama Guru / Karyawan</label>
+              <select id="filter-rekap-nama" onchange="applyRekapFilters()" class="ios-input w-full px-3 py-2 text-xs font-semibold text-slate-800 cursor-pointer">
+                <option value="">Semua Nama</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-950/70 mb-1 ml-1">Jenis Giat</label>
+              <select id="filter-rekap-giat" onchange="applyRekapFilters()" class="ios-input w-full px-3 py-2 text-xs font-semibold text-slate-800 cursor-pointer">
+                <option value="">Semua Giat</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-950/70 mb-1 ml-1">Status Kehadiran</label>
+              <select id="filter-rekap-status" onchange="applyRekapFilters()" class="ios-input w-full px-3 py-2 text-xs font-semibold text-slate-800 cursor-pointer">
+                <option value="">Semua Status</option>
+                <option value="Hadir">Hadir</option>
+                <option value="Izin">Izin</option>
+                <option value="Sakit">Sakit</option>
+                <option value="Dinas Luar">Dinas Luar</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-950/70 mb-1 ml-1">Hari Kehadiran</label>
+              <select id="filter-rekap-hari" onchange="applyRekapFilters()" class="ios-input w-full px-3 py-2 text-xs font-semibold text-slate-800 cursor-pointer">
+                <option value="">Semua Hari</option>
+                <option value="0">Ahad</option>
+                <option value="1">Senin</option>
+                <option value="2">Selasa</option>
+                <option value="3">Rabu</option>
+                <option value="4">Kamis</option>
+                <option value="5">Jumat</option>
+                <option value="6">Sabtu</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-950/70 mb-1 ml-1">Bulan Kehadiran</label>
+              <select id="filter-rekap-bulan" onchange="applyRekapFilters()" class="ios-input w-full px-3 py-2 text-xs font-semibold text-slate-800 cursor-pointer">
+                <option value="">Semua Bulan</option>
+                <option value="0">Januari</option>
+                <option value="1">Februari</option>
+                <option value="2">Maret</option>
+                <option value="3">April</option>
+                <option value="4">Mei</option>
+                <option value="5">Juni</option>
+                <option value="6">Juli</option>
+                <option value="7">Agustus</option>
+                <option value="8">September</option>
+                <option value="9">Oktober</option>
+                <option value="10">November</option>
+                <option value="11">Desember</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Pills Indikator Filter Aktif -->
+          <div id="active-filter-pills" class="hidden flex-wrap items-center gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- TABEL DATA EYE-CATCHING & PAGINATION LENGKAP -->
+        <div class="ios-glass overflow-hidden">
+          <!-- Top Pagination & Page Size Control -->
+          <div class="px-4 sm:px-6 py-3.5 border-b border-emerald-950/8 flex flex-wrap items-center justify-between gap-3 bg-white/55">
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+              <span>Tampilkan</span>
+              <select id="page-size-select" onchange="changePageSize()" class="ios-input px-2.5 py-1 text-xs font-bold text-emerald-950 cursor-pointer">
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="all">Semua</option>
+              </select>
+              <span>data</span>
+            </div>
+
+            <div id="pagination-info-top" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/5 text-xs font-bold text-emerald-950/85">
+              Menampilkan 0 - 0 dari 0 data
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white text-[11px] sm:text-xs uppercase tracking-wider shadow-xs">
+                  <th class="py-3.5 px-4 font-extrabold w-16 text-center">No</th>
+                  <th onclick="sortRekapTable('nama')" class="py-3.5 px-4 font-extrabold cursor-pointer select-none hover:bg-white/10 transition-colors">
+                    <div class="inline-flex items-center gap-1.5">
+                      <span>Nama</span>
+                      <span id="sort-icon-nama" class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-white/10 text-emerald-200 text-[11px]">⇅</span>
+                    </div>
+                  </th>
+                  <th onclick="sortRekapTable('giat')" class="py-3.5 px-4 font-extrabold cursor-pointer select-none hover:bg-white/10 transition-colors">
+                    <div class="inline-flex items-center gap-1.5">
+                      <span>Giat</span>
+                      <span id="sort-icon-giat" class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-white/10 text-emerald-200 text-[11px]">⇅</span>
+                    </div>
+                  </th>
+                  <th class="py-3.5 px-4 font-extrabold">Kehadiran</th>
+                  <th onclick="sortRekapTable('waktu')" class="py-3.5 px-4 font-extrabold cursor-pointer select-none hover:bg-white/10 transition-colors">
+                    <div class="inline-flex items-center gap-1.5">
+                      <span>Waktu</span>
+                      <span id="sort-icon-waktu" class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-white/10 text-emerald-200 text-[11px]">⇅</span>
+                    </div>
+                  </th>
+                  <th class="py-3.5 px-4 font-extrabold">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="rekap-table-body" class="divide-y divide-emerald-950/7 text-xs sm:text-sm bg-white/30">
+                <tr>
+                  <td colspan="6" class="py-12 text-center text-slate-500 font-medium">
+                    Menghubungkan ke database...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Bottom Complete Pagination -->
+          <div class="px-4 sm:px-6 py-3.5 border-t border-emerald-950/8 bg-white/55 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="pagination-info-bottom" class="text-xs font-semibold text-slate-600">
+              Menampilkan 0 - 0 dari 0 data
+            </div>
+
+            <div id="pagination-controls" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: INFOGRAFIS                                         -->
+      <!-- ========================================================= -->
+      <section id="panel-info" class="morph-panel morph-hidden space-y-5">
+
+        <!-- 5 KARTU STATISTIK EYE-CATCHING -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <!-- 1. Total Presensi -->
+          <div class="relative overflow-hidden rounded-[24px] p-5 text-white bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 shadow-lg shadow-emerald-950/15 border border-white/20">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/85">Total Presensi</p>
+                <h3 id="stat-total" class="text-3xl font-extrabold mt-1.5 tracking-tight">0</h3>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+            </div>
+            <p class="text-[11px] text-emerald-100/75 mt-3 font-medium">Seluruh catatan presensi</p>
+          </div>
+
+          <!-- 2. Hadir -->
+          <div class="relative overflow-hidden rounded-[24px] p-5 text-white bg-gradient-to-br from-emerald-600 via-emerald-500 to-green-500 shadow-lg shadow-emerald-600/20 border border-white/25">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-50">Hadir</p>
+                <h3 id="stat-hadir" class="text-3xl font-extrabold mt-1.5 tracking-tight">0</h3>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+            </div>
+            <p class="text-[11px] text-emerald-50/85 mt-3 font-medium">Guru &amp; karyawan hadir</p>
+          </div>
+
+          <!-- 3. Izin -->
+          <div class="relative overflow-hidden rounded-[24px] p-5 text-white bg-gradient-to-br from-sky-600 via-blue-600 to-cyan-500 shadow-lg shadow-blue-600/20 border border-white/25">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-sky-50">Izin</p>
+                <h3 id="stat-izin" class="text-3xl font-extrabold mt-1.5 tracking-tight">0</h3>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+            </div>
+            <p class="text-[11px] text-sky-50/85 mt-3 font-medium">Keterangan izin resmi</p>
+          </div>
+
+          <!-- 4. Sakit -->
+          <div class="relative overflow-hidden rounded-[24px] p-5 text-white bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 shadow-lg shadow-orange-500/20 border border-white/25">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-50">Sakit</p>
+                <h3 id="stat-sakit" class="text-3xl font-extrabold mt-1.5 tracking-tight">0</h3>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-50/85 mt-3 font-medium">Keterangan sakit</p>
+          </div>
+
+          <!-- 5. Dinas Luar -->
+          <div class="relative overflow-hidden rounded-[24px] p-5 text-white bg-gradient-to-br from-indigo-700 via-violet-600 to-purple-600 shadow-lg shadow-indigo-600/20 border border-white/25">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Dinas Luar</p>
+                <h3 id="stat-dinas" class="text-3xl font-extrabold mt-1.5 tracking-tight">0</h3>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+            </div>
+            <p class="text-[11px] text-indigo-100/85 mt-3 font-medium">Tugas kedinasan luar</p>
+          </div>
+        </div>
+
+        <!-- FILTER DROPDOWN INTERAKTIF INFOGRAFIS -->
+        <div class="ios-glass p-4 sm:p-5">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-1">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-950/70 mb-1 ml-1">Nama Guru Karyawan</label>
+                <select id="info-filter-nama" class="ios-input w-full px-3 py-2.5 text-xs font-semibold text-slate-800 cursor-pointer">
+                  <option value="">Semua Guru &amp; Karyawan</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-950/70 mb-1 ml-1">Jenis Giat</label>
+                <select id="info-filter-giat" class="ios-input w-full px-3 py-2.5 text-xs font-semibold text-slate-800 cursor-pointer">
+                  <option value="">Semua Jenis Giat</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-950/70 mb-1 ml-1">Hari</label>
+                <select id="info-filter-hari" class="ios-input w-full px-3 py-2.5 text-xs font-semibold text-slate-800 cursor-pointer">
+                  <option value="">Semua Hari</option>
+                  <option value="0">Ahad</option>
+                  <option value="1">Senin</option>
+                  <option value="2">Selasa</option>
+                  <option value="3">Rabu</option>
+                  <option value="4">Kamis</option>
+                  <option value="5">Jumat</option>
+                  <option value="6">Sabtu</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-950/70 mb-1 ml-1">Bulan</label>
+                <select id="info-filter-bulan" class="ios-input w-full px-3 py-2.5 text-xs font-semibold text-slate-800 cursor-pointer">
+                  <option value="">Semua Bulan</option>
+                  <option value="0">Januari</option>
+                  <option value="1">Februari</option>
+                  <option value="2">Maret</option>
+                  <option value="3">April</option>
+                  <option value="4">Mei</option>
+                  <option value="5">Juni</option>
+                  <option value="6">Juli</option>
+                  <option value="7">Agustus</option>
+                  <option value="8">September</option>
+                  <option value="9">Oktober</option>
+                  <option value="10">November</option>
+                  <option value="11">Desember</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Tombol Kontrol Grafik -->
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="updateInfografisCharts()" class="btn-morph inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-900 to-emerald-700 hover:from-emerald-800 hover:to-emerald-600 text-white text-xs font-bold shadow-md shadow-emerald-900/20">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>Perbarui Grafik</span>
+              </button>
+
+              <button onclick="resetInfografisFilters()" class="btn-morph inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 text-xs font-bold shadow-xs">
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIGA GRAFIK BATANG PERSENTASE KEHADIRAN -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+          <!-- GRAFIK 1: HARIAN -->
+          <div class="ios-glass p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-2xl bg-emerald-900/10 text-emerald-800 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="5"></circle>
+                      <line x1="12" y1="1" x2="12" y2="3"></line>
+                      <line x1="12" y1="21" x2="12" y2="23"></line>
+                      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                      <line x1="1" y1="12" x2="3" y2="12"></line>
+                      <line x1="21" y1="12" x2="23" y2="12"></line>
+                      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-extrabold text-emerald-950">Kehadiran Harian</h4>
+                    <p id="chart-harian-sub" class="text-[11px] font-medium text-slate-500">Hari Ini</p>
+                  </div>
+                </div>
+                <span id="chart-harian-total" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-900/8 text-emerald-900">0 data</span>
+              </div>
+
+              <!-- Persentase Besar di Atas -->
+              <div class="my-3 text-center py-3 rounded-2xl bg-white/60 border border-white/90">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-800/75 block">Persentase Kehadiran</span>
+                <div id="chart-harian-pct" class="text-4xl font-extrabold text-emerald-950 tracking-tight mt-0.5">0%</div>
+              </div>
+            </div>
+
+            <!-- Bar Chart 4 Kategori -->
+            <div id="chart-harian-bars" class="pt-4"></div>
+          </div>
+
+          <!-- GRAFIK 2: BULANAN -->
+          <div class="ios-glass p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-2xl bg-emerald-900/10 text-emerald-800 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <rect x="3" y="4" width="18" height="18" rx="4" ry="4"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-extrabold text-emerald-950">Kehadiran Bulanan</h4>
+                    <p id="chart-bulanan-sub" class="text-[11px] font-medium text-slate-500">Bulan Berjalan</p>
+                  </div>
+                </div>
+                <span id="chart-bulanan-total" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-900/8 text-emerald-900">0 data</span>
+              </div>
+
+              <!-- Persentase Besar di Atas -->
+              <div class="my-3 text-center py-3 rounded-2xl bg-white/60 border border-white/90">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-800/75 block">Persentase Kehadiran</span>
+                <div id="chart-bulanan-pct" class="text-4xl font-extrabold text-emerald-950 tracking-tight mt-0.5">0%</div>
+              </div>
+            </div>
+
+            <!-- Bar Chart 4 Kategori -->
+            <div id="chart-bulanan-bars" class="pt-4"></div>
+          </div>
+
+          <!-- GRAFIK 3: TAHUNAN -->
+          <div class="ios-glass p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-2xl bg-emerald-900/10 text-emerald-800 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-extrabold text-emerald-950">Kehadiran Tahunan</h4>
+                    <p id="chart-tahunan-sub" class="text-[11px] font-medium text-slate-500">Tahun Ini</p>
+                  </div>
+                </div>
+                <span id="chart-tahunan-total" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-900/8 text-emerald-900">0 data</span>
+              </div>
+
+              <!-- Persentase Besar di Atas -->
+              <div class="my-3 text-center py-3 rounded-2xl bg-white/60 border border-white/90">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-800/75 block">Persentase Kehadiran</span>
+                <div id="chart-tahunan-pct" class="text-4xl font-extrabold text-emerald-950 tracking-tight mt-0.5">0%</div>
+              </div>
+            </div>
+
+            <!-- Bar Chart 4 Kategori -->
+            <div id="chart-tahunan-bars" class="pt-4"></div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER SEDERHANA -->
+    <footer class="mt-8 py-4 text-center">
+      <p class="text-xs font-extrabold tracking-widest text-emerald-950/70 uppercase">
+        PORTAL PRESENSI ISMUBA &amp; SDI
+      </p>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="navbar.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI SPREADSHEET & KONSTANTA
+    // =========================================================================
+    const SPREADSHEET_ID = "11o54Ae8z7HpVh5RD4ry6P-N2hKevjdSkq_jSakhMMW8";
+    const SHEET_NAME = "REKAPITULASI_PRESENSI";
+    const PRIORITY_NAME = "Hj. Athun Fathonah Kurniasari, S.Pd.I.";
+
+    const NAMA_BULAN = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    const NAMA_BULAN_SINGKAT = [
+      "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+      "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+    ];
+
+    const NAMA_HARI = [
+      "Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"
+    ];
+
+    // Daftar Hari Libur Nasional & Cuti Bersama Indonesia Aktual
+    const INDONESIAN_HOLIDAYS = {
+      // 2025
+      "2025-01-01": "Tahun Baru 2025 Masehi",
+      "2025-01-27": "Isra Mikraj Nabi Muhammad SAW",
+      "2025-01-28": "Cuti Bersama Tahun Baru Imlek",
+      "2025-01-29": "Tahun Baru Imlek 2576 Kongzili",
+      "2025-03-28": "Cuti Bersama Hari Suci Nyepi",
+      "2025-03-29": "Hari Suci Nyepi Tahun Baru Saka 1947",
+      "2025-03-31": "Hari Raya Idulfitri 1446 Hijriah",
+      "2025-04-01": "Hari Raya Idulfitri 1446 Hijriah",
+      "2025-04-02": "Cuti Bersama Idulfitri 1446 H",
+      "2025-04-03": "Cuti Bersama Idulfitri 1446 H",
+      "2025-04-04": "Cuti Bersama Idulfitri 1446 H",
+      "2025-04-07": "Cuti Bersama Idulfitri 1446 H",
+      "2025-04-18": "Wafat Yesus Kristus",
+      "2025-04-20": "Kebangkitan Yesus Kristus (Paskah)",
+      "2025-05-01": "Hari Buruh Internasional",
+      "2025-05-12": "Hari Raya Waisak 2569 BE",
+      "2025-05-13": "Cuti Bersama Hari Raya Waisak",
+      "2025-05-29": "Kenaikan Yesus Kristus",
+      "2025-05-30": "Cuti Bersama Kenaikan Yesus Kristus",
+      "2025-06-01": "Hari Lahir Pancasila",
+      "2025-06-06": "Hari Raya Iduladha 1446 Hijriah",
+      "2025-06-09": "Cuti Bersama Hari Raya Iduladha",
+      "2025-06-27": "1 Muharam Tahun Baru Islam 1447 H",
+      "2025-08-17": "Hari Kemerdekaan RI ke-80",
+      "2025-09-05": "Maulid Nabi Muhammad SAW",
+      "2025-12-25": "Kelahiran Yesus Kristus (Natal)",
+      "2025-12-26": "Cuti Bersama Kelahiran Yesus Kristus",
+
+      // 2026
+      "2026-01-01": "Tahun Baru 2026 Masehi",
+      "2026-01-16": "Isra Mikraj Nabi Muhammad SAW",
+      "2026-02-16": "Cuti Bersama Tahun Baru Imlek",
+      "2026-02-17": "Tahun Baru Imlek 2577 Kongzili",
+      "2026-03-18": "Cuti Bersama Hari Suci Nyepi",
+      "2026-03-19": "Hari Suci Nyepi Tahun Baru Saka 1948",
+      "2026-03-20": "Cuti Bersama Idulfitri 1447 H",
+      "2026-03-21": "Hari Raya Idulfitri 1447 Hijriah",
+      "2026-03-22": "Hari Raya Idulfitri 1447 Hijriah",
+      "2026-03-23": "Cuti Bersama Idulfitri 1447 H",
+      "2026-03-24": "Cuti Bersama Idulfitri 1447 H",
+      "2026-04-03": "Wafat Yesus Kristus",
+      "2026-04-05": "Kebangkitan Yesus Kristus (Paskah)",
+      "2026-05-01": "Hari Buruh Internasional",
+      "2026-05-14": "Kenaikan Yesus Kristus",
+      "2026-05-15": "Cuti Bersama Kenaikan Yesus Kristus",
+      "2026-05-27": "Hari Raya Iduladha 1447 Hijriah",
+      "2026-05-28": "Cuti Bersama Hari Raya Iduladha",
+      "2026-05-31": "Hari Raya Waisak 2570 BE",
+      "2026-06-01": "Hari Lahir Pancasila",
+      "2026-06-16": "1 Muharam Tahun Baru Islam 1448 H",
+      "2026-08-17": "Hari Kemerdekaan RI ke-81",
+      "2026-08-25": "Maulid Nabi Muhammad SAW",
+      "2026-12-24": "Cuti Bersama Kelahiran Yesus Kristus",
+      "2026-12-25": "Kelahiran Yesus Kristus (Natal)",
+
+      // 2027
+      "2027-01-01": "Tahun Baru 2027 Masehi",
+      "2027-01-05": "Isra Mikraj Nabi Muhammad SAW",
+      "2027-02-06": "Tahun Baru Imlek 2578 Kongzili",
+      "2027-03-09": "Hari Suci Nyepi Tahun Baru Saka 1949",
+      "2027-03-10": "Hari Raya Idulfitri 1448 Hijriah",
+      "2027-03-11": "Hari Raya Idulfitri 1448 Hijriah",
+      "2027-03-26": "Wafat Yesus Kristus",
+      "2027-05-01": "Hari Buruh Internasional",
+      "2027-05-06": "Kenaikan Yesus Kristus",
+      "2027-05-17": "Hari Raya Iduladha 1448 Hijriah",
+      "2027-05-20": "Hari Raya Waisak 2571 BE",
+      "2027-06-01": "Hari Lahir Pancasila",
+      "2027-06-06": "1 Muharam Tahun Baru Islam 1449 H",
+      "2027-08-15": "Maulid Nabi Muhammad SAW",
+      "2027-08-17": "Hari Kemerdekaan RI ke-82",
+      "2027-12-25": "Kelahiran Yesus Kristus (Natal)"
+    };
+
+    const FIXED_ANNUAL_HOLIDAYS = {
+      "01-01": "Tahun Baru Masehi",
+      "05-01": "Hari Buruh Internasional",
+      "06-01": "Hari Lahir Pancasila",
+      "08-17": "Hari Kemerdekaan Republik Indonesia",
+      "12-25": "Hari Raya Natal"
+    };
+
+    // =========================================================================
+    // 2. STATE APLIKASI
+    // =========================================================================
+    let allPresensiData = [];
+    let filteredRekapData = [];
+    let currentTab = "rekap";
+
+    // State Kalender
+    const today = new Date();
+    let calYear = today.getFullYear();
+    let calMonth = today.getMonth();
+    let selectedCalendarISO = "";
+    let isCalendarVisible = true;
+
+    // State Sorting & Pagination Rekap
+    let sortField = "";
+    let sortDirection = "asc";
+    let currentPage = 1;
+    let pageSize = 10;
+
+    // =========================================================================
+    // 3. INISIALISASI HALAMAN
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderHeaderToday();
+      initYearDropdown();
+      renderCalendar();
+      initEmptyCharts();
+      updateTabPillPosition();
+      window.addEventListener("resize", updateTabPillPosition);
+
+      // Ambil data live dari Google Spreadsheet
+      loadSpreadsheetData(false);
+    });
+
+    function renderHeaderToday() {
+      const now = new Date();
+      const dayName = NAMA_HARI[now.getDay()].split(" / ")[0];
+      const text = `${dayName}, ${now.getDate()} ${NAMA_BULAN[now.getMonth()]} ${now.getFullYear()}`;
+      document.getElementById("header-today-date").textContent = text;
+    }
+
+    function toISODateString(dateObj) {
+      if (!dateObj || isNaN(dateObj.getTime())) return "";
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getHolidayName(isoDate, dayOfWeek) {
+      if (INDONESIAN_HOLIDAYS[isoDate]) return INDONESIAN_HOLIDAYS[isoDate];
+      const mmdd = isoDate.slice(5);
+      if (FIXED_ANNUAL_HOLIDAYS[mmdd]) return FIXED_ANNUAL_HOLIDAYS[mmdd];
+      if (dayOfWeek === 0) return "Libur Akhir Pekan (Ahad)";
+      return null;
+    }
+
+    // =========================================================================
+    // 4. NAVIGASI TAB & ANIMASI MORPH
+    // =========================================================================
+    function switchTab(tabName) {
+      if (currentTab === tabName) return;
+      currentTab = tabName;
+
+      const panelRekap = document.getElementById("panel-rekap");
+      const panelInfo = document.getElementById("panel-info");
+      const btnRekap = document.getElementById("btn-tab-rekap");
+      const btnInfo = document.getElementById("btn-tab-info");
+
+      if (tabName === "rekap") {
+        panelRekap.classList.remove("morph-hidden");
+        panelRekap.classList.add("morph-visible");
+        panelInfo.classList.remove("morph-visible");
+        panelInfo.classList.add("morph-hidden");
+
+        btnRekap.classList.remove("text-emerald-950/75", "hover:text-emerald-950");
+        btnRekap.classList.add("text-white");
+        btnInfo.classList.remove("text-white");
+        btnInfo.classList.add("text-emerald-950/75", "hover:text-emerald-950");
+      } else {
+        panelInfo.classList.remove("morph-hidden");
+        panelInfo.classList.add("morph-visible");
+        panelRekap.classList.remove("morph-visible");
+        panelRekap.classList.add("morph-hidden");
+
+        btnInfo.classList.remove("text-emerald-950/75", "hover:text-emerald-950");
+        btnInfo.classList.add("text-white");
+        btnRekap.classList.remove("text-white");
+        btnRekap.classList.add("text-emerald-950/75", "hover:text-emerald-950");
+
+        updateInfografisCharts();
+      }
+
+      updateTabPillPosition();
+    }
+
+    function updateTabPillPosition() {
+      const pill = document.getElementById("tab-pill");
+      const activeBtn = currentTab === "rekap"
+        ? document.getElementById("btn-tab-rekap")
+        : document.getElementById("btn-tab-info");
+
+      if (pill && activeBtn) {
+        pill.style.left = `${activeBtn.offsetLeft}px`;
+        pill.style.width = `${activeBtn.offsetWidth}px`;
+      }
+    }
+
+    // =========================================================================
+    // 5. PENGAMBILAN DATA LIVE DARI GOOGLE SPREADSHEET (BARIS KE-4 DST)
+    // =========================================================================
+    function loadSpreadsheetData(isManualRefresh = false) {
+      const syncDot = document.getElementById("sync-dot");
+      const syncText = document.getElementById("sync-text");
+      const refreshIcon = document.getElementById("refresh-icon");
+
+      syncDot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
+      syncText.textContent = "Menyinkronkan...";
+      if (isManualRefresh) refreshIcon.classList.add("animate-spin");
+
+      const oldScript = document.getElementById("gviz-jsonp-script");
+      if (oldScript) oldScript.remove();
+
+      window.handleGoogleSheetResponse = function(response) {
+        if (isManualRefresh) refreshIcon.classList.remove("animate-spin");
+
+        if (!response || response.status === "error" || !response.table) {
+          syncDot.className = "w-2 h-2 rounded-full bg-rose-500";
+          syncText.textContent = "Gagal terhubung";
+          renderEmptyTableState("Gagal memuat data dari alam semesta. Pastikan akses sheet diatur ke publik (Siapa saja yang memiliki link dapat melihat).");
+          return;
+        }
+
+        const rows = response.table.rows || [];
+        const parsed = [];
+
+        rows.forEach((row, idx) => {
+          const cells = row.c || [];
+          const idVal = getCellText(cells[0]);
+          const namaVal = getCellText(cells[1]);
+          const giatVal = getCellText(cells[2]);
+          const statusVal = getCellText(cells[3]);
+          const ketVal = getCellText(cells[4]);
+          const jamCell = cells[5];
+          const tanggalCell = cells[6];
+          const timestampCell = cells[7];
+          const lokasiVal = getCellText(cells[8]);
+
+          if (!namaVal && !giatVal && !statusVal) return;
+
+          const parsedDate = parseSheetDate(tanggalCell) || parseSheetDate(timestampCell);
+          const waktuDateDisplay = formatDateDisplay(tanggalCell, parsedDate);
+          const timeInfo = parseSheetTime(jamCell, tanggalCell, timestampCell);
+
+          let sortTimestamp = 0;
+          if (parsedDate && !isNaN(parsedDate.getTime())) {
+            const fullDt = new Date(
+              parsedDate.getFullYear(),
+              parsedDate.getMonth(),
+              parsedDate.getDate(),
+              timeInfo.hours,
+              timeInfo.minutes,
+              timeInfo.seconds
+            );
+            sortTimestamp = fullDt.getTime();
+          }
+
+          parsed.push({
+            rowNumber: idx + 4,
+            id: idVal,
+            nama: namaVal,
+            giat: giatVal,
+            status: statusVal,
+            statusCategory: normalizeStatusCategory(statusVal),
+            keterangan: ketVal || "-",
+            tanggalDisplay: waktuDateDisplay,
+            jamDisplay: timeInfo.display,
+            waktuCombined: timeInfo.display ? `${waktuDateDisplay} • ${timeInfo.display}` : waktuDateDisplay,
+            dateObj: parsedDate,
+            sortTimestamp: sortTimestamp,
+            isoDate: parsedDate ? toISODateString(parsedDate) : "",
+            dayOfWeek: parsedDate ? parsedDate.getDay() : null,
+            monthIndex: parsedDate ? parsedDate.getMonth() : null,
+            year: parsedDate ? parsedDate.getFullYear() : null,
+            lokasi: lokasiVal
+          });
+        });
+
+        allPresensiData = parsed;
+        syncDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        syncText.textContent = `${allPresensiData.length} Data Terhubung`;
+
+        populateAllDropdowns();
+        renderCalendar();
+        applyRekapFilters();
+        updateInfografisCharts();
+      };
+
+      const queryUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&headers=3&tqx=out:json;responseHandler:handleGoogleSheetResponse&_=${Date.now()}`;
+
+      const script = document.createElement("script");
+      script.id = "gviz-jsonp-script";
+      script.src = queryUrl;
+      script.onerror = function() {
+        if (isManualRefresh) refreshIcon.classList.remove("animate-spin");
+        syncDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        syncText.textContent = "Koneksi terputus";
+        renderEmptyTableState("Tidak dapat menjangkau database. Periksa koneksi internet Anda.");
+      };
+      document.body.appendChild(script);
+    }
+
+    function getCellText(cell) {
+      if (!cell) return "";
+      if (cell.f !== undefined && cell.f !== null) return String(cell.f).trim();
+      if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
+      return "";
+    }
+
+    function parseSheetDate(cell) {
+      if (!cell) return null;
+
+      if (typeof cell.v === "string" && cell.v.startsWith("Date(")) {
+        const parts = cell.v.replace("Date(", "").replace(")", "").split(",").map(Number);
+        if (parts.length >= 3 && !isNaN(parts[0])) {
+          return new Date(parts[0], parts[1], parts[2]);
+        }
+      }
+
+      const raw = (cell.f || cell.v || "").toString().trim();
+      if (!raw) return null;
+
+      const isoMatch = raw.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+      if (isoMatch) {
+        return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+      }
+
+      const dmyMatch = raw.match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+      if (dmyMatch) {
+        return new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
+      }
+
+      const monthMap = {
+        januari: 0, jan: 0,
+        februari: 1, feb: 1,
+        maret: 2, mar: 2,
+        april: 3, apr: 3,
+        mei: 4,
+        juni: 5, jun: 5,
+        juli: 6, jul: 6,
+        agustus: 7, agu: 7, ags: 7,
+        september: 8, sep: 8,
+        oktober: 9, okt: 9,
+        november: 10, nov: 10,
+        desember: 11, des: 11
+      };
+      const textMatch = raw.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+      if (textMatch && monthMap[textMatch[2]] !== undefined) {
+        return new Date(Number(textMatch[3]), monthMap[textMatch[2]], Number(textMatch[1]));
+      }
+
+      const fallback = new Date(raw);
+      return isNaN(fallback.getTime()) ? null : fallback;
+    }
+
+    function parseSheetTime(jamCell, tanggalCell, timestampCell) {
+      const candidates = [jamCell, tanggalCell, timestampCell];
+
+      for (const cell of candidates) {
+        if (!cell) continue;
+
+        if (typeof cell.v === "string" && cell.v.startsWith("Date(")) {
+          const parts = cell.v.replace("Date(", "").replace(")", "").split(",").map(Number);
+          if (parts.length >= 5 && !isNaN(parts[3]) && !isNaN(parts[4])) {
+            if (cell !== jamCell && parts[3] === 0 && parts[4] === 0 && (parts[5] || 0) === 0) {
+              continue;
+            }
+            const hh = String(parts[3]).padStart(2, "0");
+            const mm = String(parts[4]).padStart(2, "0");
+            const ss = parts[5] || 0;
+            return {
+              display: `${hh}:${mm} WIB`,
+              hours: parts[3],
+              minutes: parts[4],
+              seconds: ss
+            };
+          }
+        }
+
+        const raw = (cell.f || cell.v || "").toString().trim();
+        if (!raw) continue;
+
+        const timeMatch = raw.match(/(?:^|\s|T)(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?/);
+        if (timeMatch) {
+          const h = Number(timeMatch[1]);
+          const m = Number(timeMatch[2]);
+          const s = timeMatch[3] ? Number(timeMatch[3]) : 0;
+          if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
+            if (cell !== jamCell && h === 0 && m === 0 && s === 0) continue;
+            const hh = String(h).padStart(2, "0");
+            const mm = String(m).padStart(2, "0");
+            return {
+              display: `${hh}:${mm} WIB`,
+              hours: h,
+              minutes: m,
+              seconds: s
+            };
+          }
+        }
+      }
+
+      return { display: "", hours: 0, minutes: 0, seconds: 0 };
+    }
+
+    function formatDateDisplay(cell, dateObj) {
+      if (dateObj && !isNaN(dateObj.getTime())) {
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        const m = NAMA_BULAN_SINGKAT[dateObj.getMonth()];
+        const y = dateObj.getFullYear();
+        return `${d} ${m} ${y}`;
+      }
+      return getCellText(cell) || "-";
+    }
+
+    function normalizeStatusCategory(status) {
+      const s = (status || "").toLowerCase().trim();
+      if (s.includes("hadir")) return "Hadir";
+      if (s.includes("izin") || s.includes("ijin")) return "Izin";
+      if (s.includes("sakit")) return "Sakit";
+      if (s.includes("dinas") || s === "dl") return "Dinas Luar";
+      return status || "Lainnya";
+    }
+
+    // =========================================================================
+    // 6. POPULASI DROPDOWN OTOMATIS
+    // =========================================================================
+    function sortNamesWithPriority(namesList) {
+      const unique = [...new Set(namesList.map(n => n.trim()).filter(Boolean))];
+      return unique.sort((a, b) => {
+        const aIsPriority = a.toLowerCase() === PRIORITY_NAME.toLowerCase() || a.toLowerCase().includes("athun fathonah kurniasari");
+        const bIsPriority = b.toLowerCase() === PRIORITY_NAME.toLowerCase() || b.toLowerCase().includes("athun fathonah kurniasari");
+        if (aIsPriority && !bIsPriority) return -1;
+        if (!aIsPriority && bIsPriority) return 1;
+        return a.localeCompare(b, "id", { sensitivity: "base" });
+      });
+    }
+
+    function populateAllDropdowns() {
+      const sortedNames = sortNamesWithPriority(allPresensiData.map(item => item.nama));
+      const uniqueGiats = [...new Set(allPresensiData.map(item => item.giat.trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
+
+      const rekapNamaSel = document.getElementById("filter-rekap-nama");
+      const prevRekapNama = rekapNamaSel.value;
+      rekapNamaSel.innerHTML = `<option value="">Semua Nama</option>`;
+      sortedNames.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        rekapNamaSel.appendChild(opt);
+      });
+      if (sortedNames.includes(prevRekapNama)) rekapNamaSel.value = prevRekapNama;
+
+      const infoNamaSel = document.getElementById("info-filter-nama");
+      const prevInfoNama = infoNamaSel.value;
+      infoNamaSel.innerHTML = `<option value="">Semua Guru & Karyawan</option>`;
+      sortedNames.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        infoNamaSel.appendChild(opt);
+      });
+      if (sortedNames.includes(prevInfoNama)) infoNamaSel.value = prevInfoNama;
+
+      const rekapGiatSel = document.getElementById("filter-rekap-giat");
+      const infoGiatSel = document.getElementById("info-filter-giat");
+      const prevRekapGiat = rekapGiatSel.value;
+      const prevInfoGiat = infoGiatSel.value;
+
+      rekapGiatSel.innerHTML = `<option value="">Semua Giat</option>`;
+      infoGiatSel.innerHTML = `<option value="">Semua Jenis Giat</option>`;
+
+      uniqueGiats.forEach(giat => {
+        const opt1 = document.createElement("option");
+        opt1.value = giat;
+        opt1.textContent = giat;
+        rekapGiatSel.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = giat;
+        opt2.textContent = giat;
+        infoGiatSel.appendChild(opt2);
+      });
+
+      if (uniqueGiats.includes(prevRekapGiat)) rekapGiatSel.value = prevRekapGiat;
+      if (uniqueGiats.includes(prevInfoGiat)) infoGiatSel.value = prevInfoGiat;
+    }
+
+    // =========================================================================
+    // 7. KALENDER INTERAKTIF COMPACT + HARI LIBUR INDONESIA AKTUAL
+    // =========================================================================
+    function initYearDropdown() {
+      const yearSelect = document.getElementById("cal-year-select");
+      const currentY = new Date().getFullYear();
+      yearSelect.innerHTML = "";
+      for (let y = currentY - 4; y <= currentY + 4; y++) {
+        const opt = document.createElement("option");
+        opt.value = y;
+        opt.textContent = y;
+        if (y === calYear) opt.selected = true;
+        yearSelect.appendChild(opt);
+      }
+    }
+
+    function toggleCalendar() {
+      isCalendarVisible = !isCalendarVisible;
+      const wrapper = document.getElementById("calendar-wrapper");
+      const label = document.getElementById("toggle-calendar-label");
+      if (isCalendarVisible) {
+        wrapper.classList.remove("collapsed");
+        label.textContent = "Sembunyikan Kalender";
+      } else {
+        wrapper.classList.add("collapsed");
+        label.textContent = "Tampilkan Kalender";
+      }
+    }
+
+    function changeCalendarMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear--;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear++;
+      }
+      ensureYearInDropdown(calYear);
+      renderCalendar();
+    }
+
+    function jumpCalendarMonthYear() {
+      calMonth = parseInt(document.getElementById("cal-month-select").value, 10);
+      calYear = parseInt(document.getElementById("cal-year-select").value, 10);
+      renderCalendar();
+    }
+
+    function ensureYearInDropdown(year) {
+      const yearSelect = document.getElementById("cal-year-select");
+      if (![...yearSelect.options].some(o => Number(o.value) === year)) {
+        const opt = document.createElement("option");
+        opt.value = year;
+        opt.textContent = year;
+        yearSelect.appendChild(opt);
+      }
+    }
+
+    function jumpToToday() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      ensureYearInDropdown(calYear);
+      selectedCalendarISO = toISODateString(now);
+      renderCalendar();
+      applyRekapFilters();
+    }
+
+    function toggleCalendarDateFilter(isoDate) {
+      if (selectedCalendarISO === isoDate) {
+        selectedCalendarISO = "";
+      } else {
+        selectedCalendarISO = isoDate;
+      }
+      renderCalendar();
+      applyRekapFilters();
+    }
+
+    function renderCalendar() {
+      document.getElementById("cal-month-select").value = calMonth;
+      document.getElementById("cal-year-select").value = calYear;
+      document.getElementById("holiday-month-label").textContent = `${NAMA_BULAN[calMonth]} ${calYear}`;
+
+      const grid = document.getElementById("calendar-days-grid");
+      grid.innerHTML = "";
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayISO = toISODateString(new Date());
+
+      const datesWithData = new Set(allPresensiData.map(d => d.isoDate).filter(Boolean));
+      const monthHolidays = [];
+
+      for (let i = 0; i < firstDay; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "h-8 sm:h-9";
+        grid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateObj = new Date(calYear, calMonth, day);
+        const dayOfWeek = dateObj.getDay();
+        const iso = toISODateString(dateObj);
+        const holidayName = getHolidayName(iso, dayOfWeek);
+        const isNationalHoliday = Boolean(INDONESIAN_HOLIDAYS[iso] || FIXED_ANNUAL_HOLIDAYS[iso.slice(5)]);
+        const isSunday = dayOfWeek === 0;
+        const isRedDate = isNationalHoliday || isSunday;
+        const isSelected = selectedCalendarISO === iso;
+        const isToday = todayISO === iso;
+        const hasData = datesWithData.has(iso);
+
+        if (isNationalHoliday) {
+          monthHolidays.push({
+            day,
+            name: INDONESIAN_HOLIDAYS[iso] || FIXED_ANNUAL_HOLIDAYS[iso.slice(5)],
+            iso
+          });
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => toggleCalendarDateFilter(iso);
+        btn.title = holidayName ? `${day} ${NAMA_BULAN[calMonth]} ${calYear} — ${holidayName}` : `${day} ${NAMA_BULAN[calMonth]} ${calYear}`;
+
+        let baseClasses = "relative h-8 sm:h-9 rounded-xl text-xs font-bold flex flex-col items-center justify-center transition-all duration-200 ";
+        if (isSelected) {
+          baseClasses += "bg-emerald-900 text-white shadow-md shadow-emerald-900/30 scale-105 ";
+        } else if (isToday) {
+          baseClasses += "bg-emerald-100 text-emerald-950 ring-2 ring-emerald-700 ";
+        } else if (isRedDate) {
+          baseClasses += "bg-rose-50/90 text-rose-600 hover:bg-rose-100 ";
+        } else {
+          baseClasses += "bg-white/75 text-slate-700 hover:bg-emerald-50 hover:text-emerald-950 ";
+        }
+
+        btn.className = baseClasses;
+        btn.innerHTML = `
+          <span>${day}</span>
+          ${hasData ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-emerald-300' : 'bg-emerald-600'} mt-0.5"></span>` : ''}
+        `;
+        grid.appendChild(btn);
+      }
+
+      const holidayListEl = document.getElementById("holiday-list-container");
+      if (monthHolidays.length === 0) {
+        holidayListEl.innerHTML = `
+          <div class="text-xs text-slate-500 py-3 px-3 rounded-xl bg-white/60 border border-slate-200/60">
+            Tidak ada hari libur nasional/cuti bersama pada ${NAMA_BULAN[calMonth]} ${calYear} (selain hari Ahad).
+          </div>
+        `;
+      } else {
+        holidayListEl.innerHTML = monthHolidays.map(h => `
+          <button type="button" onclick="toggleCalendarDateFilter('${h.iso}')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-50/75 hover:bg-rose-100/80 border border-rose-200/60 transition-colors">
+            <span class="text-xs font-semibold text-slate-800 line-clamp-1">${h.name}</span>
+            <span class="text-[11px] font-extrabold text-rose-600 shrink-0">${h.day} ${NAMA_BULAN_SINGKAT[calMonth]}</span>
+          </button>
+        `).join("");
+      }
+    }
+
+    // =========================================================================
+    // 8. FILTER PENCARIAN, SORTING & PAGINATION (TAB REKAPITULASI)
+    // =========================================================================
+    function applyRekapFilters() {
+      const searchQuery = document.getElementById("rekap-search-input").value.toLowerCase().trim();
+      const filterNama = document.getElementById("filter-rekap-nama").value;
+      const filterGiat = document.getElementById("filter-rekap-giat").value;
+      const filterStatus = document.getElementById("filter-rekap-status").value;
+      const filterHari = document.getElementById("filter-rekap-hari").value;
+      const filterBulan = document.getElementById("filter-rekap-bulan").value;
+
+      filteredRekapData = allPresensiData.filter(item => {
+        if (selectedCalendarISO && item.isoDate !== selectedCalendarISO) return false;
+        if (filterNama && item.nama !== filterNama) return false;
+        if (filterGiat && item.giat !== filterGiat) return false;
+        if (filterStatus && item.statusCategory !== filterStatus) return false;
+        if (filterHari !== "" && String(item.dayOfWeek) !== filterHari) return false;
+        if (filterBulan !== "" && String(item.monthIndex) !== filterBulan) return false;
+
+        if (searchQuery) {
+          const hay = `${item.nama} ${item.giat} ${item.status} ${item.tanggalDisplay} ${item.jamDisplay} ${item.keterangan}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      if (sortField) {
+        filteredRekapData.sort((a, b) => {
+          let cmp = 0;
+          if (sortField === "nama") {
+            cmp = a.nama.localeCompare(b.nama, "id", { sensitivity: "base" });
+          } else if (sortField === "giat") {
+            cmp = a.giat.localeCompare(b.giat, "id", { sensitivity: "base" });
+          } else if (sortField === "waktu") {
+            cmp = (a.sortTimestamp || 0) - (b.sortTimestamp || 0);
+          }
+          return sortDirection === "asc" ? cmp : -cmp;
+        });
+      }
+
+      updateActiveFilterIndicators({
+        searchQuery,
+        filterNama,
+        filterGiat,
+        filterStatus,
+        filterHari,
+        filterBulan,
+        selectedCalendarISO
+      });
+
+      currentPage = 1;
+      renderRekapTable();
+    }
+
+    function updateActiveFilterIndicators(filters) {
+      const pills = [];
+      if (filters.selectedCalendarISO) {
+        const parts = filters.selectedCalendarISO.split("-");
+        pills.push({ label: `Tanggal: ${Number(parts[2])} ${NAMA_BULAN_SINGKAT[Number(parts[1]) - 1]} ${parts[0]}`, clear: () => { selectedCalendarISO = ""; renderCalendar(); applyRekapFilters(); } });
+      }
+      if (filters.searchQuery) {
+        pills.push({ label: `Cari: "${filters.searchQuery}"`, clear: () => { document.getElementById("rekap-search-input").value = ""; applyRekapFilters(); } });
+      }
+      if (filters.filterNama) {
+        pills.push({ label: `Nama: ${filters.filterNama}`, clear: () => { document.getElementById("filter-rekap-nama").value = ""; applyRekapFilters(); } });
+      }
+      if (filters.filterGiat) {
+        pills.push({ label: `Giat: ${filters.filterGiat}`, clear: () => { document.getElementById("filter-rekap-giat").value = ""; applyRekapFilters(); } });
+      }
+      if (filters.filterStatus) {
+        pills.push({ label: `Status: ${filters.filterStatus}`, clear: () => { document.getElementById("filter-rekap-status").value = ""; applyRekapFilters(); } });
+      }
+      if (filters.filterHari !== "") {
+        pills.push({ label: `Hari: ${NAMA_HARI[Number(filters.filterHari)]}`, clear: () => { document.getElementById("filter-rekap-hari").value = ""; applyRekapFilters(); } });
+      }
+      if (filters.filterBulan !== "") {
+        pills.push({ label: `Bulan: ${NAMA_BULAN[Number(filters.filterBulan)]}`, clear: () => { document.getElementById("filter-rekap-bulan").value = ""; applyRekapFilters(); } });
+      }
+
+      const badge = document.getElementById("active-filter-badge");
+      const countEl = document.getElementById("active-filter-count");
+      const pillsContainer = document.getElementById("active-filter-pills");
+
+      if (pills.length === 0) {
+        badge.classList.add("hidden");
+        pillsContainer.classList.add("hidden");
+        pillsContainer.innerHTML = "";
+        return;
+      }
+
+      badge.classList.remove("hidden");
+      countEl.textContent = `${pills.length} Filter Aktif`;
+      pillsContainer.classList.remove("hidden");
+      pillsContainer.classList.add("flex");
+      pillsContainer.innerHTML = "";
+
+      pills.forEach(p => {
+        const chip = document.createElement("span");
+        chip.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-900 text-white text-[11px] font-semibold shadow-xs";
+        chip.innerHTML = `<span>${escapeHTML(p.label)}</span>`;
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "hover:text-emerald-200 font-bold ml-0.5";
+        closeBtn.textContent = "×";
+        closeBtn.onclick = p.clear;
+        chip.appendChild(closeBtn);
+        pillsContainer.appendChild(chip);
+      });
+    }
+
+    function resetRekapFilters() {
+      document.getElementById("rekap-search-input").value = "";
+      document.getElementById("filter-rekap-nama").value = "";
+      document.getElementById("filter-rekap-giat").value = "";
+      document.getElementById("filter-rekap-status").value = "";
+      document.getElementById("filter-rekap-hari").value = "";
+      document.getElementById("filter-rekap-bulan").value = "";
+      selectedCalendarISO = "";
+      sortField = "";
+      sortDirection = "asc";
+      updateSortIcons();
+      renderCalendar();
+      applyRekapFilters();
+    }
+
+    function sortRekapTable(field) {
+      if (sortField === field) {
+        sortDirection = sortDirection === "asc" ? "desc" : "asc";
+      } else {
+        sortField = field;
+        sortDirection = "asc";
+      }
+      updateSortIcons();
+      applyRekapFilters();
+    }
+
+    function updateSortIcons() {
+      ["nama", "giat", "waktu"].forEach(f => {
+        const icon = document.getElementById(`sort-icon-${f}`);
+        if (sortField === f) {
+          icon.textContent = sortDirection === "asc" ? "↑" : "↓";
+          icon.className = "inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-400/25 text-emerald-200 text-[11px] font-extrabold";
+        } else {
+          icon.textContent = "⇅";
+          icon.className = "inline-flex items-center justify-center w-5 h-5 rounded-md bg-white/10 text-emerald-200/75 text-[11px]";
+        }
+      });
+    }
+
+    function changePageSize() {
+      const val = document.getElementById("page-size-select").value;
+      pageSize = val === "all" ? "all" : parseInt(val, 10);
+      currentPage = 1;
+      renderRekapTable();
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      renderRekapTable();
+    }
+
+    function renderEmptyTableState(message) {
+      const tbody = document.getElementById("rekap-table-body");
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" class="py-12 px-4 text-center text-slate-500 text-xs sm:text-sm font-medium">
+            ${escapeHTML(message)}
+          </td>
+        </tr>
+      `;
+      document.getElementById("pagination-info-top").textContent = "Menampilkan 0 - 0 dari 0 data";
+      document.getElementById("pagination-info-bottom").textContent = "Menampilkan 0 - 0 dari 0 data";
+      document.getElementById("pagination-controls").innerHTML = "";
+    }
+
+    function getInitials(fullName) {
+      const cleaned = (fullName || "").replace(/^(Hj\.|H\.|Drs\.|Dra\.|Ir\.|Prof\.|Dr\.)\s+/i, "").trim();
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "?";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getStatusBadgeHTML(statusText, category) {
+      let badgeStyle = "bg-slate-100 text-slate-700 border-slate-200";
+      let dotColor = "bg-slate-500";
+      if (category === "Hadir") {
+        badgeStyle = "bg-emerald-50/95 text-emerald-800 border-emerald-200/90 shadow-2xs";
+        dotColor = "bg-emerald-500";
+      } else if (category === "Izin") {
+        badgeStyle = "bg-sky-50/95 text-sky-800 border-sky-200/90 shadow-2xs";
+        dotColor = "bg-sky-500";
+      } else if (category === "Sakit") {
+        badgeStyle = "bg-amber-50/95 text-amber-800 border-amber-200/90 shadow-2xs";
+        dotColor = "bg-amber-500";
+      } else if (category === "Dinas Luar") {
+        badgeStyle = "bg-indigo-50/95 text-indigo-800 border-indigo-200/90 shadow-2xs";
+        dotColor = "bg-indigo-500";
+      }
+      return `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border ${badgeStyle} whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+          <span>${escapeHTML(statusText || "-")}</span>
+        </span>
+      `;
+    }
+
+    function renderWaktuCellHTML(tanggalDisplay, jamDisplay) {
+      return `
+        <div class="inline-flex flex-col gap-1 whitespace-nowrap">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
+            <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="4" ry="4"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>${escapeHTML(tanggalDisplay || "-")}</span>
+          </span>
+          ${jamDisplay ? `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-950/6 border border-emerald-900/10 text-[11px] font-bold text-emerald-900 w-fit">
+              <svg class="w-3 h-3 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+              <span>${escapeHTML(jamDisplay)}</span>
+            </span>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderRekapTable() {
+      const totalItems = filteredRekapData.length;
+      if (totalItems === 0) {
+        const emptyMsg = allPresensiData.length === 0
+          ? "Belum ada data presensi."
+          : "Tidak ada data presensi yang sesuai dengan filter pencarian.";
+        renderEmptyTableState(emptyMsg);
+        return;
+      }
+
+      const effectivePageSize = pageSize === "all" ? totalItems : pageSize;
+      const totalPages = Math.max(1, Math.ceil(totalItems / effectivePageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * effectivePageSize;
+      const endIdx = Math.min(startIdx + effectivePageSize, totalItems);
+      const pageSlice = filteredRekapData.slice(startIdx, endIdx);
+
+      const tbody = document.getElementById("rekap-table-body");
+      tbody.innerHTML = pageSlice.map((item, idx) => `
+        <tr class="rekap-row even:bg-emerald-950/[0.016]">
+          <td class="py-3.5 px-4 text-center">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-emerald-950/6 text-emerald-950 font-extrabold text-xs">
+              ${startIdx + idx + 1}
+            </span>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-900 to-emerald-700 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-xs">
+                ${escapeHTML(getInitials(item.nama))}
+              </div>
+              <span class="font-bold text-slate-900 leading-snug">${escapeHTML(item.nama)}</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-xl bg-white/85 border border-emerald-900/12 text-xs font-semibold text-emerald-950 shadow-2xs">
+              ${escapeHTML(item.giat)}
+            </span>
+          </td>
+          <td class="py-3.5 px-4">
+            ${getStatusBadgeHTML(item.status, item.statusCategory)}
+          </td>
+          <td class="py-3.5 px-4">
+            ${renderWaktuCellHTML(item.tanggalDisplay, item.jamDisplay)}
+          </td>
+          <td class="py-3.5 px-4 text-slate-600 text-xs sm:text-[13px] leading-relaxed max-w-xs">
+            ${escapeHTML(item.keterangan)}
+          </td>
+        </tr>
+      `).join("");
+
+      const infoText = `Menampilkan ${startIdx + 1} - ${endIdx} dari ${totalItems} data`;
+      document.getElementById("pagination-info-top").textContent = infoText;
+      document.getElementById("pagination-info-bottom").textContent = infoText;
+
+      renderPaginationControls(totalPages);
+    }
+
+    function renderPaginationControls(totalPages) {
+      const container = document.getElementById("pagination-controls");
+      container.innerHTML = "";
+
+      if (pageSize === "all" || totalPages <= 1) return;
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.onclick = () => goToPage(currentPage - 1);
+      prevBtn.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+        currentPage === 1
+          ? "bg-white/40 text-slate-400 border-slate-200/60 cursor-not-allowed"
+          : "bg-white text-emerald-950 border-emerald-900/15 hover:bg-emerald-900 hover:text-white shadow-xs"
+      }`;
+      prevBtn.textContent = "Previous";
+      container.appendChild(prevBtn);
+
+      const pages = [];
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || (p >= currentPage - 1 && p <= currentPage + 1)) {
+          pages.push(p);
+        } else if (pages[pages.length - 1] !== "...") {
+          pages.push("...");
+        }
+      }
+
+      pages.forEach(p => {
+        if (p === "...") {
+          const span = document.createElement("span");
+          span.className = "px-2 py-1 text-xs font-bold text-slate-400";
+          span.textContent = "...";
+          container.appendChild(span);
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => goToPage(p);
+          btn.className = `w-8 h-8 rounded-xl text-xs font-bold transition-all ${
+            p === currentPage
+              ? "bg-emerald-900 text-white shadow-sm"
+              : "bg-white text-slate-700 border border-slate-200/80 hover:bg-emerald-50 hover:text-emerald-950"
+          }`;
+          btn.textContent = p;
+          container.appendChild(btn);
+        }
+      });
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.onclick = () => goToPage(currentPage + 1);
+      nextBtn.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+        currentPage === totalPages
+          ? "bg-white/40 text-slate-400 border-slate-200/60 cursor-not-allowed"
+          : "bg-white text-emerald-950 border-emerald-900/15 hover:bg-emerald-900 hover:text-white shadow-xs"
+      }`;
+      nextBtn.textContent = "Next";
+      container.appendChild(nextBtn);
+    }
+
+    // =========================================================================
+    // 9. EXPORT PDF PROFESIONAL SESUAI FILTER AKTIF
+    // =========================================================================
+    function exportFilteredPDF() {
+      if (!window.jspdf) {
+        alert("Library PDF sedang dimuat. Silakan coba beberapa saat lagi.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+
+      doc.setFillColor(6, 78, 59);
+      doc.rect(0, 0, 210, 32, "F");
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text("REKAPITULASI PRESENSI", 14, 14);
+
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "normal");
+      doc.text("SMK MUHAMMADIYAH WONOSARI", 14, 21);
+
+      const now = new Date();
+      const printDate = `Dicetak: ${now.getDate()} ${NAMA_BULAN[now.getMonth()]} ${now.getFullYear()}`;
+      doc.setFontSize(8.5);
+      doc.text(printDate, 196, 14, { align: "right" });
+      doc.text(`Total Data: ${filteredRekapData.length}`, 196, 21, { align: "right" });
+
+      const activeFilters = [];
+      if (selectedCalendarISO) activeFilters.push(`Tanggal: ${selectedCalendarISO}`);
+      const fNama = document.getElementById("filter-rekap-nama").value;
+      const fGiat = document.getElementById("filter-rekap-giat").value;
+      const fStatus = document.getElementById("filter-rekap-status").value;
+      const fHari = document.getElementById("filter-rekap-hari").value;
+      const fBulan = document.getElementById("filter-rekap-bulan").value;
+      const fSearch = document.getElementById("rekap-search-input").value.trim();
+
+      if (fNama) activeFilters.push(`Nama: ${fNama}`);
+      if (fGiat) activeFilters.push(`Giat: ${fGiat}`);
+      if (fStatus) activeFilters.push(`Status: ${fStatus}`);
+      if (fHari !== "") activeFilters.push(`Hari: ${NAMA_HARI[Number(fHari)]}`);
+      if (fBulan !== "") activeFilters.push(`Bulan: ${NAMA_BULAN[Number(fBulan)]}`);
+      if (fSearch) activeFilters.push(`Kata Kunci: "${fSearch}"`);
+
+      doc.setTextColor(30, 41, 59);
+      doc.setFontSize(8.5);
+      const filterDesc = activeFilters.length > 0
+        ? `Filter Aktif: ${activeFilters.join(" | ")}`
+        : "Filter Aktif: Semua Data Presensi";
+      const splitFilter = doc.splitTextToSize(filterDesc, 182);
+      doc.text(splitFilter, 14, 39);
+
+      const startY = 39 + (splitFilter.length * 4.5) + 3;
+
+      const tableRows = filteredRekapData.map((item, idx) => [
+        idx + 1,
+        item.nama,
+        item.giat,
+        item.status,
+        item.jamDisplay ? `${item.tanggalDisplay}\n${item.jamDisplay}` : item.tanggalDisplay,
+        item.keterangan
+      ]);
+
+      doc.autoTable({
+        startY: startY,
+        head: [["No", "Nama", "Giat", "Kehadiran", "Waktu", "Keterangan"]],
+        body: tableRows,
+        theme: "grid",
+        styles: {
+          font: "helvetica",
+          fontSize: 8.5,
+          cellPadding: 2.8,
+          textColor: [30, 41, 59],
+          lineColor: [203, 213, 225],
+          lineWidth: 0.2,
+          valign: "middle"
+        },
+        headStyles: {
+          fillColor: [6, 78, 59],
+          textColor: [255, 255, 255],
+          fontStyle: "bold",
+          halign: "left"
+        },
+        columnStyles: {
+          0: { halign: "center", cellWidth: 11 },
+          1: { cellWidth: 46 },
+          2: { cellWidth: 32 },
+          3: { cellWidth: 23, fontStyle: "bold" },
+          4: { cellWidth: 28 },
+          5: { cellWidth: "auto" }
+        },
+        alternateRowStyles: {
+          fillColor: [244, 249, 246]
+        },
+        didDrawPage: function (data) {
+          const pageCount = doc.internal.getNumberOfPages();
+          doc.setFontSize(8);
+          doc.setTextColor(100, 116, 139);
+          doc.text("PORTAL PRESENSI ISMUBA & SDI - SMK MUHAMMADIYAH WONOSARI", 14, 290);
+          doc.text(`Halaman ${data.pageNumber} dari ${pageCount}`, 196, 290, { align: "right" });
+        }
+      });
+
+      doc.save(`Rekapitulasi_Presensi_SMK_Muh_Wonosari_${toISODateString(now)}.pdf`);
+    }
+
+    // =========================================================================
+    // 10. TAB INFOGRAFIS: 5 KARTU STATISTIK & 3 GRAFIK BATANG PERSENTASE
+    // =========================================================================
+    function initEmptyCharts() {
+      const zeroCounts = { Hadir: 0, Izin: 0, Sakit: 0, "Dinas Luar": 0 };
+      renderBarChart("chart-harian", zeroCounts, 0);
+      renderBarChart("chart-bulanan", zeroCounts, 0);
+      renderBarChart("chart-tahunan", zeroCounts, 0);
+    }
+
+    function resetInfografisFilters() {
+      document.getElementById("info-filter-nama").value = "";
+      document.getElementById("info-filter-giat").value = "";
+      document.getElementById("info-filter-hari").value = "";
+      document.getElementById("info-filter-bulan").value = "";
+      updateInfografisCharts();
+    }
+
+    function updateInfografisCharts() {
+      const filterNama = document.getElementById("info-filter-nama").value;
+      const filterGiat = document.getElementById("info-filter-giat").value;
+      const filterHari = document.getElementById("info-filter-hari").value;
+      const filterBulan = document.getElementById("info-filter-bulan").value;
+
+      const statFiltered = allPresensiData.filter(item => {
+        if (filterNama && item.nama !== filterNama) return false;
+        if (filterGiat && item.giat !== filterGiat) return false;
+        if (filterHari !== "" && String(item.dayOfWeek) !== filterHari) return false;
+        if (filterBulan !== "" && String(item.monthIndex) !== filterBulan) return false;
+        return true;
+      });
+
+      const counts = countStatuses(statFiltered);
+      document.getElementById("stat-total").textContent = statFiltered.length;
+      document.getElementById("stat-hadir").textContent = counts.Hadir;
+      document.getElementById("stat-izin").textContent = counts.Izin;
+      document.getElementById("stat-sakit").textContent = counts.Sakit;
+      document.getElementById("stat-dinas").textContent = counts["Dinas Luar"];
+
+      const baseChartData = allPresensiData.filter(item => {
+        if (filterNama && item.nama !== filterNama) return false;
+        if (filterGiat && item.giat !== filterGiat) return false;
+        if (filterHari !== "" && String(item.dayOfWeek) !== filterHari) return false;
+        return true;
+      });
+
+      const now = new Date();
+      const todayISO = toISODateString(now);
+      const targetMonth = filterBulan !== "" ? Number(filterBulan) : now.getMonth();
+      const targetYear = now.getFullYear();
+
+      const harianData = baseChartData.filter(item => item.isoDate === todayISO);
+      document.getElementById("chart-harian-sub").textContent = `${now.getDate()} ${NAMA_BULAN[now.getMonth()]} ${targetYear}`;
+      renderBarChart("chart-harian", countStatuses(harianData), harianData.length);
+
+      const bulananData = baseChartData.filter(item => item.monthIndex === targetMonth && item.year === targetYear);
+      document.getElementById("chart-bulanan-sub").textContent = `${NAMA_BULAN[targetMonth]} ${targetYear}`;
+      renderBarChart("chart-bulanan", countStatuses(bulananData), bulananData.length);
+
+      const tahunanData = baseChartData.filter(item => item.year === targetYear);
+      document.getElementById("chart-tahunan-sub").textContent = `Tahun ${targetYear}`;
+      renderBarChart("chart-tahunan", countStatuses(tahunanData), tahunanData.length);
+    }
+
+    function countStatuses(dataset) {
+      const result = { Hadir: 0, Izin: 0, Sakit: 0, "Dinas Luar": 0 };
+      dataset.forEach(item => {
+        if (result[item.statusCategory] !== undefined) {
+          result[item.statusCategory]++;
+        }
+      });
+      return result;
+    }
+
+    function renderBarChart(prefix, counts, total) {
+      const hadirPct = total > 0 ? ((counts.Hadir / total) * 100).toFixed(1) : "0.0";
+      document.getElementById(`${prefix}-pct`).textContent = `${hadirPct.replace(/\.0$/, "")}%`;
+      document.getElementById(`${prefix}-total`).textContent = `${total} data`;
+
+      const categories = [
+        { key: "Hadir", label: "Hadir", gradient: "from-emerald-800 to-emerald-500", text: "text-emerald-800" },
+        { key: "Izin", label: "Izin", gradient: "from-blue-600 to-sky-400", text: "text-sky-700" },
+        { key: "Sakit", label: "Sakit", gradient: "from-rose-500 to-amber-400", text: "text-amber-700" },
+        { key: "Dinas Luar", label: "Dinas Luar", gradient: "from-indigo-700 to-violet-500", text: "text-indigo-700" }
+      ];
+
+      const barsContainer = document.getElementById(`${prefix}-bars`);
+      barsContainer.innerHTML = `
+        <div class="grid grid-cols-4 gap-2.5 items-end h-44 pt-4 px-1 border-b border-slate-200/80">
+          ${categories.map(cat => {
+            const val = counts[cat.key] || 0;
+            const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+            const visualHeight = total > 0 && val > 0 ? Math.max(pct, 8) : 4;
+            return `
+              <div class="flex flex-col items-center justify-end h-full group">
+                <span class="text-[11px] font-extrabold ${cat.text} mb-1 transition-transform group-hover:-translate-y-0.5">${pct}%</span>
+                <div class="w-full max-w-[42px] h-28 bg-slate-200/55 rounded-t-xl flex items-end overflow-hidden p-0.5">
+                  <div
+                    style="height: ${visualHeight}%"
+                    title="${cat.label}: ${val} (${pct}%)"
+                    class="bar-fill w-full rounded-t-lg bg-gradient-to-t ${cat.gradient} shadow-xs"
+                  ></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <div class="grid grid-cols-4 gap-2.5 text-center mt-2">
+          ${categories.map(cat => {
+            const val = counts[cat.key] || 0;
+            return `
+              <div>
+                <div class="text-[11px] font-bold text-slate-800 leading-tight">${cat.label}</div>
+                <div class="text-[10px] font-semibold text-slate-500">(${val})</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. UTILITAS KEAMANAN HTML
+    // =========================================================================
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
