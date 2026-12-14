@@ -1,19 +1,14 @@
 const SITE_CONFIG = {
   title: "ISMUBA & SDI",
   subtitle: "SMK Muhammadiyah Wonosari",
-  logoUrl: "https://via.placeholder.com/40", // Ganti dengan URL logo atau file logo.png Anda
+  logoUrl: "https://drive.google.com/file/d/10K3CwWYCIgCkohkdJNaFdNFSxTp-ErZ8/view?usp=sharing", // Ganti dengan URL logo atau file logo.png Anda
   menus: [
-    {
-      label: "Beranda",
-      icon: "home",
-      url: "index.html"
-    },
     {
       label: "Giat Gukar",
       icon: "users",
       url: "index.html",
       submenus: [
-        { label: "Presensi Gukar", url: "index.html" },
+        { label: "Presensi Giat", url: "index.html" },
         { label: "Rekapitulasi", url: "giat-gukar-rekap.html" }
       ]
     },
