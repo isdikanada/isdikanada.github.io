@@ -1,7 +1,7 @@
 const SITE_CONFIG = {
   title: "ISMUBA & SDI",
   subtitle: "SMK Muhammadiyah Wonosari",
-  logoUrl: "https://sites.google.com/sitesv-images-rt/APXyLQfb75AO2C2FcGta962yHE2AlfGWMT7n5xOzGHNJd8lmzAKzLGPRxQqe9C-SrWkXswXUHalxOurevv2rikAVQ-wVyRQLZ3NO0qr9McLaT4lSvM8L24qDJOrxBOPCrC0LsR-c1zkaDxTnMy0S1Y1-rqR80T2ZNdWhV2Netzq3oIusfSG6gVB64DW4C8Z7mkI=w16383", // Ganti dengan URL logo atau file logo.png Anda
+  logoUrl: "https://raw.githubusercontent.com/isdikanada/isdikanada.github.io/refs/heads/main/iSDM.png", // Ganti dengan URL logo atau file logo.png Anda
   menus: [
     {
       label: "Giat Gukar",
