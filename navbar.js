@@ -9,7 +9,7 @@ const SITE_CONFIG = {
       url: "index.html",
       submenus: [
         { label: "Presensi Giat", url: "index.html" },
-        { label: "Rekapitulasi", url: "giat-gukar-rekap.html" }
+        { label: "Rekapitulasi", url: "rekap-gukar.html" }
       ]
     },
     {
@@ -17,7 +17,7 @@ const SITE_CONFIG = {
       icon: "book-open",
       url: "tpa-presensi.html",
       submenus: [
-        { label: "Presensi TPA", url: "tpa-presensi.html" },
+        { label: "Rekap Presensi", url: "tpa-rekap.html" },
         { label: "Capaian Hafalan", url: "tpa-hafalan.html" },
         { label: "Wisuda TPA 2027", url: "tpa-wisuda-2027.html" },
         { label: "Wisuda TPA 2026", url: "tpa-wisuda-2026.html" }
@@ -38,6 +38,7 @@ const SITE_CONFIG = {
       url: "praktik-islam.html",
       submenus: [
         { label: "Instrumen Praktik", url: "praktik-islam.html" },
+        { label: "Nilai Praktik", url: "nilai-praktik.html" },
         { label: "Rekapitulasi Nilai", url: "praktik-islam-rekap.html" }
       ]
     },
