@@ -1,1 +1,1411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTAL PRESENSI - SMK MUHAMMADIYAH WONOSARI</title>
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (Tambahan untuk Navbar) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            emeraldDeep: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              950: '#022c22',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #f3f8f5 0%, #e7f2ec 45%, #f5f9f7 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      margin: 0;
+    }
+
+    /* Ambient Mesh Orbs ala Zorin OS + iOS 28 */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(85px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(6, 78, 59, 0.16), transparent 70%);
+      top: -120px;
+      left: -100px;
+    }
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14), transparent 70%);
+      bottom: -140px;
+      right: -110px;
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent 70%);
+      top: 35%;
+      left: 45%;
+      animation-delay: -11s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -22px) scale(1.06); }
+    }
+
+    /* iOS 28 Frosted White Glass + Zorin OS Precision Panel */
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 20px 50px -15px rgba(6, 78, 59, 0.09),
+        0 4px 16px -2px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      transition:
+        transform 0.5s var(--ease-morph),
+        box-shadow 0.5s var(--ease-morph),
+        border-radius 0.5s var(--ease-morph),
+        background 0.4s var(--ease-morph);
+    }
+
+    .glass-surface:hover {
+      box-shadow:
+        0 24px 56px -14px rgba(6, 78, 59, 0.12),
+        0 6px 20px -2px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Mini Glass Stat Badge dengan Smooth Morph Hover */
+    .stat-pill-morph {
+      border-radius: 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition:
+        transform 0.4s var(--ease-spring),
+        border-radius 0.4s var(--ease-morph),
+        box-shadow 0.4s var(--ease-morph);
+    }
+
+    .stat-pill-morph:hover {
+      transform: translateY(-2px);
+      border-radius: 23px;
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Badge Simbol pada Label Formulir */
+    .label-icon-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(6, 78, 59, 0.1);
+      color: #064E3B;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-spring), background-color 0.35s ease;
+    }
+
+    .field-group:focus-within .label-icon-badge {
+      background: #064E3B;
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    /* Smooth MORPH Transitions untuk Input */
+    .morph-input {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid rgba(6, 78, 59, 0.14);
+      border-radius: 20px;
+      transition: all 0.42s var(--ease-morph);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+    }
+
+    .morph-input:focus,
+    .morph-input.is-open {
+      outline: none;
+      background: rgba(255, 255, 255, 0.98);
+      border-color: #064E3B;
+      border-radius: 24px;
+      transform: translateY(-1px);
+      box-shadow:
+        0 10px 24px -6px rgba(6, 78, 59, 0.16),
+        0 0 0 4px rgba(6, 78, 59, 0.09);
+    }
+
+    /* State Terkunci vs Aktif dengan Animasi MORPH */
+    .form-dependent-group {
+      transition:
+        opacity 0.5s var(--ease-morph),
+        transform 0.55s var(--ease-morph),
+        filter 0.5s var(--ease-morph);
+      transform-origin: top center;
+    }
+
+    .form-dependent-group.is-locked {
+      opacity: 0.48;
+      filter: grayscale(0.45);
+      transform: scale(0.985);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .form-dependent-group.is-unlocked {
+      opacity: 1;
+      filter: grayscale(0);
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    /* Tombol Utama Dark Green dengan Morph Hover & Press */
+    .btn-emerald-morph {
+      background: linear-gradient(135deg, #064E3B 0%, #065F46 55%, #047857 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      box-shadow:
+        0 12px 28px -8px rgba(6, 78, 59, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition:
+        transform 0.4s var(--ease-spring),
+        border-radius 0.4s var(--ease-morph),
+        box-shadow 0.4s var(--ease-morph),
+        opacity 0.3s ease;
+    }
+
+    .btn-emerald-morph:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.01);
+      border-radius: 26px;
+      box-shadow:
+        0 18px 34px -8px rgba(6, 78, 59, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-emerald-morph:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+      border-radius: 18px;
+    }
+
+    .btn-emerald-morph:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* AUTHENTIC ANDROID MATERIAL YOU SHAPE-MORPHING LOADER */
+    .android-morph-loader {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #064E3B, #10B981);
+      animation: androidShapeMorph 2.4s var(--ease-morph) infinite;
+      box-shadow: 0 8px 20px -4px rgba(6, 78, 59, 0.32);
+    }
+
+    .android-morph-loader-sm {
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, #064E3B, #10B981);
+      animation: androidShapeMorph 2s var(--ease-morph) infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes androidShapeMorph {
+      0% {
+        border-radius: 50%;
+        transform: rotate(0deg) scale(0.92);
+      }
+      25% {
+        border-radius: 34% 66% 62% 38% / 44% 38% 62% 56%;
+        transform: rotate(90deg) scale(1.05);
+      }
+      50% {
+        border-radius: 26%;
+        transform: rotate(180deg) scale(0.95);
+      }
+      75% {
+        border-radius: 64% 36% 42% 58% / 58% 62% 38% 42%;
+        transform: rotate(270deg) scale(1.05);
+      }
+      100% {
+        border-radius: 50%;
+        transform: rotate(360deg) scale(0.92);
+      }
+    }
+
+    /* MACOS / IOS 28 FLOATING QUOTE NOTIFICATION MODAL */
+    .quote-backdrop {
+      background: rgba(15, 23, 42, 0.24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease-morph);
+    }
+
+    .quote-backdrop.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .quote-macos-window {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(36px) saturate(200%);
+      -webkit-backdrop-filter: blur(36px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 32px;
+      box-shadow:
+        0 32px 80px -16px rgba(6, 78, 59, 0.26),
+        0 12px 30px -8px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      transform: translateY(24px) scale(0.88);
+      opacity: 0;
+      transition:
+        transform 0.55s var(--ease-spring),
+        opacity 0.45s var(--ease-morph),
+        border-radius 0.55s var(--ease-morph);
+    }
+
+    .quote-backdrop.is-visible .quote-macos-window {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* LIVE FEED TICKER (KECEPATAN KONSTAN DARI BAWAH KE ATAS) */
+    .live-feed-viewport {
+      position: relative;
+      height: 350px;
+      overflow: hidden;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+
+    .live-feed-track {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .live-feed-track.is-scrolling {
+      animation-name: scrollBottomToTop;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .live-feed-viewport:hover .live-feed-track.is-scrolling {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollBottomToTop {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, -50%, 0); }
+    }
+
+    /* Custom Scrollbar untuk Dropdown */
+    .glass-dropdown-menu::-webkit-scrollbar {
+      width: 6px;
+    }
+    .glass-dropdown-menu::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .glass-dropdown-menu::-webkit-scrollbar-thumb {
+      background: rgba(6, 78, 59, 0.22);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-900 selection:text-white flex flex-col justify-between">
+
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-8 flex-1 flex flex-col">
+
+    <!-- HEADER HALAMAN: Judul Presensi & Tanggal Hari Ini -->
+    <header class="glass-surface px-5 sm:px-8 py-4 sm:py-5 mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4">
+      <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emeraldDeep-900 to-emeraldDeep-700 flex items-center justify-center text-white shadow-lg shadow-emerald-950/20 flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-emeraldDeep-950 leading-tight">
+            PORTAL PRESENSI GIAT GUKAR
+          </h1>
+          <p class="text-xs sm:text-sm font-semibold text-emeraldDeep-800/80 tracking-wide">
+            SMK MUHAMMADIYAH WONOSARI
+          </p>
+        </div>
+      </div>
+
+      <div class="pl-[58px] sm:pl-0 flex-shrink-0">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/85 border border-emeraldDeep-900/10 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emeraldDeep-700 animate-pulse flex-shrink-0"></span>
+          <span id="headerTodayDate" class="text-[11px] sm:text-xs font-semibold text-emeraldDeep-950 tracking-tight whitespace-nowrap">
+            Memuat tanggal...
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- LOADING OVERLAY AWAL (Android Material You Morphing Loader) -->
+    <div id="initialLoaderCard" class="glass-surface p-10 sm:p-14 mb-6 flex flex-col items-center justify-center text-center">
+      <div class="android-morph-loader mb-5"></div>
+      <p class="text-sm sm:text-base font-bold text-emeraldDeep-950">Sabarr, Menyinkronkan Data</p>
+      <p class="text-xs text-slate-500 mt-1">Mengambil data dari alam semesta...</p>
+    </div>
+
+    <!-- MAIN GRID: FORM INPUT (KIRI) & LIVE FEED (KANAN) -->
+    <main id="mainWorkspace" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-start flex-1">
+
+      <!-- KOLOM KIRI (7 Kolom): FORM INPUT PRESENSI -->
+      <section class="lg:col-span-7 glass-surface p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-emeraldDeep-900/10">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-emeraldDeep-700 bg-emeraldDeep-50 px-3 py-1 rounded-full mb-1.5">
+              Formulir Kehadiran
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Input Data Presensi</h2>
+          </div>
+          <!-- Indikator Status GPS -->
+          <div id="gpsStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 text-[11px] font-semibold text-slate-600 transition-all duration-300">
+            <svg class="w-3.5 h-3.5 text-emeraldDeep-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span id="gpsStatusText">-_-</span>
+          </div>
+        </div>
+
+        <form id="presensiForm" class="space-y-5" novalidate>
+
+          <!-- 1. NAMA* dengan Simbol Pengguna -->
+          <div class="relative field-group" id="namaDropdownWrapper">
+            <label for="namaSearchInput" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emeraldDeep-950 mb-2">
+              <span class="label-icon-badge" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </span>
+              <span>NAMA <span class="text-rose-600">*</span></span>
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="namaSearchInput"
+                autocomplete="off"
+                placeholder="-- Pilih atau Cari Nama --"
+                class="morph-input w-full px-4 py-3.5 pr-11 text-sm font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-normal cursor-pointer"
+              />
+              <input type="hidden" id="selectedNamaValue" required />
+
+              <button
+                type="button"
+                id="namaToggleBtn"
+                aria-label="Buka daftar nama"
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl flex items-center justify-center text-emeraldDeep-900 hover:bg-emeraldDeep-900/10 transition-colors"
+              >
+                <svg id="namaChevronIcon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </button>
+            </div>
+
+            <div
+              id="namaDropdownList"
+              class="glass-dropdown-menu hidden absolute z-40 left-0 right-0 mt-2 max-h-64 overflow-y-auto rounded-2xl bg-white/95 backdrop-blur-2xl border border-emeraldDeep-900/15 shadow-2xl shadow-emerald-950/15 p-1.5"
+            ></div>
+          </div>
+
+          <!-- GROUP INPUT DEPENDENT (NONAKTIF SEBELUM USER MEMILIH NAMA) -->
+          <div id="dependentFieldsGroup" class="form-dependent-group is-locked space-y-5">
+
+            <div id="lockNoticeBanner" class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-emeraldDeep-900/5 border border-emeraldDeep-900/10 text-xs font-medium text-emeraldDeep-900">
+              <svg class="w-4 h-4 flex-shrink-0 text-emeraldDeep-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+              <span>Ketik/ pilih <strong>NAMA</strong> terlebih dahulu untuk mengaktifkan kolom isian di bawah ini.</span>
+            </div>
+
+            <!-- 2. JENIS GIAT* dengan Simbol Kegiatan -->
+            <div class="field-group">
+              <label for="jenisGiatSelect" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emeraldDeep-950 mb-2">
+                <span class="label-icon-badge" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75" />
+                  </svg>
+                </span>
+                <span>JENIS GIAT <span class="text-rose-600">*</span></span>
+              </label>
+              <div class="relative">
+                <select
+                  id="jenisGiatSelect"
+                  disabled
+                  required
+                  class="morph-input w-full appearance-none px-4 py-3.5 pr-10 text-sm font-semibold text-slate-800 disabled:cursor-not-allowed"
+                >
+                  <option value="">-- Pilih Jenis Giat --</option>
+                </select>
+                <div class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-emeraldDeep-900">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grid 2 Kolom untuk STATUS KEHADIRAN* & TANGGAL* -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <!-- 3. STATUS KEHADIRAN* dengan Simbol Status -->
+              <div class="field-group">
+                <label for="statusSelect" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emeraldDeep-950 mb-2">
+                  <span class="label-icon-badge" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </span>
+                  <span>STATUS KEHADIRAN <span class="text-rose-600">*</span></span>
+                </label>
+                <div class="relative">
+                  <select
+                    id="statusSelect"
+                    disabled
+                    required
+                    class="morph-input w-full appearance-none px-4 py-3.5 pr-10 text-sm font-semibold text-slate-800 disabled:cursor-not-allowed"
+                  >
+                    <option value="">-- Pilih Status --</option>
+                  </select>
+                  <div class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-emeraldDeep-900">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. TANGGAL* dengan Simbol Kalender -->
+              <div class="field-group">
+                <label for="tanggalInput" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emeraldDeep-950 mb-2">
+                  <span class="label-icon-badge" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                    </svg>
+                  </span>
+                  <span>TANGGAL <span class="text-rose-600">*</span></span>
+                </label>
+                <input
+                  type="date"
+                  id="tanggalInput"
+                  disabled
+                  required
+                  class="morph-input w-full px-4 py-3.5 text-sm font-semibold text-slate-800 disabled:cursor-not-allowed"
+                />
+              </div>
+            </div>
+
+            <!-- 5. KETERANGAN (Opsional) dengan Simbol Catatan -->
+            <div class="field-group">
+              <label for="keteranganInput" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emeraldDeep-950 mb-2">
+                <span class="label-icon-badge" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                  </svg>
+                </span>
+                <span>KETERANGAN <span class="text-slate-400 font-medium normal-case">(Opsional)</span></span>
+              </label>
+              <textarea
+                id="keteranganInput"
+                rows="2"
+                disabled
+                placeholder="Tambahkan catatan singkat jika diperlukan..."
+                class="morph-input w-full px-4 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400 resize-none disabled:cursor-not-allowed"
+              ></textarea>
+            </div>
+
+            <!-- PERINGATAN DINI JIKA NAMA + JENIS GIAT + TANGGAL HARI INI SUDAH ADA DI LIVE FEED -->
+            <div id="inlineDuplicateWarning" class="hidden flex items-start gap-2.5 px-4 py-3 rounded-2xl bg-amber-50/95 border border-amber-400/40 text-xs font-medium text-amber-900">
+              <svg class="w-4 h-4 flex-shrink-0 text-amber-600 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+              </svg>
+              <span id="inlineDuplicateWarningText">
+                Anda sudah tercatat pada jenis giat dan tanggal ini. Silakan pilih jenis giat lain jika ingin menambah presensi.
+              </span>
+            </div>
+
+            <!-- TOMBOL SIMPAN -->
+            <div class="pt-1">
+              <button
+                type="submit"
+                id="submitBtn"
+                disabled
+                class="btn-emerald-morph w-full py-4 px-6 font-bold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2.5"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>SIMPAN PRESENSI</span>
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </section>
+
+      <!-- KOLOM KANAN (5 Kolom): LIVE FEED (DATA TERBARU HARI INI) -->
+      <aside class="lg:col-span-5 glass-surface p-6 sm:p-8 flex flex-col">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div>
+            <div class="inline-flex items-center gap-2 mb-1">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldDeep-700"></span>
+              </span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-emeraldDeep-950 tracking-tight">
+                Live Feed
+              </h2>
+            </div>
+            <p class="text-xs font-medium text-slate-500">Data Terbaru Hari Ini</p>
+          </div>
+
+          <button
+            type="button"
+            id="refreshFeedBtn"
+            title="Perbarui Live Feed"
+            class="w-9 h-9 rounded-2xl bg-white/80 hover:bg-white border border-emeraldDeep-900/10 flex items-center justify-center text-emeraldDeep-900 transition-all active:scale-90 shadow-sm"
+          >
+            <svg id="refreshFeedIcon" class="w-4 h-4 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- TOTAL DATA (Di bawah tulisan Live Feed) -->
+        <div class="mt-4 mb-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-emeraldDeep-900 to-emeraldDeep-800 text-white flex items-center justify-between shadow-md shadow-emerald-950/15">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-100">
+            Total Data Hari Ini
+          </span>
+          <span id="totalDataCount" class="font-mono text-lg sm:text-xl font-bold px-3 py-0.5 rounded-xl bg-white/15">
+            0
+          </span>
+        </div>
+
+        <!-- 4 BADGE STATUS HARI INI: Hadir, Izin, Sakit, Dinas -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+          <div class="stat-pill-morph px-3 py-2.5 bg-emeraldDeep-50/90 border border-emeraldDeep-700/15 flex flex-col justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emeraldDeep-700 flex-shrink-0"></span>
+              <span class="text-[11px] font-bold text-emeraldDeep-900 tracking-tight truncate">Hadir</span>
+            </div>
+            <span id="countHadir" class="font-mono text-base sm:text-lg font-extrabold text-emeraldDeep-950 mt-1 leading-none">
+              0
+            </span>
+          </div>
+
+          <div class="stat-pill-morph px-3 py-2.5 bg-amber-50/90 border border-amber-500/20 flex flex-col justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0"></span>
+              <span class="text-[11px] font-bold text-amber-900 tracking-tight truncate">Izin</span>
+            </div>
+            <span id="countIzin" class="font-mono text-base sm:text-lg font-extrabold text-amber-950 mt-1 leading-none">
+              0
+            </span>
+          </div>
+
+          <div class="stat-pill-morph px-3 py-2.5 bg-rose-50/90 border border-rose-500/20 flex flex-col justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500 flex-shrink-0"></span>
+              <span class="text-[11px] font-bold text-rose-900 tracking-tight truncate">Sakit</span>
+            </div>
+            <span id="countSakit" class="font-mono text-base sm:text-lg font-extrabold text-rose-950 mt-1 leading-none">
+              0
+            </span>
+          </div>
+
+          <div class="stat-pill-morph px-3 py-2.5 bg-sky-50/90 border border-sky-600/20 flex flex-col justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-600 flex-shrink-0"></span>
+              <span class="text-[11px] font-bold text-sky-900 tracking-tight truncate" title="Dinas Luar">Dinas Luar</span>
+            </div>
+            <span id="countDinas" class="font-mono text-base sm:text-lg font-extrabold text-sky-950 mt-1 leading-none">
+              0
+            </span>
+          </div>
+        </div>
+
+        <!-- CONTAINER ANIMASI BERJALAN DARI BAWAH KE ATAS -->
+        <div id="liveFeedEmptyState" class="hidden py-14 px-4 text-center rounded-3xl bg-white/50 border border-dashed border-emeraldDeep-900/15">
+          <p class="text-sm font-semibold text-slate-600">Belum ada presensi masuk hari ini</p>
+          <p class="text-xs text-slate-400 mt-1">Data yang baru disimpan akan otomatis tampil di sini.</p>
+        </div>
+
+        <div id="liveFeedViewport" class="live-feed-viewport">
+          <div id="liveFeedTrack" class="live-feed-track"></div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- FOOTER SEDERHANA -->
+    <footer class="mt-8 pt-4 text-center">
+      <div class="inline-block px-5 py-2 rounded-full bg-white/60 backdrop-blur-md border border-white/80 shadow-sm">
+        <p class="text-[11px] sm:text-xs font-bold tracking-widest text-emeraldDeep-950/80 uppercase">
+          PORTAL PRESENSI ISMUBA &amp; SDI
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- FLOATING NOTIFICATION MODAL (MACOS + IOS 28 GLASS + RANDOM QUOTE) -->
+  <div id="quoteModalBackdrop" class="quote-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+    <div class="quote-macos-window w-full max-w-lg p-6 sm:p-8 relative overflow-hidden">
+
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div id="saveProgressBadge" class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emeraldDeep-900/10 text-emeraldDeep-950 text-xs font-bold transition-all duration-300">
+          <div id="modalMiniLoader" class="android-morph-loader-sm"></div>
+          <span id="saveProgressText">Menyimpan data presensi...</span>
+        </div>
+
+        <button
+          type="button"
+          id="closeQuoteModalBtn"
+          aria-label="Tutup notifikasi"
+          class="w-9 h-9 rounded-full bg-slate-900/5 hover:bg-rose-500 hover:text-white text-slate-600 flex items-center justify-center transition-all duration-300 active:scale-90"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Kotak Detail Peringatan Duplikasi (Muncul hanya jika data ganda) -->
+      <div id="modalDuplicateNotice" class="hidden mb-4 p-4 rounded-2xl bg-amber-50 border border-amber-400/40 text-xs sm:text-sm font-semibold text-amber-950 leading-relaxed">
+      </div>
+
+      <div class="relative rounded-3xl bg-white/75 border border-white p-6 sm:p-7 shadow-inner">
+        <svg class="w-8 h-8 text-emeraldDeep-800/25 mb-3" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+        </svg>
+
+        <blockquote id="quoteTextDisplay" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed italic">
+          Memuat kutipan...
+        </blockquote>
+
+        <div class="mt-4 pt-3 border-t border-emeraldDeep-900/10 flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep-700">. . .</span>
+          <cite id="quoteAuthorDisplay" class="not-italic text-xs sm:text-sm font-bold text-emeraldDeep-950">
+            —
+          </cite>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button
+          type="button"
+          id="closeQuoteFooterBtn"
+          class="px-6 py-2.5 rounded-2xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs sm:text-sm font-bold tracking-wide shadow-lg shadow-emerald-950/20 transition-all active:scale-95"
+        >
+          Tutup
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="navbar.js"></script>
+
+  <!-- JAVASCRIPT LOGIC ASLI -->
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbza3hiEWCeylnMhRcvv3ARcYDPoe5W3syjFfPlwTYyGdqgRivvcKq0nZvTfQv4kDcQ3fg/exec";
+
+    const appState = {
+      gukarList: [],
+      giatList: [],
+      statusList: [],
+      quotesList: [],
+      liveFeed: [],
+      isDropdownOpen: false
+    };
+
+    const el = {
+      headerTodayDate: document.getElementById("headerTodayDate"),
+      initialLoaderCard: document.getElementById("initialLoaderCard"),
+      mainWorkspace: document.getElementById("mainWorkspace"),
+      namaDropdownWrapper: document.getElementById("namaDropdownWrapper"),
+      namaSearchInput: document.getElementById("namaSearchInput"),
+      selectedNamaValue: document.getElementById("selectedNamaValue"),
+      namaToggleBtn: document.getElementById("namaToggleBtn"),
+      namaChevronIcon: document.getElementById("namaChevronIcon"),
+      namaDropdownList: document.getElementById("namaDropdownList"),
+      dependentFieldsGroup: document.getElementById("dependentFieldsGroup"),
+      lockNoticeBanner: document.getElementById("lockNoticeBanner"),
+      jenisGiatSelect: document.getElementById("jenisGiatSelect"),
+      statusSelect: document.getElementById("statusSelect"),
+      tanggalInput: document.getElementById("tanggalInput"),
+      keteranganInput: document.getElementById("keteranganInput"),
+      inlineDuplicateWarning: document.getElementById("inlineDuplicateWarning"),
+      inlineDuplicateWarningText: document.getElementById("inlineDuplicateWarningText"),
+      submitBtn: document.getElementById("submitBtn"),
+      presensiForm: document.getElementById("presensiForm"),
+      gpsStatusBadge: document.getElementById("gpsStatusBadge"),
+      gpsStatusText: document.getElementById("gpsStatusText"),
+      totalDataCount: document.getElementById("totalDataCount"),
+      countHadir: document.getElementById("countHadir"),
+      countIzin: document.getElementById("countIzin"),
+      countSakit: document.getElementById("countSakit"),
+      countDinas: document.getElementById("countDinas"),
+      liveFeedEmptyState: document.getElementById("liveFeedEmptyState"),
+      liveFeedViewport: document.getElementById("liveFeedViewport"),
+      liveFeedTrack: document.getElementById("liveFeedTrack"),
+      refreshFeedBtn: document.getElementById("refreshFeedBtn"),
+      refreshFeedIcon: document.getElementById("refreshFeedIcon"),
+      quoteModalBackdrop: document.getElementById("quoteModalBackdrop"),
+      saveProgressBadge: document.getElementById("saveProgressBadge"),
+      modalMiniLoader: document.getElementById("modalMiniLoader"),
+      saveProgressText: document.getElementById("saveProgressText"),
+      modalDuplicateNotice: document.getElementById("modalDuplicateNotice"),
+      quoteTextDisplay: document.getElementById("quoteTextDisplay"),
+      quoteAuthorDisplay: document.getElementById("quoteAuthorDisplay"),
+      closeQuoteModalBtn: document.getElementById("closeQuoteModalBtn"),
+      closeQuoteFooterBtn: document.getElementById("closeQuoteFooterBtn")
+    };
+
+    function sortGukarList(list) {
+      const priorityPattern = /^hj\.?\s*athun\s*fathonah\s*kurniasari/i;
+      const priorityNames = [];
+      const regularNames = [];
+
+      (list || []).forEach(item => {
+        const cleanName = String(item || "").trim();
+        if (!cleanName) return;
+        if (priorityPattern.test(cleanName)) {
+          priorityNames.push(cleanName);
+        } else {
+          regularNames.push(cleanName);
+        }
+      });
+
+      regularNames.sort((a, b) => a.localeCompare(b, "id", { sensitivity: "base" }));
+      return [...priorityNames, ...regularNames];
+    }
+
+    function getTodayDMYString() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function formatYMDtoDMY(ymd) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
+        const [y, m, d] = ymd.split("-");
+        return `${d}/${m}/${y}`;
+      }
+      return ymd;
+    }
+
+    function initHeaderDate() {
+      const now = new Date();
+      el.headerTodayDate.textContent = new Intl.DateTimeFormat("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(now);
+
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      el.tanggalInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    async function apiGet(action = "init") {
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("PASTE_URL")) {
+        throw new Error("URL Web App Google Apps Script belum diisi.");
+      }
+      const response = await fetch(`${GAS_WEB_APP_URL}?action=${encodeURIComponent(action)}`, {
+        method: "GET",
+        redirect: "follow"
+      });
+      if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+      return await response.json();
+    }
+
+    async function apiPost(payload) {
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("PASTE_URL")) {
+        throw new Error("URL Web App Google Apps Script belum diisi.");
+      }
+      const response = await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+      return await response.json();
+    }
+
+    function filterStrictlyToday(records) {
+      const todayDMY = getTodayDMYString();
+      return (Array.isArray(records) ? records : []).filter(item => {
+        if (!item) return false;
+        if (item.tanggal && String(item.tanggal).trim() !== todayDMY) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    async function loadSpreadsheetData() {
+      try {
+        const res = await apiGet("init");
+        if (!res || !res.success) {
+          throw new Error(res && res.message ? res.message : "Gagal memuat data.");
+        }
+
+        appState.gukarList = sortGukarList(res.gukar || []);
+        appState.giatList = res.giat || [];
+        appState.statusList = res.status || [];
+        appState.quotesList = res.quotes || [];
+        appState.liveFeed = filterStrictlyToday(res.liveFeed || []);
+
+        populateDropdownOptions();
+        renderNamaOptions(appState.gukarList);
+        renderLiveFeed(appState.liveFeed);
+
+        el.initialLoaderCard.classList.add("hidden");
+        el.mainWorkspace.classList.remove("hidden");
+        el.mainWorkspace.classList.add("grid");
+      } catch (err) {
+        el.initialLoaderCard.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+          </div>
+          <p class="text-sm font-bold text-slate-900">Gagal Terhubung ke database</p>
+          <p class="text-xs text-slate-500 mt-1 max-w-md">${escapeHtml(err.message)}</p>
+          <button onclick="location.reload()" class="mt-5 px-5 py-2.5 rounded-2xl bg-emeraldDeep-900 text-white text-xs font-bold">
+            Muat Ulang
+          </button>
+        `;
+      }
+    }
+
+    function populateDropdownOptions() {
+      el.jenisGiatSelect.innerHTML = `<option value="">-- Pilih Jenis Giat --</option>`;
+      appState.giatList.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = item;
+        el.jenisGiatSelect.appendChild(opt);
+      });
+
+      el.statusSelect.innerHTML = `<option value="">-- Pilih Status Kehadiran --</option>`;
+      appState.statusList.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = item;
+        el.statusSelect.appendChild(opt);
+      });
+    }
+
+    function renderNamaOptions(list) {
+      el.namaDropdownList.innerHTML = "";
+      if (!list || list.length === 0) {
+        el.namaDropdownList.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500 text-center">Nama tidak ditemukan</div>`;
+        return;
+      }
+
+      list.forEach(nama => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = el.selectedNamaValue.value === nama;
+        btn.className = `w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center justify-between ${
+          isSelected
+            ? "bg-emeraldDeep-900 text-white font-semibold"
+            : "text-slate-700 hover:bg-emeraldDeep-900/10 hover:text-emeraldDeep-950"
+        }`;
+        btn.innerHTML = `
+          <span class="truncate">${escapeHtml(nama)}</span>
+          ${isSelected ? '<span class="text-xs">✓</span>' : ''}
+        `;
+        btn.addEventListener("click", () => selectNama(nama));
+        el.namaDropdownList.appendChild(btn);
+      });
+    }
+
+    function selectNama(nama) {
+      el.selectedNamaValue.value = nama;
+      el.namaSearchInput.value = nama;
+      closeNamaDropdown();
+      setDependentFieldsActive(Boolean(nama));
+      checkInlineDuplicateWarning();
+    }
+
+    function openNamaDropdown() {
+      appState.isDropdownOpen = true;
+      el.namaDropdownList.classList.remove("hidden");
+      el.namaSearchInput.classList.add("is-open");
+      el.namaChevronIcon.style.transform = "rotate(180deg)";
+    }
+
+    function closeNamaDropdown() {
+      appState.isDropdownOpen = false;
+      el.namaDropdownList.classList.add("hidden");
+      el.namaSearchInput.classList.remove("is-open");
+      el.namaChevronIcon.style.transform = "rotate(0deg)";
+    }
+
+    function setDependentFieldsActive(isActive) {
+      [
+        el.jenisGiatSelect,
+        el.statusSelect,
+        el.tanggalInput,
+        el.keteranganInput,
+        el.submitBtn
+      ].forEach(ctrl => {
+        ctrl.disabled = !isActive;
+      });
+
+      if (isActive) {
+        el.dependentFieldsGroup.classList.remove("is-locked");
+        el.dependentFieldsGroup.classList.add("is-unlocked");
+        el.lockNoticeBanner.classList.add("hidden");
+      } else {
+        el.dependentFieldsGroup.classList.add("is-locked");
+        el.dependentFieldsGroup.classList.remove("is-unlocked");
+        el.lockNoticeBanner.classList.remove("hidden");
+        el.inlineDuplicateWarning.classList.add("hidden");
+      }
+    }
+
+    function checkInlineDuplicateWarning() {
+      const nama = el.selectedNamaValue.value.trim().toLowerCase();
+      const giat = el.jenisGiatSelect.value.trim().toLowerCase();
+      const tanggalDMY = formatYMDtoDMY(el.tanggalInput.value.trim());
+
+      if (!nama || !giat || !tanggalDMY) {
+        el.inlineDuplicateWarning.classList.add("hidden");
+        return false;
+      }
+
+      const duplicateInTodayFeed = appState.liveFeed.some(item =>
+        String(item.nama || "").trim().toLowerCase() === nama &&
+        String(item.giat || "").trim().toLowerCase() === giat &&
+        String(item.tanggal || getTodayDMYString()).trim() === tanggalDMY
+      );
+
+      if (duplicateInTodayFeed) {
+        el.inlineDuplicateWarningText.textContent = `Presensi atas nama "${el.selectedNamaValue.value}" untuk giat "${el.jenisGiatSelect.value}" pada tanggal ${tanggalDMY} sudah tercatat. Anda hanya dapat mengisi jenis giat lain pada tanggal yang sama.`;
+        el.inlineDuplicateWarning.classList.remove("hidden");
+        return true;
+      } else {
+        el.inlineDuplicateWarning.classList.add("hidden");
+        return false;
+      }
+    }
+
+    el.jenisGiatSelect.addEventListener("change", checkInlineDuplicateWarning);
+    el.tanggalInput.addEventListener("change", checkInlineDuplicateWarning);
+
+    el.namaSearchInput.addEventListener("focus", () => {
+      const keyword = el.namaSearchInput.value.trim().toLowerCase();
+      if (el.selectedNamaValue.value && el.namaSearchInput.value === el.selectedNamaValue.value) {
+        renderNamaOptions(appState.gukarList);
+      } else {
+        const filtered = appState.gukarList.filter(n => n.toLowerCase().includes(keyword));
+        renderNamaOptions(filtered);
+      }
+      openNamaDropdown();
+    });
+
+    el.namaSearchInput.addEventListener("input", () => {
+      const keyword = el.namaSearchInput.value.trim().toLowerCase();
+      if (el.selectedNamaValue.value !== el.namaSearchInput.value.trim()) {
+        el.selectedNamaValue.value = "";
+        setDependentFieldsActive(false);
+      }
+      const filtered = appState.gukarList.filter(n => n.toLowerCase().includes(keyword));
+      renderNamaOptions(filtered);
+      openNamaDropdown();
+    });
+
+    el.namaToggleBtn.addEventListener("click", () => {
+      if (appState.isDropdownOpen) {
+        closeNamaDropdown();
+      } else {
+        renderNamaOptions(appState.gukarList);
+        openNamaDropdown();
+        el.namaSearchInput.focus();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!el.namaDropdownWrapper.contains(e.target)) {
+        closeNamaDropdown();
+        if (!el.selectedNamaValue.value) {
+          el.namaSearchInput.value = "";
+        } else {
+          el.namaSearchInput.value = el.selectedNamaValue.value;
+        }
+      }
+    });
+
+    function getCurrentGpsLocation() {
+      return new Promise((resolve) => {
+        if (!("geolocation" in navigator)) {
+          updateGpsBadge(false);
+          resolve("-");
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            updateGpsBadge(true);
+            resolve(`${lat}, ${lng}`);
+          },
+          () => {
+            updateGpsBadge(false);
+            resolve("-");
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 7000,
+            maximumAge: 60000
+          }
+        );
+      });
+    }
+
+    function updateGpsBadge(isAllowed) {
+      if (isAllowed) {
+        el.gpsStatusText.textContent = "(+)";
+        el.gpsStatusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldDeep-50 border border-emeraldDeep-700/20 text-[11px] font-bold text-emeraldDeep-900 transition-all duration-300";
+      } else {
+        el.gpsStatusText.textContent = "(-)";
+        el.gpsStatusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-500 transition-all duration-300";
+      }
+    }
+
+    el.presensiForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nama = el.selectedNamaValue.value.trim();
+      const jenisGiat = el.jenisGiatSelect.value.trim();
+      const statusKehadiran = el.statusSelect.value.trim();
+      const tanggal = el.tanggalInput.value.trim();
+      const keterangan = el.keteranganInput.value.trim();
+
+      if (!nama || !jenisGiat || !statusKehadiran || !tanggal) {
+        alert("Mohon lengkapi semua kolom bertanda bintang (*).");
+        return;
+      }
+
+      if (checkInlineDuplicateWarning()) {
+        showFloatingQuoteModal();
+        setModalSaveError(
+          `Presensi atas nama ${nama} untuk giat "${jenisGiat}" pada tanggal ${formatYMDtoDMY(tanggal)} sudah tercatat sebelumnya.`,
+          true
+        );
+        return;
+      }
+
+      showFloatingQuoteModal();
+      el.submitBtn.disabled = true;
+
+      try {
+        const lokasi = await getCurrentGpsLocation();
+        const result = await apiPost({
+          nama,
+          jenisGiat,
+          statusKehadiran,
+          tanggal,
+          keterangan,
+          lokasi
+        });
+
+        if (result && result.success) {
+          setModalSaveSuccess(result.jam);
+          if (Array.isArray(result.liveFeed)) {
+            appState.liveFeed = filterStrictlyToday(result.liveFeed);
+            renderLiveFeed(appState.liveFeed);
+          }
+          resetFormAfterSubmit();
+        } else {
+          setModalSaveError(
+            result && result.message ? result.message : "Gagal menyimpan data.",
+            Boolean(result && result.isDuplicate)
+          );
+          el.submitBtn.disabled = false;
+        }
+      } catch (err) {
+        setModalSaveError(err.message || "Terjadi kesalahan jaringan.", false);
+        el.submitBtn.disabled = false;
+      }
+    });
+
+    function showFloatingQuoteModal() {
+      if (appState.quotesList.length > 0) {
+        const randomIndex = Math.floor(Math.random() * appState.quotesList.length);
+        const picked = appState.quotesList[randomIndex];
+        el.quoteTextDisplay.textContent = `"${picked.quote}"`;
+        el.quoteAuthorDisplay.textContent = `— ${picked.author}`;
+      } else {
+        el.quoteTextDisplay.textContent = "Data quote pada sheet QUOTE belum tersedia.";
+        el.quoteAuthorDisplay.textContent = "—";
+      }
+
+      el.modalDuplicateNotice.classList.add("hidden");
+      el.modalDuplicateNotice.textContent = "";
+      el.saveProgressBadge.className = "inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emeraldDeep-900/10 text-emeraldDeep-950 text-xs font-bold transition-all duration-300";
+      el.modalMiniLoader.classList.remove("hidden");
+      el.saveProgressText.textContent = "Sabar, sedang menyimpan data...";
+      el.quoteModalBackdrop.classList.add("is-visible");
+    }
+
+    function setModalSaveSuccess(jam) {
+      el.modalMiniLoader.classList.add("hidden");
+      el.modalDuplicateNotice.classList.add("hidden");
+      el.saveProgressBadge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldDeep-900 text-white text-xs font-bold shadow-md transition-all duration-300";
+      el.saveProgressText.textContent = `✓ Alhamdulillah, tersimpan (${jam || "Sukses"})`;
+    }
+
+    function setModalSaveError(msg, isDuplicate = false) {
+      el.modalMiniLoader.classList.add("hidden");
+      if (isDuplicate) {
+        el.saveProgressBadge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500 text-white text-xs font-bold shadow-sm transition-all duration-300";
+        el.saveProgressText.textContent = "⚠️ Presensi Sudah Tercatat";
+        el.modalDuplicateNotice.textContent = msg;
+        el.modalDuplicateNotice.classList.remove("hidden");
+      } else {
+        el.saveProgressBadge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold transition-all duration-300";
+        el.saveProgressText.textContent = `✕ Gagal: ${msg}`;
+      }
+    }
+
+    function closeQuoteModal() {
+      el.quoteModalBackdrop.classList.remove("is-visible");
+    }
+
+    el.closeQuoteModalBtn.addEventListener("click", closeQuoteModal);
+    el.closeQuoteFooterBtn.addEventListener("click", closeQuoteModal);
+    el.quoteModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === el.quoteModalBackdrop) closeQuoteModal();
+    });
+
+    function resetFormAfterSubmit() {
+      el.selectedNamaValue.value = "";
+      el.namaSearchInput.value = "";
+      el.jenisGiatSelect.value = "";
+      el.statusSelect.value = "";
+      el.keteranganInput.value = "";
+      el.inlineDuplicateWarning.classList.add("hidden");
+      initHeaderDate();
+      setDependentFieldsActive(false);
+    }
+
+    function updateStatusSummaryBadges(records) {
+      let countHadir = 0;
+      let countIzin = 0;
+      let countSakit = 0;
+      let countDinas = 0;
+
+      records.forEach(item => {
+        const s = String(item.status || "").toLowerCase();
+        if (s.includes("hadir")) {
+          countHadir++;
+        } else if (s.includes("izin") || s.includes("ijin")) {
+          countIzin++;
+        } else if (s.includes("sakit")) {
+          countSakit++;
+        } else if (s.includes("dinas") || s.includes("tugas luar") || s === "dl") {
+          countDinas++;
+        }
+      });
+
+      el.totalDataCount.textContent = records.length;
+      el.countHadir.textContent = countHadir;
+      el.countIzin.textContent = countIzin;
+      el.countSakit.textContent = countSakit;
+      el.countDinas.textContent = countDinas;
+    }
+
+    function renderLiveFeed(records) {
+      const list = filterStrictlyToday(records);
+      updateStatusSummaryBadges(list);
+
+      if (list.length === 0) {
+        el.liveFeedEmptyState.classList.remove("hidden");
+        el.liveFeedViewport.classList.add("hidden");
+        el.liveFeedTrack.innerHTML = "";
+        return;
+      }
+
+      el.liveFeedEmptyState.classList.add("hidden");
+      el.liveFeedViewport.classList.remove("hidden");
+
+      const buildCardsHtml = (items) => {
+        return items.map(item => {
+          const badgeStyle = getStatusBadgeClass(item.status);
+          return `
+            <div class="mb-3 p-4 rounded-2xl bg-white/85 border border-white shadow-sm hover:border-emeraldDeep-900/20 transition-colors">
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <h3 class="text-sm font-bold text-slate-900 leading-snug">
+                  ${escapeHtml(item.nama)}
+                </h3>
+                <span class="font-mono text-[11px] font-semibold text-emeraldDeep-900 bg-emeraldDeep-50 px-2.5 py-0.5 rounded-lg flex-shrink-0">
+                  ${escapeHtml(item.waktu)}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+                <span class="text-xs font-medium text-slate-600 truncate max-w-[65%]">
+                  ${escapeHtml(item.giat)}
+                </span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeStyle}">
+                  ${escapeHtml(item.status)}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      };
+
+      el.liveFeedTrack.classList.remove("is-scrolling");
+      el.liveFeedTrack.style.animationDuration = "";
+
+      const singleSetHtml = buildCardsHtml(list);
+      el.liveFeedTrack.innerHTML = singleSetHtml;
+
+      requestAnimationFrame(() => {
+        const singleSetHeight = el.liveFeedTrack.scrollHeight;
+        const viewportHeight = el.liveFeedViewport.clientHeight;
+
+        if (singleSetHeight > viewportHeight * 0.75) {
+          el.liveFeedTrack.innerHTML = singleSetHtml + singleSetHtml;
+          const CONSTANT_SPEED_PX_PER_SEC = 34;
+          const durationSeconds = Math.max(10, singleSetHeight / CONSTANT_SPEED_PX_PER_SEC);
+          el.liveFeedTrack.style.animationDuration = `${durationSeconds.toFixed(2)}s`;
+          el.liveFeedTrack.classList.add("is-scrolling");
+        }
+      });
+    }
+
+    function getStatusBadgeClass(statusText) {
+      const s = String(statusText || "").toLowerCase();
+      if (s.includes("hadir")) {
+        return "bg-emeraldDeep-900/10 text-emeraldDeep-900";
+      }
+      if (s.includes("izin") || s.includes("ijin")) {
+        return "bg-amber-500/15 text-amber-800";
+      }
+      if (s.includes("sakit")) {
+        return "bg-rose-500/15 text-rose-800";
+      }
+      if (s.includes("dinas") || s.includes("tugas luar") || s === "dl") {
+        return "bg-sky-600/15 text-sky-900";
+      }
+      return "bg-slate-200/80 text-slate-700";
+    }
+
+    async function refreshLiveFeedOnly() {
+      el.refreshFeedIcon.style.transform = "rotate(360deg)";
+      try {
+        const res = await apiGet("liveFeed");
+        if (res && res.success && Array.isArray(res.liveFeed)) {
+          appState.liveFeed = filterStrictlyToday(res.liveFeed);
+          renderLiveFeed(appState.liveFeed);
+          checkInlineDuplicateWarning();
+        }
+      } catch (_) {
+      } finally {
+        setTimeout(() => {
+          el.refreshFeedIcon.style.transform = "rotate(0deg)";
+        }, 500);
+      }
+    }
+
+    el.refreshFeedBtn.addEventListener("click", refreshLiveFeedOnly);
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initHeaderDate();
+      loadSpreadsheetData();
+      setInterval(refreshLiveFeedOnly, 45000);
+    });
+  </script>
+</body>
+</html>
