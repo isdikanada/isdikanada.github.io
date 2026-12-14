@@ -37,7 +37,7 @@ const SITE_CONFIG = {
       icon: "clipboard-check",
       url: "praktik-islam.html",
       submenus: [
-        { label: "Instrumen Praktik", url: "praktik-islam.html" },
+        { label: "Instrumen Praktik", url: "rubrik-praktik-islam.html" },
         { label: "Nilai Praktik", url: "nilai-praktik.html" },
         { label: "Rekapitulasi Nilai", url: "praktik-islam-rekap.html" }
       ]
