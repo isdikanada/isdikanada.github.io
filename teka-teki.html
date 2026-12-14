@@ -1,1 +1,1620 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTS</title>
+  <style>
+    /* =========================================================
+       ZORIN OS INSPIRED DESIGN SYSTEM (LIGHT & DARK)
+    ========================================================= */
+    :root {
+      --bg-canvas: #eef3f9;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(21, 166, 240, 0.14), transparent 42%),
+                     radial-gradient(circle at 88% 90%, rgba(16, 185, 129, 0.14), transparent 45%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-subtle: #f4f7fb;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text-main: #182230;
+      --text-muted: #5c6b7f;
 
+      /* Zorin Blue + Muhammadiyah Emerald Harmony */
+      --accent: #0f8ce9;
+      --accent-hover: #0a74c4;
+      --accent-soft: rgba(15, 140, 233, 0.12);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.14);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.14);
+
+      --grid-bg: #1e293b;
+      --cell-bg: #ffffff;
+      --cell-word: #e6f4fe;
+      --cell-focus: #fef3c7;
+      --cell-solved: #d1fae5;
+      --cell-text: #0f172a;
+      --cell-solved-text: #065f46;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px -6px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --cell-size: 36px;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #131922;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(21, 166, 240, 0.12), transparent 42%),
+                     radial-gradient(circle at 88% 90%, rgba(16, 185, 129, 0.12), transparent 45%);
+      --surface: rgba(28, 36, 48, 0.88);
+      --surface-solid: #1c2430;
+      --surface-subtle: #242f3e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.18);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.18);
+
+      --grid-bg: #0b0f17;
+      --cell-bg: #263244;
+      --cell-word: #1e3a5f;
+      --cell-focus: #5c4314;
+      --cell-solved: #0f4c3a;
+      --cell-text: #f8fafc;
+      --cell-solved-text: #a7f3d0;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 36px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Zorin Top Window Bar */
+    .topbar {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--emerald));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(15, 140, 233, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-exchange {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-exchange:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+    }
+
+    .btn-exchange:disabled {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .btn-theme {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-theme:hover {
+      transform: scale(1.06);
+      border-color: var(--border-strong);
+    }
+
+    /* Active Clue Panel */
+    .clue-banner {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .clue-banner-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .clue-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .clue-banner-text {
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .clue-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 140, 233, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Main Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(300px, 1.15fr) minmax(280px, 0.85fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .board-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .progress-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--emerald);
+    }
+
+    .progress-track {
+      width: 100px;
+      height: 7px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--emerald));
+      transition: width 0.3s ease;
+    }
+
+    .grid-wrap {
+  overflow-x: auto;
+  display: block; /* Ganti dari flex agar scroll kiri-kanan tidak terpotong */
+  padding: 4px 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+    .crossword-grid {
+  display: grid;
+  gap: 2px;
+  background: var(--grid-bg);
+  padding: 5px;
+  border-radius: 12px;
+  width: fit-content;
+  margin: 0 auto; /* Membuat papan tetap di tengah saat muat di layar */
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+    .cell {
+      width: var(--cell-size);
+      height: var(--cell-size);
+      position: relative;
+      border-radius: 5px;
+      overflow: hidden;
+      transition: background-color 0.15s ease;
+    }
+
+    .cell.block {
+      background: transparent;
+    }
+
+    .cell.active-cell {
+      background: var(--cell-bg);
+    }
+
+    .cell.in-word {
+      background: var(--cell-word);
+    }
+
+    .cell.focused {
+      background: var(--cell-focus);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .cell.solved {
+      background: var(--cell-solved);
+    }
+
+    .cell.solved.focused {
+      box-shadow: inset 0 0 0 2px var(--emerald);
+    }
+
+    .cell.wrong-shake {
+      background: var(--danger-soft) !important;
+      box-shadow: inset 0 0 0 2px var(--danger);
+      animation: shake 0.36s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .cell-num {
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .cell-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--cell-text);
+      text-transform: uppercase;
+      outline: none;
+      padding-top: 5px;
+      cursor: pointer;
+      caret-color: transparent;
+    }
+
+    .cell.solved .cell-input {
+      color: var(--cell-solved-text);
+    }
+
+    /* Clues List */
+    .clues-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .clue-section h3 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .clue-section h3 span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .clue-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clue-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 0.84rem;
+      line-height: 1.38;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .clue-item:hover {
+      border-color: var(--accent);
+    }
+
+    .clue-item.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .clue-item.done {
+      opacity: 0.65;
+      text-decoration: line-through;
+      border-color: var(--emerald-soft);
+    }
+
+    .clue-num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .clue-item.done .clue-num {
+      background: var(--emerald);
+    }
+
+    .clue-len {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #182230;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .toast.success { background: var(--emerald); }
+    .toast.error { background: var(--danger); }
+    .toast.warning { background: var(--amber); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 420px;
+      width: 100%;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon { font-size: 46px; margin-bottom: 8px; }
+    .modal h2 { font-size: 1.28rem; margin-bottom: 8px; }
+    .modal p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-stats span { display: block; font-size: 0.72rem; color: var(--text-muted); }
+    .modal-stats strong { font-size: 1.04rem; }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+      :root { --cell-size: 30px; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --cell-size: 25px; }
+      .cell-input { font-size: 0.84rem; }
+      .brand h1 { font-size: 0.98rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">☀️</div>
+        <div>
+          <h1>TTS AIK</h1>
+          <p>Islam Berkemajuan • 10 Level Dinamis</p>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="pill">🏆 Level <span id="hud-level">1</span>/10</div>
+        <div class="pill">❤️ <span id="hud-lives">3</span></div>
+        <div class="pill">⭐ <span id="hud-points">0</span> Poin</div>
+        <button id="btn-exchange" class="btn-exchange" onclick="exchangePointsForLife()" disabled>
+          ➕ 100 Poin → +1 ❤️
+        </button>
+        <button id="btn-theme" class="btn-theme" onclick="toggleTheme()" title="Ganti Mode Terang/Gelap">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Clue Banner -->
+    <section class="clue-banner">
+      <div class="clue-banner-info">
+        <span id="active-badge" class="clue-tag">PILIH SOAL</span>
+        <div id="active-clue-text" class="clue-banner-text">
+          Klik salah satu kotak atau daftar soal untuk mulai menjawab.
+        </div>
+      </div>
+      <div class="clue-actions">
+        <button class="btn btn-primary" onclick="checkActiveWord()">✔ Periksa Jawaban</button>
+        <button class="btn btn-ghost" onclick="clearActiveWord()">↺ Bersihkan</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <section class="card">
+        <div class="board-meta">
+          <span>💡 Ketik huruf lalu tekan <strong>Enter</strong> atau klik <strong>Periksa Jawaban</strong></span>
+          <div class="progress-box">
+            <span id="level-progress-text">0/10 Soal</span>
+            <div class="progress-track">
+              <div id="level-progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-wrap">
+          <div id="crossword-grid" class="crossword-grid"></div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="clues-stack">
+          <div class="clue-section">
+            <h3>➡️ MENDATAR <span>5 Soal</span></h3>
+            <ul id="clues-across" class="clue-list"></ul>
+          </div>
+          <div class="clue-section">
+            <h3>⬇️ MENURUN <span>5 Soal</span></h3>
+            <ul id="clues-down" class="clue-list"></ul>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <p class="footer-note">
+      Referensi: Risalah Islam Berkemajuan, MKCHM, Muqaddimah & Anggaran Dasar Muhammadiyah, Kepribadian Muhammadiyah, dan PHIWM.
+    </p>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal">
+      <div id="modal-icon" class="modal-icon">🎉</div>
+      <h2 id="modal-title">Selamat!</h2>
+      <p id="modal-desc"></p>
+      <div class="modal-stats">
+        <div><span>Level</span><strong id="m-level">1/10</strong></div>
+        <div><span>Poin</span><strong id="m-points">0</strong></div>
+        <div><span>Nyawa</span><strong id="m-lives">3</strong></div>
+      </div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // BANK SOAL AL-ISLAM & KEMUHAMMADIYAHAN (120 SOAL VALID)
+    // =========================================================
+    const QUESTION_BANK = [
+      { word: "TAUHID", clue: "Keyakinan keesaan Allah SWT sebagai fondasi utama ajaran Islam dalam MKCHM" },
+      { word: "TAJDID", clue: "Gerakan pembaruan dalam Islam berupa pemurnian akidah dan dinamisasi muamalah" },
+      { word: "IJTIHAD", clue: "Upaya sungguh-sungguh menggali hukum Islam dari Al-Quran dan Sunnah" },
+      { word: "TARJIH", clue: "Majelis di Muhammadiyah yang bertugas mengkaji dan menetapkan hukum Islam" },
+      { word: "WASATHIYAH", clue: "Prinsip Islam Berkemajuan yang moderat, adil, dan seimbang" },
+      { word: "BERKEMAJUAN", clue: "Karakter Islam yang menebarkan pencerahan dan memajukan peradaban" },
+      { word: "DAHLAN", clue: "Nama belakang pendiri Persyarikatan Muhammadiyah (KH Ahmad ...)" },
+      { word: "KAUMAN", clue: "Kampung di Yogyakarta tempat lahirnya Muhammadiyah pada tahun 1912" },
+      { word: "AISYIYAH", clue: "Organisasi perempuan Muhammadiyah yang didirikan oleh Nyai Ahmad Dahlan" },
+      { word: "MUKTAMAR", clue: "Permusyawaratan tertinggi dalam Persyarikatan Muhammadiyah" },
+      { word: "TANWIR", clue: "Permusyawaratan tertinggi di bawah Muktamar dalam struktur Muhammadiyah" },
+      { word: "DAKWAH", clue: "Aktivitas mengajak pada kebaikan (amar ma'ruf nahi munkar)" },
+      { word: "AMAL", clue: "Perbuatan nyata; bagian dari istilah '... Usaha Muhammadiyah'" },
+      { word: "SUNNAH", clue: "Sumber ajaran Islam kedua setelah Al-Quran yang bersifat maqbulah" },
+      { word: "AKHLAK", clue: "Budi pekerti mulia yang menjadi misi utama diutusnya Nabi Muhammad SAW" },
+      { word: "IBADAH", clue: "Pengabdian kepada Allah SWT yang tata caranya diatur oleh syariat" },
+      { word: "MUAMALAH", clue: "Urusan keduniaan yang hukum asalnya boleh selama tidak dilarang syariat" },
+      { word: "SYIRIK", clue: "Perbuatan menyekutukan Allah yang harus dijauhi dalam pemurnian tauhid" },
+      { word: "BIDAH", clue: "Mengada-ada hal baru dalam urusan ibadah mahdhah tanpa tuntunan dalil" },
+      { word: "KHURAFAT", clue: "Kepercayaan takhayul yang bertentangan dengan kemurnian akidah Islam" },
+      { word: "IKHLAS", clue: "Niat tulus beramal semata-mata mengharap ridha Allah SWT" },
+      { word: "AMANAH", clue: "Sifat dapat dipercaya dalam mengemban tugas organisasi dan kehidupan" },
+      { word: "UKHUWAH", clue: "Persaudaraan sesama Muslim dan sesama manusia" },
+      { word: "ZAKAT", clue: "Ibadah harta wajib untuk menyucikan rezeki dan membantu mustahik" },
+      { word: "INFAQ", clue: "Mengeluarkan sebagian harta di jalan Allah secara sukarela" },
+      { word: "WAKAF", clue: "Penyerahan aset produktif untuk kepentingan umat dan amal usaha" },
+      { word: "SHADAQAH", clue: "Pemberian sukarela bernilai ibadah kepada sesama manusia" },
+      { word: "MAUN", clue: "Nama surah Al-Quran yang menjadi inspirasi teologi sosial KH Ahmad Dahlan (Al-...)" },
+      { word: "IMRAN", clue: "Surah Ali ... ayat 104 menjadi landasan dakwah berdirinya Muhammadiyah" },
+      { word: "RAHMAT", clue: "Kasih sayang Allah bagi semesta alam (Rahmatan lil Alamin)" },
+      { word: "ADIL", clue: "Menempatkan sesuatu pada tempatnya; prinsip utama Risalah Islam Berkemajuan" },
+      { word: "ILMU", clue: "Pengetahuan yang wajib dituntut untuk membangun peradaban umat" },
+      { word: "AKAL", clue: "Anugerah Allah untuk memahami wahyu dan realitas kehidupan" },
+      { word: "WAHYU", clue: "Firman Allah yang diturunkan kepada para nabi sebagai petunjuk hidup" },
+      { word: "ISLAM", clue: "Agama Allah yang diwahyukan kepada para rasul sejak Nabi Adam hingga Muhammad SAW" },
+      { word: "IMAN", clue: "Keyakinan dalam hati, diucapkan lisan, dan dibuktikan dengan amal perbuatan" },
+      { word: "IHSAN", clue: "Beribadah seolah melihat Allah atau menyadari Allah senantiasa mengawasi" },
+      { word: "TAQWA", clue: "Menjalankan segala perintah Allah dan menjauhi larangan-Nya" },
+      { word: "SABAR", clue: "Keteguhan hati dalam menghadapi ujian dan menjalankan ketaatan" },
+      { word: "SYUKUR", clue: "Berterima kasih atas nikmat Allah dengan hati, lisan, dan perbuatan" },
+      { word: "ADAB", clue: "Tata krama dan kesantunan dalam berinteraksi menurut tuntunan Islam" },
+      { word: "SYARIAH", clue: "Hukum dan aturan Islam yang bersumber dari Al-Quran dan As-Sunnah" },
+      { word: "FIQIH", clue: "Pemahaman mendalam terhadap hukum-hukum syariat Islam" },
+      { word: "AQIDAH", clue: "Pokok-pokok keyakinan dasar dalam agama Islam" },
+      { word: "HIJRAH", clue: "Perpindahan menuju keadaan yang lebih baik di jalan Allah" },
+      { word: "JIHAD", clue: "Kesungguhan mencurahkan tenaga untuk menegakkan kebaikan dan kemajuan" },
+      { word: "KHALIFAH", clue: "Peran manusia di muka bumi sebagai pemimpin dan pemakmur alam" },
+      { word: "UMAT", clue: "Komunitas kaum beriman yang bersatu dalam kebaikan (Khaira Ummah)" },
+      { word: "MUSYAWARAH", clue: "Pengambilan keputusan bersama secara bijaksana dalam persyarikatan" },
+      { word: "MAJELIS", clue: "Unsur pembantu pimpinan Muhammadiyah yang menjalankan program bidang tertentu" },
+      { word: "LEMBAGA", clue: "Unsur pembantu pimpinan Muhammadiyah untuk melaksanakan tugas khusus" },
+      { word: "ORTOM", clue: "Singkatan dari Organisasi Otonom di lingkungan Muhammadiyah" },
+      { word: "RANTING", clue: "Satuan organisasi Muhammadiyah di tingkat desa atau kelurahan" },
+      { word: "CABANG", clue: "Satuan organisasi Muhammadiyah di tingkat kecamatan" },
+      { word: "DAERAH", clue: "Satuan organisasi Muhammadiyah di tingkat kabupaten atau kota" },
+      { word: "WILAYAH", clue: "Satuan organisasi Muhammadiyah di tingkat provinsi" },
+      { word: "PUSAT", clue: "Tingkat pimpinan tertinggi Muhammadiyah secara nasional" },
+      { word: "HIZBUL", clue: "Kata pertama nama gerakan kepanduan Muhammadiyah (... Wathan)" },
+      { word: "WATHAN", clue: "Kata kedua nama gerakan kepanduan Muhammadiyah (Hizbul ...)" },
+      { word: "TAPAK", clue: "Kata pertama nama perguruan seni bela diri Muhammadiyah (... Suci)" },
+      { word: "SUCI", clue: "Kata kedua nama perguruan seni bela diri Muhammadiyah (Tapak ...)" },
+      { word: "PEMUDA", clue: "Ortom Muhammadiyah bagi kalangan laki-laki muda (... Muhammadiyah)" },
+      { word: "NASYIATUL", clue: "Ortom Muhammadiyah bagi remaja dan perempuan muda (... Aisyiyah)" },
+      { word: "PELAJAR", clue: "Sasaran kaderisasi Ikatan ... Muhammadiyah (IPM)" },
+      { word: "MAHASISWA", clue: "Sasaran kaderisasi Ikatan ... Muhammadiyah (IMM)" },
+      { word: "KADER", clue: "Anggota terlatih yang menjadi pelangsung dan penyempurna amal usaha" },
+      { word: "RISALAH", clue: "Dokumen resmi Muktamar ke-48 tentang Islam Berkemajuan (... Islam Berkemajuan)" },
+      { word: "MATAN", clue: "Teks pokok rumusan ideologi Muhammadiyah (... Keyakinan dan Cita-Cita Hidup)" },
+      { word: "MUQADDIMAH", clue: "Pembukaan Anggaran Dasar Muhammadiyah yang dirumuskan Ki Bagus Hadikusumo" },
+      { word: "ANGGARAN", clue: "Aturan pokok organisasi Muhammadiyah (... Dasar dan Rumah Tangga)" },
+      { word: "KEPRIBADIAN", clue: "Rumusan jati diri dan sifat-sifat Muhammadiyah hasil Muktamar ke-35" },
+      { word: "PEDOMAN", clue: "Tuntunan perilaku Islami warga Muhammadiyah (... Hidup Islami Warga Muhammadiyah)" },
+      { word: "KHITTAH", clue: "Garis besar perjuangan Muhammadiyah dalam kehidupan berbangsa" },
+      { word: "SURYA", clue: "Matahari bersinar dua belas yang menjadi lambang Muhammadiyah" },
+      { word: "HIJAU", clue: "Warna dasar lambang Muhammadiyah yang melambangkan kedamaian" },
+      { word: "PUTIH", clue: "Warna sinar dan tulisan lambang Muhammadiyah yang melambangkan kesucian" },
+      { word: "WALIDAH", clue: "Nama asli Nyai Ahmad Dahlan, pahlawan nasional pendiri Aisyiyah (Siti ...)" },
+      { word: "YOGYAKARTA", clue: "Kota kelahiran Persyarikatan Muhammadiyah pada 18 November 1912" },
+      { word: "DZULHIJJAH", clue: "Bulan Hijriah (tanggal 8 tahun 1330 H) berdirinya Muhammadiyah" },
+      { word: "PENCERAHAN", clue: "Semangat gerakan Muhammadiyah dalam memajukan akal, moral, dan sosial" },
+      { word: "PERADABAN", clue: "Kemajuan lahir batin umat manusia yang dicita-citakan Islam Berkemajuan" },
+      { word: "TOLERANSI", clue: "Sikap saling menghargai perbedaan dalam kehidupan bermasyarakat" },
+      { word: "KEBANGSAAN", clue: "Komitmen Muhammadiyah terhadap Negara Pancasila sebagai Darul Ahdi wa Syahadah" },
+      { word: "PANCASILA", clue: "Dasar negara Indonesia yang diakui Muhammadiyah sebagai konsensus nasional" },
+      { word: "SYAHADAH", clue: "Persaksian iman; juga bagian dari konsep Darul Ahdi wa ..." },
+      { word: "SHALAT", clue: "Ibadah wajib lima waktu yang menjadi tiang agama Islam" },
+      { word: "PUASA", clue: "Menahan diri dari makan, minum, dan hawa nafsu sejak fajar hingga maghrib" },
+      { word: "HAJI", clue: "Rukun Islam kelima yang dilaksanakan di Makkah bagi yang mampu" },
+      { word: "QURAN", clue: "Kitab suci umat Islam yang menjadi sumber utama ajaran Muhammadiyah" },
+      { word: "HADITS", clue: "Perkataan, perbuatan, dan ketetapan Nabi Muhammad SAW" },
+      { word: "TAFSIR", clue: "Ilmu untuk menjelaskan makna dan kandungan ayat-ayat Al-Quran" },
+      { word: "RASUL", clue: "Utusan Allah yang menerima wahyu untuk disampaikan kepada umat" },
+      { word: "MALAIKAT", clue: "Makhluk Allah yang diciptakan dari cahaya dan senantiasa taat" },
+      { word: "AKHIRAT", clue: "Kehidupan abadi setelah hari kiamat yang wajib diimani setiap Muslim" },
+      { word: "QADAR", clue: "Ketetapan dan ukuran Allah atas segala sesuatu di alam semesta" },
+      { word: "TAUBAT", clue: "Kembali kepada Allah dengan menyesali dosa dan bertekad tidak mengulangi" },
+      { word: "TAWAKAL", clue: "Berserah diri kepada Allah setelah berusaha secara maksimal" },
+      { word: "ISTIQAMAH", clue: "Konsisten dan teguh pendirian dalam menjalankan kebenaran" },
+      { word: "SEHAT", clue: "Tujuan amal usaha Muhammadiyah di bidang klinik dan rumah sakit" },
+      { word: "SEKOLAH", clue: "Lembaga pendidikan formal yang dirintis Muhammadiyah sejak awal berdiri" },
+      { word: "UNIVERSITAS", clue: "Lembaga pendidikan tinggi Muhammadiyah yang tersebar di seluruh Indonesia" },
+      { word: "PANTI", clue: "Amal usaha Muhammadiyah untuk menyantuni anak yatim (... Asuhan)" },
+      { word: "MASJID", clue: "Rumah ibadah sekaligus pusat pembinaan umat dan dakwah Islam" },
+      { word: "TABLIGH", clue: "Penyampaian ajaran Islam secara terbuka kepada masyarakat luas" },
+      { word: "KEMANUSIAAN", clue: "Nilai universal Islam Berkemajuan untuk menolong sesama tanpa sekat" },
+      { word: "LINGKUNGAN", clue: "Alam sekitar yang wajib dijaga kelestariannya sebagai wujud kekhalifahan" },
+      { word: "MODERAT", clue: "Sikap tidak ekstrem kanan maupun kiri dalam menjalankan ajaran agama" },
+      { word: "DINAMIS", clue: "Sifat gerakan tajdid yang selalu bergerak maju mengikuti perkembangan zaman" },
+      { word: "MURNI", clue: "Sifat pemurnian akidah dan ibadah sesuai tuntunan Al-Quran dan Sunnah" },
+      { word: "HARMONI", clue: "Keselarasan hidup dalam keberagaman masyarakat" },
+      { word: "SINERGI", clue: "Kerja sama positif antar elemen untuk mencapai tujuan dakwah" },
+      { word: "MANDIRI", clue: "Sifat warga Muhammadiyah yang berdaya guna dan tidak mudah bergantung" },
+      { word: "INTEGRITAS", clue: "Kesatuan antara keimanan, ucapan, dan perbuatan nyata" },
+      { word: "DERMAWAN", clue: "Sikap suka berbagi kepada fakir miskin sebagaimana spirit Surah Al-Ma'un" },
+      { word: "JUJUR", clue: "Sifat siddiq yang wajib dimiliki setiap Muslim dan kader persyarikatan" },
+      { word: "BIJAKSANA", clue: "Cara berdakwah dengan hikmah sebagaimana ajaran Al-Quran" },
+      { word: "TADARUS", clue: "Kegiatan membaca dan mengkaji Al-Quran secara bersama-sama" },
+      { word: "KAJIAN", clue: "Forum belajar ilmu agama dan kemuhammadiyahan secara rutin" },
+      { word: "KHAIR", clue: "Kebaikan universal; bagian dari ungkapan Fastabiqul ... (berlomba dalam kebaikan)" },
+      { word: "FASTABIQUL", clue: "Semboyan Muhammadiyah untuk berlomba-lomba dalam kebaikan (... Khairat)" }
+    ];
+
+    // =========================================================
+    // STATE GAME & THEME
+    // =========================================================
+    const MAX_LEVEL = 10;
+    const INITIAL_LIVES = 3;
+    const POINTS_PER_CORRECT = 10;
+    const EXCHANGE_COST = 100;
+
+    let state = {
+      level: 1,
+      lives: INITIAL_LIVES,
+      points: 0,
+      usedWords: new Set(),
+      puzzle: null,
+      activeWordId: null,
+      focusedCell: null
+    };
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("btn-theme").textContent = isDark ? "🌙" : "☀️";
+    }
+
+    // =========================================================
+    // GENERATOR TTS DINAMIS (ANTI-HANG, 5 MENDATAR + 5 MENURUN)
+    // =========================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateCrossword(pool, isFallback = false) {
+      const GRID_SIZE = 19;
+      const TARGET_ACROSS = 5;
+      const TARGET_DOWN = 5;
+      const maxAttempts = isFallback ? 200 : 80;
+
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        const candidates = shuffle(pool);
+        const grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+        const usedA = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(false));
+        const usedD = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(false));
+        const placed = [];
+
+        const firstIdx = candidates.findIndex(w => w.word.length >= 6 && w.word.length <= 10);
+        if (firstIdx === -1) break;
+        const first = candidates.splice(firstIdx, 1)[0];
+
+        const startR = Math.floor(GRID_SIZE / 2);
+        const startC = Math.floor((GRID_SIZE - first.word.length) / 2);
+
+        placeWordOnGrid(grid, usedA, usedD, first, startR, startC, "across");
+        placed.push({ ...first, r: startR, c: startC, dir: "across" });
+
+        let acrossCount = 1;
+        let downCount = 0;
+        let progress = true;
+
+        while ((acrossCount < TARGET_ACROSS || downCount < TARGET_DOWN) && progress) {
+          progress = false;
+          const dirsToTry = [];
+          if (downCount < TARGET_DOWN && (downCount <= acrossCount || acrossCount >= TARGET_ACROSS)) {
+            dirsToTry.push("down");
+            if (acrossCount < TARGET_ACROSS) dirsToTry.push("across");
+          } else {
+            if (acrossCount < TARGET_ACROSS) dirsToTry.push("across");
+            if (downCount < TARGET_DOWN) dirsToTry.push("down");
+          }
+
+          for (let i = 0; i < candidates.length; i++) {
+            const cand = candidates[i];
+            let bestPlacement = null;
+
+            for (const dir of dirsToTry) {
+              if (dir === "across" && acrossCount >= TARGET_ACROSS) continue;
+              if (dir === "down" && downCount >= TARGET_DOWN) continue;
+
+              const placement = findBestPlacement(grid, usedA, usedD, cand.word, dir, GRID_SIZE);
+              if (placement && (!bestPlacement || placement.score > bestPlacement.score)) {
+                bestPlacement = placement;
+              }
+            }
+
+            if (bestPlacement) {
+              placeWordOnGrid(grid, usedA, usedD, cand, bestPlacement.r, bestPlacement.c, bestPlacement.dir);
+              placed.push({ ...cand, r: bestPlacement.r, c: bestPlacement.c, dir: bestPlacement.dir });
+              if (bestPlacement.dir === "across") acrossCount++;
+              else downCount++;
+              candidates.splice(i, 1);
+              progress = true;
+              break;
+            }
+          }
+        }
+
+        if (acrossCount === TARGET_ACROSS && downCount === TARGET_DOWN) {
+          return finalizePuzzle(grid, placed, GRID_SIZE);
+        }
+      }
+
+      if (!isFallback) {
+        return generateCrossword(QUESTION_BANK, true);
+      }
+      // Pengaman terakhir (tidak akan pernah crash)
+      return generateCrossword(QUESTION_BANK, true);
+    }
+
+    function placeWordOnGrid(grid, usedA, usedD, item, r, c, dir) {
+      for (let i = 0; i < item.word.length; i++) {
+        const rr = dir === "across" ? r : r + i;
+        const cc = dir === "across" ? c + i : c;
+        grid[rr][cc] = item.word[i];
+        if (dir === "across") usedA[rr][cc] = true;
+        else usedD[rr][cc] = true;
+      }
+    }
+
+    function findBestPlacement(grid, usedA, usedD, word, dir, size) {
+      const len = word.length;
+      let best = null;
+      const center = size / 2;
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const ch = grid[r][c];
+          if (!ch) continue;
+
+          for (let k = 0; k < len; k++) {
+            if (word[k] !== ch) continue;
+
+            const startR = dir === "across" ? r : r - k;
+            const startC = dir === "across" ? c - k : c;
+            const endR = dir === "across" ? startR : startR + len - 1;
+            const endC = dir === "across" ? startC + len - 1 : startC;
+
+            if (startR < 0 || startC < 0 || endR >= size || endC >= size) continue;
+
+            const beforeR = dir === "across" ? startR : startR - 1;
+            const beforeC = dir === "across" ? startC - 1 : startC;
+            const afterR = dir === "across" ? startR : endR + 1;
+            const afterC = dir === "across" ? endC + 1 : startC;
+
+            if (beforeR >= 0 && beforeC >= 0 && grid[beforeR][beforeC] !== null) continue;
+            if (afterR < size && afterC < size && grid[afterR][afterC] !== null) continue;
+
+            let valid = true;
+            let intersections = 0;
+
+            for (let i = 0; i < len; i++) {
+              const rr = dir === "across" ? startR : startR + i;
+              const cc = dir === "across" ? startC + i : startC;
+              const existing = grid[rr][cc];
+
+              if (existing !== null) {
+                if (existing !== word[i]) { valid = false; break; }
+                if ((dir === "across" && usedA[rr][cc]) || (dir === "down" && usedD[rr][cc])) {
+                  valid = false;
+                  break;
+                }
+                intersections++;
+              } else {
+                if (dir === "across") {
+                  if (rr > 0 && grid[rr - 1][cc] !== null) { valid = false; break; }
+                  if (rr < size - 1 && grid[rr + 1][cc] !== null) { valid = false; break; }
+                } else {
+                  if (cc > 0 && grid[rr][cc - 1] !== null) { valid = false; break; }
+                  if (cc < size - 1 && grid[rr][cc + 1] !== null) { valid = false; break; }
+                }
+              }
+            }
+
+            if (valid && intersections > 0) {
+              const midR = (startR + endR) / 2;
+              const midC = (startC + endC) / 2;
+              const dist = Math.abs(midR - center) + Math.abs(midC - center);
+              const score = intersections * 15 - dist;
+
+              if (!best || score > best.score) {
+                best = { r: startR, c: startC, dir, score };
+              }
+            }
+          }
+        }
+      }
+      return best;
+    }
+
+    function finalizePuzzle(rawGrid, placed, size) {
+      let minR = size, maxR = 0, minC = size, maxC = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (rawGrid[r][c] !== null) {
+            if (r < minR) minR = r;
+            if (r > maxR) maxR = r;
+            if (c < minC) minC = c;
+            if (c > maxC) maxC = c;
+          }
+        }
+      }
+
+      const rows = maxR - minR + 1;
+      const cols = maxC - minC + 1;
+
+      const grid = Array.from({ length: rows }, (_, r) =>
+        Array.from({ length: cols }, (_, c) => {
+          const letter = rawGrid[r + minR][c + minC];
+          return letter
+            ? { letter, userVal: "", num: null, wordIds: [], solved: false }
+            : null;
+        })
+      );
+
+      const words = placed.map((w, idx) => ({
+        id: idx,
+        word: w.word,
+        clue: w.clue,
+        dir: w.dir,
+        r: w.r - minR,
+        c: w.c - minC,
+        num: 0,
+        solved: false,
+        cells: []
+      }));
+
+      let clueNum = 1;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const startingWords = words.filter(w => w.r === r && w.c === c);
+          if (startingWords.length > 0) {
+            grid[r][c].num = clueNum;
+            startingWords.forEach(w => (w.num = clueNum));
+            clueNum++;
+          }
+        }
+      }
+
+      words.forEach(w => {
+        for (let i = 0; i < w.word.length; i++) {
+          const rr = w.dir === "across" ? w.r : w.r + i;
+          const cc = w.dir === "across" ? w.c + i : w.c;
+          w.cells.push({ r: rr, c: cc });
+          grid[rr][cc].wordIds.push(w.id);
+        }
+      });
+
+      return { rows, cols, grid, words };
+    }
+
+    // =========================================================
+    // RENDER & INTERAKSI UI/UX
+    // =========================================================
+    function startLevel(levelNum) {
+      state.level = levelNum;
+      let availablePool = QUESTION_BANK.filter(q => !state.usedWords.has(q.word));
+      if (availablePool.length < 18) {
+        state.usedWords.clear();
+        availablePool = [...QUESTION_BANK];
+      }
+
+      state.puzzle = generateCrossword(availablePool);
+      state.puzzle.words.forEach(w => state.usedWords.add(w.word));
+
+      const firstAcross = state.puzzle.words
+        .filter(w => w.dir === "across")
+        .sort((a, b) => a.num - b.num)[0];
+
+      state.activeWordId = firstAcross.id;
+      state.focusedCell = { r: firstAcross.r, c: firstAcross.c };
+
+      renderBoard();
+      renderClues();
+      updateHUD();
+      highlightSelection();
+      focusInputAt(firstAcross.r, firstAcross.c);
+    }
+
+    function renderBoard() {
+      const container = document.getElementById("crossword-grid");
+      const { rows, cols, grid } = state.puzzle;
+      container.style.gridTemplateColumns = `repeat(${cols}, var(--cell-size))`;
+      container.innerHTML = "";
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const cellData = grid[r][c];
+          const div = document.createElement("div");
+
+          if (!cellData) {
+            div.className = "cell block";
+          } else {
+            div.className = "cell active-cell";
+            div.dataset.r = r;
+            div.dataset.c = c;
+
+            if (cellData.num) {
+              const numSpan = document.createElement("span");
+              numSpan.className = "cell-num";
+              numSpan.textContent = cellData.num;
+              div.appendChild(numSpan);
+            }
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.inputMode = "text";
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.className = "cell-input";
+            input.id = `cell-${r}-${c}`;
+            input.value = cellData.userVal;
+
+            input.addEventListener("click", () => handleCellClick(r, c));
+            input.addEventListener("focus", () => {
+              state.focusedCell = { r, c };
+              highlightSelection();
+            });
+            input.addEventListener("input", (e) => handleInput(e, r, c));
+            input.addEventListener("keydown", (e) => handleKeyDown(e, r, c));
+
+            div.appendChild(input);
+          }
+          container.appendChild(div);
+        }
+      }
+    }
+
+    function renderClues() {
+      const acrossEl = document.getElementById("clues-across");
+      const downEl = document.getElementById("clues-down");
+      acrossEl.innerHTML = "";
+      downEl.innerHTML = "";
+
+      const acrossWords = state.puzzle.words
+        .filter(w => w.dir === "across")
+        .sort((a, b) => a.num - b.num);
+      const downWords = state.puzzle.words
+        .filter(w => w.dir === "down")
+        .sort((a, b) => a.num - b.num);
+
+      const createItem = (w) => {
+        const li = document.createElement("li");
+        li.className = `clue-item ${w.solved ? "done" : ""} ${w.id === state.activeWordId ? "selected" : ""}`;
+        li.id = `clue-${w.id}`;
+        li.innerHTML = `
+          <span class="clue-num">${w.num}</span>
+          <span>${w.clue} <span class="clue-len">(${w.word.length} huruf)</span></span>
+        `;
+        li.onclick = () => selectWord(w.id);
+        return li;
+      };
+
+      acrossWords.forEach(w => acrossEl.appendChild(createItem(w)));
+      downWords.forEach(w => downEl.appendChild(createItem(w)));
+    }
+
+    function selectWord(wordId) {
+      const word = state.puzzle.words.find(w => w.id === wordId);
+      if (!word) return;
+      state.activeWordId = wordId;
+
+      const firstEmpty = word.cells.find(pos => {
+        const cell = state.puzzle.grid[pos.r][pos.c];
+        return !cell.solved && !cell.userVal;
+      }) || word.cells[0];
+
+      state.focusedCell = { r: firstEmpty.r, c: firstEmpty.c };
+      highlightSelection();
+      focusInputAt(firstEmpty.r, firstEmpty.c);
+    }
+
+    function handleCellClick(r, c) {
+      const cell = state.puzzle.grid[r][c];
+      if (!cell) return;
+
+      const isSameCell = state.focusedCell && state.focusedCell.r === r && state.focusedCell.c === c;
+
+      if (isSameCell && cell.wordIds.length > 1) {
+        const otherId = cell.wordIds.find(id => id !== state.activeWordId);
+        if (otherId !== undefined) state.activeWordId = otherId;
+      } else if (!cell.wordIds.includes(state.activeWordId)) {
+        const unsolvedId = cell.wordIds.find(id => !state.puzzle.words.find(w => w.id === id).solved);
+        state.activeWordId = unsolvedId !== undefined ? unsolvedId : cell.wordIds[0];
+      }
+
+      state.focusedCell = { r, c };
+      highlightSelection();
+      focusInputAt(r, c);
+    }
+
+    function handleInput(e, r, c) {
+      const cell = state.puzzle.grid[r][c];
+      const input = e.target;
+
+      if (cell.solved) {
+        input.value = cell.letter;
+        moveCursor(1);
+        return;
+      }
+
+      // Ambil huruf terakhir yang diketik agar menimpa huruf lama berjalan mulus di Desktop & Mobile
+      const typed = (e.data || input.value || "").toUpperCase().replace(/[^A-Z]/g, "");
+      const char = typed.slice(-1);
+      input.value = char;
+      cell.userVal = char;
+
+      if (char) {
+        moveCursor(1);
+      }
+    }
+
+    function handleKeyDown(e, r, c) {
+      const cell = state.puzzle.grid[r][c];
+      const input = e.target;
+
+      if (e.key === "Enter") {
+        e.preventDefault();
+        checkActiveWord();
+        return;
+      }
+
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        if (!cell.solved && cell.userVal) {
+          cell.userVal = "";
+          input.value = "";
+        } else {
+          moveCursor(-1, true);
+        }
+        return;
+      }
+
+      if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) {
+        e.preventDefault();
+        const dr = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+        const dc = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        const nr = r + dr;
+        const nc = c + dc;
+        if (
+          nr >= 0 && nr < state.puzzle.rows &&
+          nc >= 0 && nc < state.puzzle.cols &&
+          state.puzzle.grid[nr][nc]
+        ) {
+          handleCellClick(nr, nc);
+        }
+      }
+    }
+
+    function moveCursor(step, clearTargetIfUnlocked = false) {
+      const word = state.puzzle.words.find(w => w.id === state.activeWordId);
+      if (!word || !state.focusedCell) return;
+
+      const idx = word.cells.findIndex(
+        pos => pos.r === state.focusedCell.r && pos.c === state.focusedCell.c
+      );
+      if (idx === -1) return;
+
+      let nextIdx = idx + step;
+      while (nextIdx >= 0 && nextIdx < word.cells.length) {
+        const pos = word.cells[nextIdx];
+        const targetCell = state.puzzle.grid[pos.r][pos.c];
+        if (!targetCell.solved) {
+          state.focusedCell = { r: pos.r, c: pos.c };
+          if (clearTargetIfUnlocked) {
+            targetCell.userVal = "";
+            const inp = document.getElementById(`cell-${pos.r}-${pos.c}`);
+            if (inp) inp.value = "";
+          }
+          highlightSelection();
+          focusInputAt(pos.r, pos.c);
+          return;
+        }
+        nextIdx += step;
+      }
+    }
+
+    function focusInputAt(r, c) {
+      const inp = document.getElementById(`cell-${r}-${c}`);
+      if (inp) inp.focus({ preventScroll: true });
+    }
+
+    function highlightSelection() {
+      const word = state.puzzle.words.find(w => w.id === state.activeWordId);
+
+      document.querySelectorAll(".cell.active-cell").forEach(el => {
+        el.classList.remove("in-word", "focused");
+      });
+
+      if (word) {
+        word.cells.forEach(pos => {
+          const cellEl = document.querySelector(`.cell[data-r="${pos.r}"][data-c="${pos.c}"]`);
+          if (cellEl) cellEl.classList.add("in-word");
+        });
+
+        document.getElementById("active-badge").textContent =
+          `${word.num} ${word.dir === "across" ? "MENDATAR" : "MENURUN"} • ${word.word.length} HURUF`;
+        document.getElementById("active-clue-text").textContent = word.clue;
+      }
+
+      if (state.focusedCell) {
+        const focusEl = document.querySelector(
+          `.cell[data-r="${state.focusedCell.r}"][data-c="${state.focusedCell.c}"]`
+        );
+        if (focusEl) focusEl.classList.add("focused");
+      }
+
+      document.querySelectorAll(".clue-item").forEach(el => el.classList.remove("selected"));
+      if (word) {
+        const clueEl = document.getElementById(`clue-${word.id}`);
+        if (clueEl) clueEl.classList.add("selected");
+      }
+    }
+
+    // =========================================================
+    // LOGIKA CEK JAWABAN, SKOR, NYAWA & LEVEL
+    // =========================================================
+    function checkActiveWord() {
+      const word = state.puzzle.words.find(w => w.id === state.activeWordId);
+      if (!word) return;
+
+      if (word.solved) {
+        showToast("Kata ini sudah terjawab benar!", "success");
+        return;
+      }
+
+      const userAnswer = word.cells.map(pos => {
+        const cell = state.puzzle.grid[pos.r][pos.c];
+        return cell.solved ? cell.letter : (cell.userVal || "");
+      }).join("");
+
+      if (userAnswer.length < word.word.length) {
+        showToast("Lengkapi semua huruf pada kata ini terlebih dahulu!", "warning");
+        return;
+      }
+
+      if (userAnswer === word.word) {
+        word.solved = true;
+        word.cells.forEach(pos => {
+          const cell = state.puzzle.grid[pos.r][pos.c];
+          cell.solved = true;
+          cell.userVal = cell.letter;
+          const inp = document.getElementById(`cell-${pos.r}-${pos.c}`);
+          if (inp) inp.value = cell.letter;
+          const cellEl = document.querySelector(`.cell[data-r="${pos.r}"][data-c="${pos.c}"]`);
+          if (cellEl) cellEl.classList.add("solved");
+        });
+
+        state.points += POINTS_PER_CORRECT;
+        updateHUD();
+        renderClues();
+        showToast(`Benar! "${word.word}" (+${POINTS_PER_CORRECT} Poin)`, "success");
+
+        const solvedCount = state.puzzle.words.filter(w => w.solved).length;
+        if (solvedCount === state.puzzle.words.length) {
+          setTimeout(handleLevelComplete, 450);
+        } else {
+          const nextWord = state.puzzle.words.find(w => !w.solved);
+          if (nextWord) selectWord(nextWord.id);
+        }
+      } else {
+        state.lives = Math.max(0, state.lives - 1);
+        updateHUD();
+
+        word.cells.forEach(pos => {
+          const cellEl = document.querySelector(`.cell[data-r="${pos.r}"][data-c="${pos.c}"]`);
+          if (cellEl) {
+            cellEl.classList.remove("wrong-shake");
+            void cellEl.offsetWidth;
+            cellEl.classList.add("wrong-shake");
+          }
+        });
+
+        showToast("Jawaban belum tepat! -1 Nyawa", "error");
+
+        if (state.lives === 0) {
+          setTimeout(handleOutOfLives, 480);
+        }
+      }
+    }
+
+    function clearActiveWord() {
+      const word = state.puzzle.words.find(w => w.id === state.activeWordId);
+      if (!word || word.solved) return;
+
+      word.cells.forEach(pos => {
+        const cell = state.puzzle.grid[pos.r][pos.c];
+        if (!cell.solved) {
+          cell.userVal = "";
+          const inp = document.getElementById(`cell-${pos.r}-${pos.c}`);
+          if (inp) inp.value = "";
+        }
+      });
+
+      selectWord(word.id);
+    }
+
+    function exchangePointsForLife() {
+      if (state.points < EXCHANGE_COST) {
+        showToast(`Butuh minimal ${EXCHANGE_COST} poin untuk ditukar 1 nyawa.`, "warning");
+        return;
+      }
+      state.points -= EXCHANGE_COST;
+      state.lives += 1;
+      updateHUD();
+      showToast("Berhasil! 100 Poin ditukar menjadi +1 Nyawa ❤️", "success");
+    }
+
+    function updateHUD() {
+      document.getElementById("hud-level").textContent = state.level;
+      document.getElementById("hud-lives").textContent = state.lives;
+      document.getElementById("hud-points").textContent = state.points;
+      document.getElementById("btn-exchange").disabled = state.points < EXCHANGE_COST;
+
+      if (state.puzzle) {
+        const solvedCount = state.puzzle.words.filter(w => w.solved).length;
+        const total = state.puzzle.words.length;
+        document.getElementById("level-progress-text").textContent = `${solvedCount}/${total} Soal`;
+        document.getElementById("level-progress-fill").style.width = `${(solvedCount / total) * 100}%`;
+      }
+    }
+
+    // =========================================================
+    // MODAL NOTIFIKASI LEVEL, TAMAT & GAME OVER
+    // =========================================================
+    function handleLevelComplete() {
+      if (state.level < MAX_LEVEL) {
+        openModal({
+          icon: "🎉",
+          title: `Selamat! Level ${state.level} Selesai!`,
+          desc: `Masya Allah, Anda berhasil menyelesaikan 10 soal Al-Islam & Kemuhammadiyahan pada Level ${state.level}. Siap melanjutkan ke level berikutnya?`,
+          actions: [
+            {
+              text: `Lanjut ke Level ${state.level + 1} ➡️`,
+              cls: "btn btn-primary",
+              onClick: () => {
+                closeModal();
+                startLevel(state.level + 1);
+              }
+            }
+          ]
+        });
+      } else {
+        openModal({
+          icon: "🏆",
+          title: "Alhamdulillah! Semua 10 Level Selesai!",
+          desc: `Luar biasa! Anda telah menamatkan seluruh 10 Level TTS Al-Islam & Kemuhammadiyahan. Anda dapat menukar poin (100 poin = 1 nyawa) atau memulai sesi baru dengan susunan soal yang berbeda.`,
+          actions: [
+            ...(state.points >= EXCHANGE_COST
+              ? [{
+                  text: "➕ Tukar 100 Poin jadi +1 Nyawa",
+                  cls: "btn btn-ghost",
+                  onClick: () => {
+                    exchangePointsForLife();
+                    handleLevelComplete();
+                  }
+                }]
+              : []),
+            {
+              text: "🔄 Main Lagi dari Level 1 (Soal Baru)",
+              cls: "btn btn-primary",
+              onClick: () => {
+                closeModal();
+                resetGame();
+              }
+            }
+          ]
+        });
+      }
+    }
+
+    function handleOutOfLives() {
+      const canExchange = state.points >= EXCHANGE_COST;
+      const actions = [];
+
+      if (canExchange) {
+        actions.push({
+          text: "❤️ Tukar 100 Poin (+1 Nyawa) & Lanjutkan",
+          cls: "btn btn-primary",
+          onClick: () => {
+            exchangePointsForLife();
+            closeModal();
+          }
+        });
+      }
+
+      actions.push({
+        text: "🔄 Mulai Ulang dari Level 1",
+        cls: canExchange ? "btn btn-ghost" : "btn btn-primary",
+        onClick: () => {
+          closeModal();
+          resetGame();
+        }
+      });
+
+      openModal({
+        icon: "💔",
+        title: "Nyawa Habis!",
+        desc: canExchange
+          ? "Kesempatan menjawab Anda habis, tetapi poin Anda mencukupi untuk ditukar menjadi nyawa tambahan agar bisa melanjutkan permainan!"
+          : "Kesempatan menjawab Anda habis dan poin belum mencukupi (100 poin) untuk ditukar nyawa. Yuk coba lagi dengan susunan soal baru!",
+        actions
+      });
+    }
+
+    function resetGame() {
+      state.level = 1;
+      state.lives = INITIAL_LIVES;
+      state.points = 0;
+      state.usedWords.clear();
+      startLevel(1);
+    }
+
+    function openModal({ icon, title, desc, actions }) {
+      document.getElementById("modal-icon").textContent = icon;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-desc").textContent = desc;
+      document.getElementById("m-level").textContent = `${state.level}/${MAX_LEVEL}`;
+      document.getElementById("m-points").textContent = state.points;
+      document.getElementById("m-lives").textContent = state.lives;
+
+      const actionsWrap = document.getElementById("modal-actions");
+      actionsWrap.innerHTML = "";
+      actions.forEach(a => {
+        const btn = document.createElement("button");
+        btn.className = a.cls;
+        btn.textContent = a.text;
+        btn.onclick = a.onClick;
+        actionsWrap.appendChild(btn);
+      });
+
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = "") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = `toast show ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2600);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      startLevel(1);
+    });
+  </script>
+</body>
+</html>
