@@ -11,7 +11,7 @@ const SITE_CONFIG = {
     {
       label: "Giat Gukar",
       icon: "users",
-      url: "giat-gukar.html",
+      url: "index.html",
       submenus: [
         { label: "Presensi Gukar", url: "index.html" },
         { label: "Rekapitulasi", url: "giat-gukar-rekap.html" }
