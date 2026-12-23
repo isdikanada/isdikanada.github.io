@@ -7,6 +7,10 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (Tambahan untuk Navbar, MODIF NAVBAR) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -141,6 +145,11 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT, MODIF NAVBAR (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+  
   <!-- MAIN CONTAINER -->
   <div class="max-w-7xl w-full mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6 flex-1 flex flex-col gap-5">
 
@@ -668,6 +677,11 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR, MODIF NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="navbar.js"></script>
+  
   <!-- ======================================================================= -->
   <!-- JAVASCRIPT APPLICATION LOGIC                                            -->
   <!-- ======================================================================= -->
