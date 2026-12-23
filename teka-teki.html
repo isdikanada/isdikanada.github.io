@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TTS</title>
+
+  <!-- Tailwind CSS (Preflight dimatikan agar CSS asli TTS tetap utuh) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false }
+    };
+  </script>
+  <!-- Lucide Icons untuk Navbar -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   
   <style>
     /* =========================================================
@@ -93,14 +103,19 @@
       background-image: var(--bg-gradient);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 14px;
+      /* padding: 14px; <-- HAPUS atau pindahkan ke .app-shell */
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .app-shell {
       max-width: 1120px;
       margin: 0 auto;
+      padding: 14px; /* <-- PINDAHKAN KE SINI */
     }
+
+    /* Reset ringan khusus Navbar karena Tailwind Preflight dimatikan */
+    #app-navbar a { text-decoration: none; }
+    #app-navbar button { border: none; background: transparent; cursor: pointer; }
 
     /* Zorin Top Window Bar */
     .topbar {
@@ -640,16 +655,10 @@
       .brand h1 { font-size: 0.98rem; }
     }
   </style>
-
-   <!-- Lucide Icons (Tambahan untuk Navbar, MODIF NAVBAR) -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  
 </head>
 <body>
 
-   <!-- ========================================================= -->
-  <!-- WADAH NAVBAR TERPUSAT, MODIF NAVBAR (Otomatis diisi oleh navbar.js)     -->
-  <!-- ========================================================= -->
+  <!-- Wadah Navbar Otomatis -->
   <div id="app-navbar" class="relative z-50"></div>
   
   <div class="app-shell">
@@ -744,11 +753,6 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- SCRIPT PUSAT MENU NAVBAR, MODIF NAVBAR                                  -->
-  <!-- ========================================================= -->
-  <script src="navbar.js"></script>
-  
   <script>
     // =========================================================
     // BANK SOAL AL-ISLAM & KEMUHAMMADIYAHAN (120 SOAL VALID)
@@ -1632,5 +1636,8 @@
       startLevel(1);
     });
   </script>
+
+  <!-- Script Pusat Menu Navbar -->
+  <script src="navbar.js"></script>  
 </body>
 </html>
