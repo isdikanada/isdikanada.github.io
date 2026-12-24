@@ -13,6 +13,15 @@ const SITE_CONFIG = {
       ]
     },
     {
+      label: "Perdina",
+      icon: "users",
+      url: "perdina/index.html",
+      submenus: [
+        { label: "Perdina", url: "/index.html" },
+        { label: "Rekapitulasi", url: "/rekap-gukar.html" }
+      ]
+    },
+    {
       label: "TPA",
       icon: "book-open",
       url: "/tpa-baitulilmi/index.html",
