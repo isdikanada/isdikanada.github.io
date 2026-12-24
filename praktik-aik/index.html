@@ -1,1 +1,1075 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubrik Asesmen Praktik Al-Islam - SMK Muhammadiyah Wonosari</title>
+  <meta name="robots" content="noindex, nofollow" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- jsPDF & jsPDF-AutoTable untuk Ekspor PDF A4 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              darkGreen: '#064e3b',
+              emerald: '#047857',
+              ocean: '#0369a1',
+              deepBlue: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Zorin OS + iOS Glassmorphism Base Theme */
+    body {
+      background-color: #eef3f7;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(6, 78, 59, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(3, 105, 161, 0.16) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.10) 0px, transparent 60%);
+      background-attachment: fixed;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* iOS Frosted White Glass Card */
+    .ios-glass {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 
+        0 10px 30px -5px rgba(15, 23, 42, 0.05),
+        0 4px 12px -2px rgba(6, 78, 59, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .ios-glass-subtle {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* Gradasi Hijau Tua - Biru Modern Elegan */
+    .gradient-primary {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 45%, #0369a1 100%);
+    }
+
+    .gradient-pdf {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 50%, #047857 100%);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #0369a1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Animasi Transisi Smooth ala macOS */
+    .macos-transition {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .macos-card-hover:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 
+        0 20px 35px -10px rgba(6, 78, 59, 0.14),
+        0 8px 16px -4px rgba(3, 105, 161, 0.08);
+      border-color: rgba(255, 255, 255, 1);
+    }
+
+    .macos-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    @keyframes macosFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-macos-enter {
+      animation: macosFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar elegan */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.5);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(4, 120, 87, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-emerald-600 selection:text-white">
+
+  <!-- Toast Notification (Pengganti alert() agar 100% berfungsi di Google Sites) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+  <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+  
+  <!-- Container Utama -->
+  <div id="top-anchor" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 space-y-6">
+
+    <!-- HEADER SECTION -->
+    <header class="ios-glass rounded-[28px] p-5 sm:p-7 animate-macos-enter">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        
+        <!-- Kiri: Identitas Aplikasi -->
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] gradient-primary flex items-center justify-center text-white shadow-lg shadow-emerald-900/20 shrink-0">
+            <i data-lucide="book-open-check" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-900/10 text-emerald-900 text-[11px] font-semibold tracking-wide uppercase mb-1">
+              <i data-lucide="sparkles" class="w-3 h-3 text-emerald-700"></i>
+              <span>Sistem Informasi Penilaian</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight gradient-text leading-tight">
+              RUBRIK ASESMEN PRAKTIK AL-ISLAM
+            </h1>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 flex items-center gap-1.5 mt-1">
+              <i data-lucide="school" class="w-4 h-4 text-sky-700 shrink-0"></i>
+              <span>SMK MUHAMMADIYAH WONOSARI</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Kanan: Tanggal Hari Ini (Responsif HP & Tablet/Laptop) -->
+        <div class="flex items-center justify-between md:justify-end border-t md:border-t-0 pt-3 md:pt-0 border-slate-200/70">
+          <span class="text-[11px] font-medium text-slate-500 md:hidden flex items-center gap-1">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-700"></i> Tanggal Hari Ini
+          </span>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl ios-glass-subtle shadow-sm text-xs font-semibold text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-sky-700"></i>
+            <span id="current-date" class="tracking-tight">Memuat tanggal...</span>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- RINGKASAN JUMLAH SKOR & KATEGORI PER RUBRIK PENILAIAN -->
+    <section aria-label="Ringkasan Skor per Rubrik" class="space-y-3 animate-macos-enter" style="animation-delay: 0.08s;">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-xl bg-emerald-800/10 text-emerald-800 flex items-center justify-center">
+            <i data-lucide="award" class="w-4 h-4"></i>
+          </div>
+          <h2 class="text-sm sm:text-base font-bold text-slate-800">
+            Rekapitulasi Skor Maksimal per Rubrik Penilaian
+          </h2>
+        </div>
+        <div id="total-summary-badge" class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-700"></i>
+          <span>Menghitung komponen penilaian...</span>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Skor per Rubrik -->
+      <div id="rubrik-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+        <div class="ios-glass rounded-[24px] p-4 animate-pulse space-y-2.5">
+          <div class="h-4 bg-slate-200/80 rounded-full w-2/3"></div>
+          <div class="h-3 bg-slate-200/70 rounded-full w-1/2"></div>
+          <div class="h-7 bg-slate-200/80 rounded-xl w-1/3 mt-2"></div>
+        </div>
+        <div class="ios-glass rounded-[24px] p-4 animate-pulse space-y-2.5 hidden sm:block">
+          <div class="h-4 bg-slate-200/80 rounded-full w-3/4"></div>
+          <div class="h-3 bg-slate-200/70 rounded-full w-1/2"></div>
+          <div class="h-7 bg-slate-200/80 rounded-xl w-1/3 mt-2"></div>
+        </div>
+        <div class="ios-glass rounded-[24px] p-4 animate-pulse space-y-2.5 hidden lg:block">
+          <div class="h-4 bg-slate-200/80 rounded-full w-2/3"></div>
+          <div class="h-3 bg-slate-200/70 rounded-full w-2/5"></div>
+          <div class="h-7 bg-slate-200/80 rounded-xl w-1/3 mt-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTROL FILTER, PENCARIAN & EKSPOR PDF -->
+    <section class="ios-glass rounded-[26px] p-4 sm:p-5 animate-macos-enter" style="animation-delay: 0.14s;">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+        
+        <!-- Filter Kelas -->
+        <div class="lg:col-span-2 space-y-1.5">
+          <label for="filter-kelas" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 ml-1">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-emerald-700"></i>
+            <span>Filter Kelas</span>
+          </label>
+          <div class="relative">
+            <select id="filter-kelas" class="w-full appearance-none rounded-2xl bg-white/85 border border-slate-200/90 px-3.5 py-2.5 pr-9 text-xs sm:text-sm font-medium text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/40 focus:border-emerald-600 macos-transition cursor-pointer">
+              <option value="ALL">Semua Kelas</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- Filter Rubrik Penilaian Praktik -->
+        <div class="lg:col-span-4 space-y-1.5">
+          <label for="filter-rubrik" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 ml-1">
+            <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-sky-700"></i>
+            <span>Filter Rubrik Penilaian Praktik</span>
+          </label>
+          <div class="relative">
+            <select id="filter-rubrik" class="w-full appearance-none rounded-2xl bg-white/85 border border-slate-200/90 px-3.5 py-2.5 pr-9 text-xs sm:text-sm font-medium text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-600/40 focus:border-sky-600 macos-transition cursor-pointer">
+              <option value="ALL">Semua Rubrik Penilaian</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- Pencarian Kata Kunci -->
+        <div class="lg:col-span-3 space-y-1.5">
+          <label for="search-input" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 ml-1">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-emerald-700"></i>
+            <span>Cari Kategori / Indikator</span>
+          </label>
+          <div class="relative">
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Ketik kata kunci..." 
+              class="w-full rounded-2xl bg-white/85 border border-slate-200/90 pl-3.5 pr-9 py-2.5 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/40 focus:border-emerald-600 macos-transition"
+            />
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi: Reset, Segarkan & Ekspor PDF A4 -->
+        <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <button 
+            id="btn-reset" 
+            type="button"
+            title="Atur ulang semua filter"
+            class="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-white/90 hover:bg-white border border-slate-200/90 px-3 py-2.5 text-xs font-bold text-slate-700 shadow-sm macos-transition macos-btn cursor-pointer"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-slate-600"></i>
+            <span>Reset</span>
+          </button>
+
+          <button 
+            id="btn-refresh" 
+            type="button"
+            title="Muat ulang data terbaru dari Database"
+            class="inline-flex items-center justify-center gap-1.5 rounded-2xl gradient-primary text-white px-3 py-2.5 text-xs font-bold shadow-md shadow-emerald-900/15 hover:opacity-95 macos-transition macos-btn cursor-pointer"
+          >
+            <span id="refresh-icon-wrap" class="inline-flex items-center">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="hidden xl:inline">Segarkan</span>
+          </button>
+
+          <button 
+            id="btn-export-pdf" 
+            type="button"
+            title="Unduh Dokumen PDF Ukuran A4 Sesuai Filter"
+            class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-2xl gradient-pdf text-white px-3.5 py-2.5 text-xs font-bold shadow-md shadow-sky-900/20 hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed macos-transition macos-btn cursor-pointer whitespace-nowrap"
+          >
+            <i data-lucide="file-down" class="w-3.5 h-3.5 shrink-0"></i>
+            <span id="pdf-btn-text">Ekspor PDF</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TABEL INFORMASI RUBRIK PENILAIAN ASESMEN PRAKTIK -->
+    <main id="tabel-section" class="ios-glass rounded-[28px] overflow-hidden animate-macos-enter" style="animation-delay: 0.2s;">
+      
+      <!-- Header Tabel -->
+      <div class="px-5 py-4 border-b border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white/40">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl gradient-primary text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="table-properties" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-800">
+              Informasi Rubrik Penilaian Asesmen Praktik Al-Islam
+            </h2>
+            <p class="text-[11px] text-slate-500">
+              Panduan kriteria, indikator penilaian, dan bobot skor maksimal untuk guru penguji
+            </p>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-900/10 text-sky-900 text-xs font-bold self-start sm:self-auto">
+          <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+          <span id="row-counter">0 Data Ditampilkan</span>
+        </div>
+      </div>
+
+      <!-- Status Loading / Error -->
+      <div id="status-container" class="p-10 text-center space-y-3"></div>
+
+      <!-- Wrapper Tabel Responsif -->
+      <div id="table-wrapper" class="hidden overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="gradient-primary text-white text-xs uppercase tracking-wider">
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap w-14 text-center">
+                <div class="inline-flex items-center justify-center gap-1">
+                  <i data-lucide="hash" class="w-3.5 h-3.5 text-emerald-200"></i>
+                  <span>No</span>
+                </div>
+              </th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap min-w-[180px]">
+                <div class="inline-flex items-center gap-1.5">
+                  <i data-lucide="book-marked" class="w-3.5 h-3.5 text-emerald-200"></i>
+                  <span>Rubrik Penilaian Praktik</span>
+                </div>
+              </th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap min-w-[170px]">
+                <div class="inline-flex items-center gap-1.5">
+                  <i data-lucide="folder-check" class="w-3.5 h-3.5 text-emerald-200"></i>
+                  <span>Kategori Penilaian</span>
+                </div>
+              </th>
+              <th scope="col" class="py-3.5 px-4 font-bold min-w-[260px]">
+                <div class="inline-flex items-center gap-1.5">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-200"></i>
+                  <span>Indikator</span>
+                </div>
+              </th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap text-center min-w-[110px]">
+                <div class="inline-flex items-center justify-center gap-1.5">
+                  <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-300"></i>
+                  <span>Skor Max</span>
+                </div>
+              </th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap text-center min-w-[110px]">
+                <div class="inline-flex items-center justify-center gap-1.5">
+                  <i data-lucide="users" class="w-3.5 h-3.5 text-sky-200"></i>
+                  <span>Kelas</span>
+                </div>
+              </th>
+              <th scope="col" class="py-3.5 px-4 font-bold min-w-[200px]">
+                <div class="inline-flex items-center gap-1.5">
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-sky-200"></i>
+                  <span>Keterangan</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="rubrik-table-body" class="divide-y divide-slate-200/70 text-xs sm:text-sm text-slate-700 bg-white/50"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty State saat filter tidak menemukan hasil -->
+      <div id="empty-filter-state" class="hidden p-10 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-slate-200/70 text-slate-500 flex items-center justify-center mx-auto">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <p class="text-sm font-bold text-slate-700">Tidak ada kriteria rubrik yang sesuai filter</p>
+        <p class="text-xs text-slate-500">Coba ubah pilihan Kelas, Rubrik Penilaian, atau kata kunci pencarian Anda.</p>
+        <button id="btn-empty-reset" type="button" class="inline-flex items-center gap-1.5 rounded-2xl gradient-primary text-white px-4 py-2 text-xs font-bold shadow-sm macos-transition macos-btn cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Tampilkan Semua Data</span>
+        </button>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Tombol Navigasi Cepat Kembali ke Atas -->
+  <button 
+    id="btn-back-to-top" 
+    type="button" 
+    title="Kembali ke atas"
+    class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-2xl gradient-primary text-white shadow-lg shadow-emerald-900/25 flex items-center justify-center opacity-0 pointer-events-none translate-y-4 macos-transition macos-btn cursor-pointer"
+  >
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- FOOTER SEDERHANA -->
+  <footer class="w-full py-4 px-4 mt-auto">
+    <div class="max-w-7xl mx-auto ios-glass-subtle rounded-2xl py-3 px-5 flex items-center justify-center gap-2 text-center">
+      <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+      <span class="text-xs font-bold tracking-wider text-slate-700 uppercase">
+        RUBRIK ASESMEN PRAKTIK AL-ISLAM
+      </span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="../navbar.js"></script>
+  
+  <!-- SCRIPT UTAMA -->
+  <script>
+    const SPREADSHEET_ID = '1u4YsDwskMzrSuGxDZIgj1lxmjckoc50V5VEvuZbDMYo';
+    const SHEET_NAME = 'DESKRIPSI_RUBRIK';
+
+    let rawRubrikData = [];
+    let currentFilteredData = [];
+    let currentGroupedSummaries = [];
+
+    // Helper: Notifikasi Toast ala macOS (Aman untuk iframe Google Sites)
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'border-emerald-200 bg-white/95 text-emerald-900',
+        info: 'border-sky-200 bg-white/95 text-sky-900',
+        error: 'border-rose-200 bg-white/95 text-rose-900'
+      };
+      const iconName = type === 'error' ? 'alert-circle' : (type === 'info' ? 'info' : 'check-circle-2');
+      const iconColor = type === 'error' ? 'text-rose-600' : (type === 'info' ? 'text-sky-600' : 'text-emerald-600');
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-lg backdrop-blur-xl text-xs font-bold macos-transition translate-x-6 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${iconName}" class="w-4 h-4 shrink-0 ${iconColor}"></i>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-6', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-x-6', 'opacity-0');
+        setTimeout(() => toast.remove(), 350);
+      }, 3200);
+    }
+
+    // Format Tanggal Indonesia
+    function getFormattedIndonesianDate() {
+      const now = new Date();
+      return now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function renderCurrentDate() {
+      document.getElementById('current-date').textContent = getFormattedIndonesianDate();
+    }
+
+    // Render Loading State di Status Container
+    function renderLoadingState() {
+      const statusContainer = document.getElementById('status-container');
+      statusContainer.innerHTML = `
+        <div class="w-12 h-12 rounded-2xl gradient-primary text-white flex items-center justify-center mx-auto shadow-md animate-bounce">
+          <i data-lucide="cloud-download" class="w-6 h-6"></i>
+        </div>
+        <p class="text-sm font-bold text-slate-700">Menghubungkan ke alam semesta...</p>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">
+          Mengambil data rubrik secara langsung dari database <span class="font-semibold text-emerald-800">...</span>.
+        </p>
+      `;
+      lucide.createIcons();
+    }
+
+    // Mengambil Data Langsung dari Google Spreadsheet
+    async function fetchSpreadsheetData(isManualRefresh = false) {
+      const statusContainer = document.getElementById('status-container');
+      const tableWrapper = document.getElementById('table-wrapper');
+      const emptyState = document.getElementById('empty-filter-state');
+      const refreshIconWrap = document.getElementById('refresh-icon-wrap');
+
+      refreshIconWrap?.classList.add('animate-spin');
+      renderLoadingState();
+      statusContainer.classList.remove('hidden');
+      tableWrapper.classList.add('hidden');
+      emptyState.classList.add('hidden');
+
+      const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}&headers=1`;
+
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Gagal terhubung ke server.');
+        
+        const text = await response.text();
+        const startIdx = text.indexOf('{');
+        const endIdx = text.lastIndexOf('}');
+        if (startIdx === -1 || endIdx === -1) {
+          throw new Error('Format respons database tidak valid. Pastikan data DESKRIPSI_RUBRIK tersedia dan dapat diakses publik.');
+        }
+
+        const data = JSON.parse(text.substring(startIdx, endIdx + 1));
+        if (data.status === 'error') {
+          throw new Error(data.errors?.[0]?.detailed_message || 'Terjadi kesalahan saat membaca sheet.');
+        }
+
+        const rows = data.table?.rows || [];
+        
+        // Pemetaan Kolom: A=no, B=kelas, C=rubrik_penilaian_praktik, D=kategori_penilaian, E=indikator, F=skor_max, G=keterangan
+        rawRubrikData = rows
+          .map((row, idx) => {
+            const cells = row.c || [];
+            const getVal = (i) => {
+              if (!cells[i] || cells[i].v === null || cells[i].v === undefined) return '';
+              return String(cells[i].v).trim();
+            };
+            const getNum = (i) => {
+              if (!cells[i] || cells[i].v === null || cells[i].v === undefined) return 0;
+              const cleaned = String(cells[i].v).replace(',', '.').trim();
+              const num = parseFloat(cleaned);
+              return isNaN(num) ? 0 : num;
+            };
+
+            return {
+              no: getVal(0) || String(idx + 1),
+              kelas: getVal(1),
+              rubrik: getVal(2),
+              kategori: getVal(3),
+              indikator: getVal(4),
+              skorMax: getNum(5),
+              keterangan: getVal(6)
+            };
+          })
+          .filter(item => item.kelas !== '' || item.rubrik !== '' || item.kategori !== '' || item.indikator !== '');
+
+        populateFilterOptions(rawRubrikData);
+        applyFiltersAndRender();
+
+        statusContainer.classList.add('hidden');
+        if (isManualRefresh) {
+          showToast(`Data berhasil disegarkan (${rawRubrikData.length} kriteria).`, 'success');
+        }
+      } catch (error) {
+        console.error('Error fetching spreadsheet:', error);
+        statusContainer.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mx-auto">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </div>
+          <p class="text-sm font-bold text-rose-800">Gagal Memuat Database</p>
+          <p class="text-xs text-slate-600 max-w-lg mx-auto leading-relaxed">
+            ${escapeHtml(error.message)}<br/>
+            Pastikan akses berbagi database diatur ke <strong>"Siapa saja yang memiliki link dapat melihat"</strong> dan nama data adalah <strong>DESKRIPSI_RUBRIK</strong>.
+          </p>
+          <button id="btn-retry-fetch" type="button" class="mt-2 inline-flex items-center gap-1.5 rounded-2xl gradient-primary text-white px-4 py-2 text-xs font-bold shadow-sm macos-transition macos-btn cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Coba Muat Ulang
+          </button>
+        `;
+        lucide.createIcons();
+        document.getElementById('btn-retry-fetch')?.addEventListener('click', () => fetchSpreadsheetData(true));
+        showToast('Gagal memuat data dari Database.', 'error');
+      } finally {
+        refreshIconWrap?.classList.remove('animate-spin');
+      }
+    }
+
+    // Mengisi Dropdown Filter Kelas & Rubrik
+    function populateFilterOptions(data) {
+      const kelasSelect = document.getElementById('filter-kelas');
+      const rubrikSelect = document.getElementById('filter-rubrik');
+
+      const currentKelas = kelasSelect.value;
+      const currentRubrik = rubrikSelect.value;
+
+      const uniqueKelas = [...new Set(data.map(d => d.kelas).filter(Boolean))].sort();
+      const uniqueRubrik = [...new Set(data.map(d => d.rubrik).filter(Boolean))];
+
+      kelasSelect.innerHTML = '<option value="ALL">Semua Kelas</option>';
+      uniqueKelas.forEach(kls => {
+        const opt = document.createElement('option');
+        opt.value = kls;
+        opt.textContent = `Kelas ${kls}`;
+        kelasSelect.appendChild(opt);
+      });
+
+      rubrikSelect.innerHTML = '<option value="ALL">Semua Rubrik Penilaian</option>';
+      uniqueRubrik.forEach(rb => {
+        const opt = document.createElement('option');
+        opt.value = rb;
+        opt.textContent = rb;
+        rubrikSelect.appendChild(opt);
+      });
+
+      if ([...kelasSelect.options].some(o => o.value === currentKelas)) kelasSelect.value = currentKelas;
+      if ([...rubrikSelect.options].some(o => o.value === currentRubrik)) rubrikSelect.value = currentRubrik;
+    }
+
+    // Merender Kartu Ringkasan Skor per Rubrik
+    function renderRubrikSummaries(filteredData) {
+      const summaryGrid = document.getElementById('rubrik-summary-grid');
+      const totalBadge = document.getElementById('total-summary-badge');
+      currentGroupedSummaries = [];
+
+      if (filteredData.length === 0) {
+        summaryGrid.innerHTML = '';
+        totalBadge.innerHTML = `<i data-lucide="layers" class="w-3.5 h-3.5 text-slate-400"></i><span>0 Rubrik</span>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const selectedKelas = document.getElementById('filter-kelas').value;
+      const selectedRubrik = document.getElementById('filter-rubrik').value;
+      const groupedMap = new Map();
+
+      filteredData.forEach(item => {
+        const rubrikName = item.rubrik || 'Tanpa Nama Rubrik';
+        const key = selectedKelas === 'ALL' && item.kelas 
+          ? `${rubrikName}|||${item.kelas}` 
+          : rubrikName;
+
+        if (!groupedMap.has(key)) {
+          groupedMap.set(key, {
+            rubrik: rubrikName,
+            kelas: item.kelas,
+            kategoriList: [],
+            totalSkor: 0
+          });
+        }
+        const entry = groupedMap.get(key);
+        entry.kategoriList.push(item.kategori);
+        entry.totalSkor += item.skorMax;
+      });
+
+      let grandTotalSkor = 0;
+      summaryGrid.innerHTML = '';
+
+      groupedMap.forEach((group) => {
+        currentGroupedSummaries.push(group);
+        grandTotalSkor += group.totalSkor;
+        const jumlahKategori = group.kategoriList.length;
+        const isActiveCard = selectedRubrik === group.rubrik && (selectedKelas === 'ALL' || selectedKelas === group.kelas);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `text-left ios-glass rounded-[24px] p-4 macos-transition macos-card-hover flex flex-col justify-between gap-3 cursor-pointer ${isActiveCard ? 'ring-2 ring-emerald-600 bg-white/95' : ''}`;
+        card.title = isActiveCard ? 'Klik untuk menampilkan semua rubrik' : 'Klik untuk memfilter rubrik ini';
+        
+        card.addEventListener('click', () => {
+          const rubrikSelect = document.getElementById('filter-rubrik');
+          const kelasSelect = document.getElementById('filter-kelas');
+          if (isActiveCard) {
+            rubrikSelect.value = 'ALL';
+          } else {
+            rubrikSelect.value = group.rubrik;
+            if (selectedKelas === 'ALL' && group.kelas) {
+              kelasSelect.value = group.kelas;
+            }
+          }
+          applyFiltersAndRender();
+          document.getElementById('tabel-section')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        card.innerHTML = `
+          <div class="space-y-1.5 w-full">
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-900/10 text-emerald-900 text-[11px] font-bold">
+                <i data-lucide="folder-kanban" class="w-3 h-3 text-emerald-700"></i>
+                ${jumlahKategori} Kategori
+              </span>
+              ${group.kelas ? `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-900/10 text-sky-800 text-[11px] font-bold">
+                  <i data-lucide="graduation-cap" class="w-3 h-3"></i>
+                  ${escapeHtml(group.kelas)}
+                </span>
+              ` : ''}
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-800 leading-snug pt-0.5">
+              ${escapeHtml(group.rubrik)}
+            </h3>
+          </div>
+
+          <div class="pt-2.5 border-t border-slate-200/70 flex items-center justify-between w-full">
+            <span class="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+              <i data-lucide="calculator" class="w-3.5 h-3.5 text-sky-700"></i>
+              Jumlah Skor
+            </span>
+            <div class="inline-flex items-baseline gap-1 px-3 py-1 rounded-xl gradient-primary text-white shadow-sm">
+              <span class="text-base font-extrabold tracking-tight">${group.totalSkor}</span>
+              <span class="text-[10px] font-medium text-emerald-100">Poin</span>
+            </div>
+          </div>
+        `;
+
+        summaryGrid.appendChild(card);
+      });
+
+      totalBadge.innerHTML = `
+        <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-700"></i>
+        <span>${groupedMap.size} Rubrik • Akumulasi Skor: <strong class="text-emerald-900">${grandTotalSkor}</strong></span>
+      `;
+    }
+
+    // Filter Data & Render Tabel Utama
+    function applyFiltersAndRender() {
+      const selectedKelas = document.getElementById('filter-kelas').value;
+      const selectedRubrik = document.getElementById('filter-rubrik').value;
+      const keyword = document.getElementById('search-input').value.toLowerCase().trim();
+
+      currentFilteredData = rawRubrikData.filter(item => {
+        const matchKelas = selectedKelas === 'ALL' || item.kelas === selectedKelas;
+        const matchRubrik = selectedRubrik === 'ALL' || item.rubrik === selectedRubrik;
+        const matchKeyword = !keyword || 
+          item.rubrik.toLowerCase().includes(keyword) ||
+          item.kategori.toLowerCase().includes(keyword) ||
+          item.indikator.toLowerCase().includes(keyword) ||
+          item.keterangan.toLowerCase().includes(keyword);
+
+        return matchKelas && matchRubrik && matchKeyword;
+      });
+
+      renderRubrikSummaries(currentFilteredData);
+
+      const tbody = document.getElementById('rubrik-table-body');
+      const emptyState = document.getElementById('empty-filter-state');
+      const tableWrapper = document.getElementById('table-wrapper');
+      const rowCounter = document.getElementById('row-counter');
+      const btnPdf = document.getElementById('btn-export-pdf');
+
+      rowCounter.textContent = `${currentFilteredData.length} Kriteria Ditampilkan`;
+      btnPdf.disabled = currentFilteredData.length === 0;
+
+      if (currentFilteredData.length === 0) {
+        tbody.innerHTML = '';
+        tableWrapper.classList.add('hidden');
+        if (rawRubrikData.length > 0) {
+          emptyState.classList.remove('hidden');
+        }
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tableWrapper.classList.remove('hidden');
+
+      tbody.innerHTML = currentFilteredData.map((item, index) => `
+        <tr class="hover:bg-emerald-50/60 macos-transition group">
+          <td class="py-3.5 px-4 text-center font-bold text-slate-600 align-top">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-slate-100 group-hover:bg-white text-xs font-extrabold text-slate-700 shadow-xs">
+              ${escapeHtml(item.no || String(index + 1))}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 align-top">
+            <div class="font-bold text-slate-800 leading-snug">
+              ${escapeHtml(item.rubrik)}
+            </div>
+          </td>
+          <td class="py-3.5 px-4 align-top">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-900/10 text-emerald-900 font-semibold text-xs leading-snug">
+              <i data-lucide="bookmark" class="w-3 h-3 text-emerald-700 shrink-0"></i>
+              <span>${escapeHtml(item.kategori)}</span>
+            </span>
+          </td>
+          <td class="py-3.5 px-4 align-top text-slate-700 leading-relaxed">
+            ${escapeHtml(item.indikator)}
+          </td>
+          <td class="py-3.5 px-4 text-center align-top">
+            <span class="inline-flex items-center justify-center min-w-[44px] px-2.5 py-1 rounded-xl gradient-primary text-white font-extrabold text-xs shadow-xs">
+              ${item.skorMax}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-center align-top">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-sky-900/10 text-sky-900 font-bold text-xs">
+              <i data-lucide="graduation-cap" class="w-3 h-3 text-sky-700"></i>
+              <span>${escapeHtml(item.kelas || '-')}</span>
+            </span>
+          </td>
+          <td class="py-3.5 px-4 align-top text-xs text-slate-600 leading-relaxed">
+            ${item.keterangan ? escapeHtml(item.keterangan) : '<span class="text-slate-400 italic">-</span>'}
+          </td>
+        </tr>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // Reset Semua Filter
+    function resetAllFilters() {
+      document.getElementById('filter-kelas').value = 'ALL';
+      document.getElementById('filter-rubrik').value = 'ALL';
+      document.getElementById('search-input').value = '';
+      applyFiltersAndRender();
+      showToast('Filter berhasil diatur ulang.', 'info');
+    }
+
+    // EKSPOR PDF A4 MODERN & PROFESIONAL SESUAI FILTER AKTIF
+    function exportFilteredToPDF() {
+      if (!currentFilteredData || currentFilteredData.length === 0) {
+        showToast('Tidak ada data untuk diekspor ke PDF.', 'error');
+        return;
+      }
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('Library PDF sedang dimuat, silakan coba beberapa detik lagi.', 'error');
+        return;
+      }
+
+      const btnPdf = document.getElementById('btn-export-pdf');
+      const btnText = document.getElementById('pdf-btn-text');
+      btnPdf.disabled = true;
+      btnText.textContent = 'Menyusun PDF...';
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+          orientation: 'portrait',
+          unit: 'mm',
+          format: 'a4'
+        });
+
+        const pageWidth = doc.internal.pageSize.getWidth();   // 210 mm
+        const pageHeight = doc.internal.pageSize.getHeight(); // 297 mm
+        const marginX = 14;
+        const contentWidth = pageWidth - (marginX * 2);
+
+        const selectedKelas = document.getElementById('filter-kelas').value;
+        const selectedRubrik = document.getElementById('filter-rubrik').value;
+        const keyword = document.getElementById('search-input').value.trim();
+        const todayStr = getFormattedIndonesianDate();
+
+        // 1. HEADER BANNER MODERN (Gradasi Hijau Tua ke Biru)
+        doc.setFillColor(6, 78, 59);
+        doc.roundedRect(marginX, 12, contentWidth, 26, 3.5, 3.5, 'F');
+        
+        doc.setFillColor(3, 105, 161);
+        doc.roundedRect(marginX + contentWidth - 68, 12, 68, 26, 3.5, 3.5, 'F');
+        doc.rect(marginX + contentWidth - 71, 12, 6, 26, 'F');
+
+        // Teks Header Kiri
+        doc.setTextColor(167, 243, 208);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.text('DOKUMEN PEDOMAN PENILAIAN PRAKTIK', marginX + 5, 18.5);
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13.5);
+        doc.text('RUBRIK ASESMEN PRAKTIK AL-ISLAM', marginX + 5, 25.5);
+
+        doc.setTextColor(224, 242, 254);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.text('SMK MUHAMMADIYAH WONOSARI', marginX + 5, 32);
+
+        // Teks Header Kanan
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.text('TANGGAL CETAK:', pageWidth - marginX - 5, 20, { align: 'right' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.text(todayStr, pageWidth - marginX - 5, 25.5, { align: 'right' });
+        doc.setTextColor(186, 230, 253);
+        doc.setFontSize(7);
+        doc.text(`Total Kriteria: ${currentFilteredData.length} Item`, pageWidth - marginX - 5, 31.5, { align: 'right' });
+
+        // 2. KOTAK INFORMASI FILTER & REKAP SKOR
+        let cursorY = 42;
+        const labelKelas = selectedKelas === 'ALL' ? 'Semua Kelas' : `Kelas ${selectedKelas}`;
+        const labelRubrik = selectedRubrik === 'ALL' ? 'Semua Rubrik Penilaian' : selectedRubrik;
+        const labelCari = keyword ? ` | Kata Kunci: "${keyword}"` : '';
+
+        const summaryStrings = currentGroupedSummaries.map(g => {
+          const klsTag = (selectedKelas === 'ALL' && g.kelas) ? ` [${g.kelas}]` : '';
+          return `${g.rubrik}${klsTag} (${g.kategoriList.length} Kategori = Skor Max ${g.totalSkor})`;
+        });
+        const summaryLine = 'REKAP SKOR : ' + summaryStrings.join('  |  ');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        const splitSummary = doc.splitTextToSize(summaryLine, contentWidth - 8);
+        const boxHeight = 10 + (splitSummary.length * 3.8);
+
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(203, 213, 225);
+        doc.setLineWidth(0.25);
+        doc.roundedRect(marginX, cursorY, contentWidth, boxHeight, 2.5, 2.5, 'FD');
+
+        doc.setTextColor(6, 78, 59);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8);
+        doc.text('FILTER AKTIF :', marginX + 4, cursorY + 5.2);
+
+        doc.setTextColor(30, 41, 59);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`${labelKelas}  •  ${labelRubrik}${labelCari}`, marginX + 27, cursorY + 5.2);
+
+        doc.setTextColor(3, 105, 161);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.text(splitSummary, marginX + 4, cursorY + 9.8);
+
+        cursorY += boxHeight + 3.5;
+
+        // 3. TABEL UTAMA RUBRIK PENILAIAN
+        const tableHeaders = [[
+          'No',
+          'Rubrik Penilaian Praktik',
+          'Kategori Penilaian',
+          'Indikator',
+          'Skor Max',
+          'Kelas',
+          'Keterangan'
+        ]];
+
+        const tableBody = currentFilteredData.map((item, idx) => [
+          item.no || String(idx + 1),
+          item.rubrik || '-',
+          item.kategori || '-',
+          item.indikator || '-',
+          String(item.skorMax),
+          item.kelas || '-',
+          item.keterangan || '-'
+        ]);
+
+        doc.autoTable({
+          startY: cursorY,
+          head: tableHeaders,
+          body: tableBody,
+          theme: 'grid',
+          margin: { left: marginX, right: marginX, bottom: 18 },
+          styles: {
+            font: 'helvetica',
+            fontSize: 8,
+            cellPadding: { top: 2.8, right: 2.5, bottom: 2.8, left: 2.5 },
+            textColor: [30, 41, 59],
+            lineColor: [203, 213, 225],
+            lineWidth: 0.2,
+            valign: 'top',
+            overflow: 'linebreak'
+          },
+          headStyles: {
+            fillColor: [6, 78, 59],
+            textColor: [255, 255, 255],
+            fontStyle: 'bold',
+            fontSize: 8,
+            halign: 'center',
+            valign: 'middle',
+            cellPadding: { top: 3.5, right: 2.5, bottom: 3.5, left: 2.5 }
+          },
+          alternateRowStyles: {
+            fillColor: [241, 248, 246]
+          },
+          columnStyles: {
+            0: { cellWidth: 10, halign: 'center', fontStyle: 'bold' },
+            1: { cellWidth: 31, fontStyle: 'bold' },
+            2: { cellWidth: 30, textColor: [6, 78, 59], fontStyle: 'bold' },
+            3: { cellWidth: 53 },
+            4: { cellWidth: 16, halign: 'center', fontStyle: 'bold', textColor: [3, 105, 161] },
+            5: { cellWidth: 15, halign: 'center', fontStyle: 'bold' },
+            6: { cellWidth: 27, textColor: [71, 85, 105] }
+          }
+        });
+
+        // 4. FOOTER & PENOMORAN HALAMAN AKURAT DI SELURUH HALAMAN A4
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= totalPages; i++) {
+          doc.setPage(i);
+          doc.setDrawColor(203, 213, 225);
+          doc.setLineWidth(0.3);
+          doc.line(marginX, pageHeight - 13, pageWidth - marginX, pageHeight - 13);
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7.5);
+          doc.setTextColor(6, 78, 59);
+          doc.text('RUBRIK ASESMEN PRAKTIK AL-ISLAM • SMK MUHAMMADIYAH WONOSARI', marginX, pageHeight - 8.5);
+
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(100, 116, 139);
+          doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - marginX, pageHeight - 8.5, { align: 'right' });
+        }
+
+        const safeKelas = selectedKelas === 'ALL' ? 'Semua-Kelas' : `Kelas-${selectedKelas}`;
+        const safeRubrik = selectedRubrik === 'ALL' 
+          ? 'Semua-Rubrik' 
+          : selectedRubrik.replace(/[^a-zA-Z0-9]/g, '-').replace(/-+/g, '-');
+        const fileName = `Rubrik-Asesmen-Al-Islam_${safeKelas}_${safeRubrik}.pdf`;
+
+        doc.save(fileName);
+        showToast('Dokumen PDF A4 berhasil diunduh.', 'success');
+      } catch (err) {
+        console.error('Gagal membuat PDF:', err);
+        showToast('Terjadi kendala saat menyusun file PDF.', 'error');
+      } finally {
+        btnPdf.disabled = currentFilteredData.length === 0;
+        btnText.textContent = 'Ekspor PDF A4';
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Inisialisasi Semua Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCurrentDate();
+      lucide.createIcons();
+      fetchSpreadsheetData(false);
+
+      document.getElementById('filter-kelas').addEventListener('change', applyFiltersAndRender);
+      document.getElementById('filter-rubrik').addEventListener('change', applyFiltersAndRender);
+      document.getElementById('search-input').addEventListener('input', applyFiltersAndRender);
+
+      document.getElementById('btn-reset').addEventListener('click', resetAllFilters);
+      document.getElementById('btn-empty-reset').addEventListener('click', resetAllFilters);
+      document.getElementById('btn-refresh').addEventListener('click', () => fetchSpreadsheetData(true));
+      document.getElementById('btn-export-pdf').addEventListener('click', exportFilteredToPDF);
+
+      // Navigasi Tombol Kembali ke Atas
+      const btnTop = document.getElementById('btn-back-to-top');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 280) {
+          btnTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        } else {
+          btnTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        }
+      });
+      btnTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
