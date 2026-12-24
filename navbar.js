@@ -9,7 +9,7 @@ const SITE_CONFIG = {
       url: "/index.html",
       submenus: [
         { label: "Presensi Giat", url: "/index.html" },
-        { label: "Dinas Luar", url: "/perdina.html" }
+        { label: "Dinas Luar", url: "/perdina.html" },
         { label: "Rekapitulasi", url: "/rekap-gukar.html" }
       ]
     },
