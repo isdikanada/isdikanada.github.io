@@ -1,1 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PERJALANAN DINAS LUAR — SMK MUHAMMADIYAH WONOSARI</title>
+  <meta name="robots" content="noindex, nofollow" />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (Tambahan untuk Navbar, MODIF NAVBAR) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --luminous-start: #0F2EA3;
+      --luminous-mid: #1F51FF;
+      --luminous-end: #3875FF;
+      --surface-bg: #F4F6FA;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --mac-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface-bg);
+      color: #0F172A;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(31, 81, 255, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(56, 117, 255, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 50% 96%, rgba(15, 46, 163, 0.05) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    /* Zorin OS + iOS 27 Glass Surfaces */
+    .glass-surface {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 40px -16px rgba(15, 36, 98, 0.09),
+        0 2px 6px -1px rgba(15, 36, 98, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 24px -8px rgba(15, 46, 163, 0.07);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: all 0.28s var(--mac-ease);
+    }
+
+    .glass-input:hover:not(:disabled) {
+      border-color: rgba(31, 81, 255, 0.35);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .glass-input:focus:not(:disabled) {
+      outline: none;
+      background: #FFFFFF;
+      border-color: #1F51FF;
+      box-shadow:
+        0 0 0 4px rgba(31, 81, 255, 0.13),
+        0 4px 14px -4px rgba(31, 81, 255, 0.18);
+    }
+
+    /* Pantone Luminous Blue Gradient Accent */
+    .btn-luminous {
+      background: linear-gradient(135deg, var(--luminous-start) 0%, var(--luminous-mid) 54%, var(--luminous-end) 100%);
+      box-shadow:
+        0 10px 24px -8px rgba(31, 81, 255, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.26s var(--mac-ease), box-shadow 0.26s var(--mac-ease), opacity 0.24s ease;
+    }
+
+    .btn-luminous:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow:
+        0 14px 30px -8px rgba(31, 81, 255, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-luminous:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-luminous:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .text-luminous {
+      background: linear-gradient(135deg, var(--luminous-start) 0%, var(--luminous-mid) 60%, var(--luminous-end) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* macOS Smooth Transitions */
+    .mac-enter {
+      animation: macReveal 0.55s var(--mac-ease) both;
+    }
+
+    @keyframes macReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .field-locked {
+      opacity: 0.48;
+      filter: grayscale(0.15);
+      transition: opacity 0.35s var(--mac-ease), filter 0.35s var(--mac-ease);
+    }
+
+    .field-unlocked {
+      opacity: 1;
+      filter: none;
+      transition: opacity 0.35s var(--mac-ease), filter 0.35s var(--mac-ease);
+    }
+
+    /* Authentic macOS 12-Blade Activity Indicator */
+    .mac-spinner {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: inline-block;
+    }
+
+    .mac-spinner.lg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .mac-spinner span {
+      position: absolute;
+      left: 46%;
+      top: 4%;
+      width: 8.5%;
+      height: 26%;
+      border-radius: 999px;
+      background: currentColor;
+      transform-origin: center 175%;
+      animation: macBlade 1s linear infinite;
+    }
+
+    @keyframes macBlade {
+      0% { opacity: 1; }
+      100% { opacity: 0.14; }
+    }
+
+    .mac-spinner span:nth-child(1)  { transform: rotate(0deg);   animation-delay: -0.916s; }
+    .mac-spinner span:nth-child(2)  { transform: rotate(30deg);  animation-delay: -0.833s; }
+    .mac-spinner span:nth-child(3)  { transform: rotate(60deg);  animation-delay: -0.750s; }
+    .mac-spinner span:nth-child(4)  { transform: rotate(90deg);  animation-delay: -0.666s; }
+    .mac-spinner span:nth-child(5)  { transform: rotate(120deg); animation-delay: -0.583s; }
+    .mac-spinner span:nth-child(6)  { transform: rotate(150deg); animation-delay: -0.500s; }
+    .mac-spinner span:nth-child(7)  { transform: rotate(180deg); animation-delay: -0.416s; }
+    .mac-spinner span:nth-child(8)  { transform: rotate(210deg); animation-delay: -0.333s; }
+    .mac-spinner span:nth-child(9)  { transform: rotate(240deg); animation-delay: -0.250s; }
+    .mac-spinner span:nth-child(10) { transform: rotate(270deg); animation-delay: -0.166s; }
+    .mac-spinner span:nth-child(11) { transform: rotate(300deg); animation-delay: -0.083s; }
+    .mac-spinner span:nth-child(12) { transform: rotate(330deg); animation-delay: 0s; }
+
+    /* Combobox Dropdown Glass */
+    .combo-menu {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 20px 44px -14px rgba(15, 36, 98, 0.16);
+      transform-origin: top center;
+      transition: opacity 0.2s var(--mac-ease), transform 0.22s var(--mac-ease);
+    }
+
+    .combo-menu.hidden-menu {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.985);
+      pointer-events: none;
+    }
+
+    /* Live Feed Constant-Speed Vertical Marquee */
+    .feed-viewport {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    @media (max-width: 1023px) {
+      .feed-viewport {
+        height: 290px;
+      }
+    }
+
+    .feed-track {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .feed-track.is-scrolling {
+      animation: feedScrollUp var(--scroll-duration, 18s) linear infinite;
+    }
+
+    .feed-viewport:hover .feed-track.is-scrolling,
+    .feed-viewport:active .feed-track.is-scrolling {
+      animation-play-state: paused;
+    }
+
+    @keyframes feedScrollUp {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(0, var(--scroll-distance, -50%), 0);
+      }
+    }
+
+    /* Floating macOS / iOS 27 Quote Modal */
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.24);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      transition: opacity 0.32s var(--mac-ease);
+    }
+
+    .modal-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 32px 70px -18px rgba(15, 36, 98, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 0.38s var(--mac-ease), opacity 0.3s var(--mac-ease);
+    }
+
+    .modal-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-hidden .modal-card {
+      opacity: 0;
+      transform: translateY(18px) scale(0.93);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body class="flex flex-col antialiased selection:bg-blue-600/15 selection:text-blue-900">
+    
+  <!-- macOS Initial Loading Overlay -->
+  <div id="globalLoader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-50/75 backdrop-blur-xl transition-opacity duration-500">
+    <div class="glass-surface rounded-[26px] px-7 py-5 flex items-center gap-4">
+      <div class="mac-spinner lg text-[#1F51FF]" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-slate-800 tracking-tight">Menyelaraskan Data</p>
+        <p class="text-xs text-slate-500 mt-0.5">Menghubungkan ke alam semesta...</p>
+      </div>
+    </div>
+  </div>
+
+   <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT, MODIF NAVBAR (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+  
+  <!-- Top Header -->
+  <header class="glass-header sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-11 h-11 rounded-2xl btn-luminous flex items-center justify-center text-white shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.5-4.2 7-7.8 7-11a7 7 0 1 0-14 0c0 3.2 2.5 6.8 7 11Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight truncate">
+            PERJALANAN DINAS LUAR
+          </h1>
+          <p class="text-[11px] sm:text-xs font-semibold tracking-wider text-luminous uppercase mt-0.5 truncate">
+            SMK MUHAMMADIYAH WONOSARI
+          </p>
+        </div>
+      </div>
+
+      <!-- Today's Date Pill (Responsive for Mobile, Tablet, Laptop) -->
+      <div class="flex items-center gap-2 ml-auto sm:ml-0">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/85 border border-slate-200/80 shadow-sm text-xs font-medium text-slate-700">
+          <svg class="w-3.5 h-3.5 text-[#1F51FF] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="4" />
+            <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span id="headerDateText" class="whitespace-nowrap"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Segmented Navigation Bar (Zorin / macOS style) -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 mac-enter">
+      <div class="inline-flex p-1 rounded-2xl bg-white/70 border border-white/90 shadow-sm backdrop-blur-md">
+        <button type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white btn-luminous flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
+          </svg>
+          <span>PERDINA</span>
+        </button>
+      </div>
+
+      <!-- GPS Status Indicator -->
+      <button id="gpsStatusBtn" type="button" title="Klik untuk memperbarui izin lokasi GPS"
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 hover:bg-white border border-slate-200/80 shadow-sm text-xs font-medium text-slate-600 transition">
+        <span id="gpsDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="gpsStatusText">Meminta izin lokasi GPS...</span>
+      </button>
+    </div>
+
+    <!-- Responsive 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Form Input Panel -->
+      <section class="lg:col-span-7 glass-surface rounded-[28px] p-5 sm:p-7 mac-enter">
+        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200/60">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Formulir Pelaporan</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Pilih nama terlebih dahulu untuk mengaktifkan kolom lainnya.</p>
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#1F51FF] border border-blue-100">
+            Wajib (*)
+          </span>
+        </div>
+
+        <form id="perdinaForm" class="space-y-5" autocomplete="off" novalidate>
+
+          <!-- 1. NAMA (Combobox: Dropdown + Manual) -->
+          <div class="relative" data-combobox="nama">
+            <label for="inputNama" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+              <svg class="w-4 h-4 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 1 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+              </svg>
+              <span>Nama <span class="text-rose-500">*</span></span>
+            </label>
+            <div class="relative">
+              <input id="inputNama" name="nama" type="text" required
+                placeholder="Pilih atau ketik nama Guru / Karyawan..."
+                class="glass-input w-full rounded-2xl pl-4 pr-16 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+              <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                <button type="button" class="combo-clear hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Hapus">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+                <button type="button" class="combo-toggle p-1.5 rounded-lg text-slate-400 hover:text-[#1F51FF] hover:bg-blue-50 transition" aria-label="Buka daftar">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="combo-menu hidden-menu absolute left-0 right-0 mt-2 rounded-2xl max-h-60 overflow-y-auto z-20 p-1.5"></div>
+          </div>
+
+          <!-- Dependent Fields Wrapper -->
+          <div id="dependentFields" class="space-y-5 field-locked">
+
+            <!-- 2. TANGGAL -->
+            <div>
+              <label for="inputTanggal" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                <svg class="w-4 h-4 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="4" />
+                  <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <span>Tanggal <span class="text-rose-500">*</span></span>
+              </label>
+              <input id="inputTanggal" name="tanggal" type="date" required disabled
+                class="glass-input w-full rounded-2xl px-4 py-3 text-sm font-medium text-slate-800" />
+            </div>
+
+            <!-- 3. INSTANSI (Combobox: Dropdown + Manual) -->
+            <div class="relative" data-combobox="instansi">
+              <label for="inputInstansi" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                <svg class="w-4 h-4 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4" />
+                </svg>
+                <span>Instansi / Tujuan <span class="text-rose-500">*</span></span>
+              </label>
+              <div class="relative">
+                <input id="inputInstansi" name="instansi" type="text" required disabled
+                  placeholder="Pilih instansi terdaftar atau ketik manual..."
+                  class="glass-input w-full rounded-2xl pl-4 pr-16 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+                <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                  <button type="button" class="combo-clear hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Hapus">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                  <button type="button" class="combo-toggle p-1.5 rounded-lg text-slate-400 hover:text-[#1F51FF] hover:bg-blue-50 transition" aria-label="Buka daftar">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="combo-menu hidden-menu absolute left-0 right-0 mt-2 rounded-2xl max-h-56 overflow-y-auto z-20 p-1.5"></div>
+            </div>
+
+            <!-- 4. NARASUMBER (Combobox: Dropdown + Manual) -->
+            <div class="relative" data-combobox="narasumber">
+              <label for="inputNarasumber" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                <svg class="w-4 h-4 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4Zm0 0v5m-4 0h8M19 10a7 7 0 0 1-14 0" />
+                </svg>
+                <span>Narasumber <span class="text-rose-500">*</span></span>
+              </label>
+              <div class="relative">
+                <input id="inputNarasumber" name="narasumber" type="text" required disabled
+                  placeholder="Pilih narasumber atau ketik manual..."
+                  class="glass-input w-full rounded-2xl pl-4 pr-16 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+                <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                  <button type="button" class="combo-clear hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Hapus">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                  <button type="button" class="combo-toggle p-1.5 rounded-lg text-slate-400 hover:text-[#1F51FF] hover:bg-blue-50 transition" aria-label="Buka daftar">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="combo-menu hidden-menu absolute left-0 right-0 mt-2 rounded-2xl max-h-56 overflow-y-auto z-20 p-1.5"></div>
+            </div>
+
+            <!-- 5. URAIAN MATERI -->
+            <div>
+              <label for="inputUraian" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                <svg class="w-4 h-4 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+                </svg>
+                <span>Uraian Materi <span class="text-rose-500">*</span></span>
+              </label>
+              <textarea id="inputUraian" name="uraian_materi" rows="4" required disabled
+                placeholder="Tuliskan ringkasan materi atau hasil kegiatan perjalanan dinas..."
+                class="glass-input w-full rounded-2xl px-4 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400 resize-y"></textarea>
+            </div>
+          </div>
+
+          <!-- Validation Inline Alert -->
+          <div id="formAlert" class="hidden rounded-2xl bg-rose-50/90 border border-rose-200 px-4 py-3 text-xs font-medium text-rose-700"></div>
+
+          <!-- Submit Button -->
+          <div class="pt-1">
+            <button id="btnSimpan" type="submit" disabled
+              class="btn-luminous w-full rounded-2xl py-3.5 px-6 text-white font-semibold text-sm flex items-center justify-center gap-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Simpan Data Perjalanan Dinas</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Live Feed Panel -->
+      <aside class="lg:col-span-5 glass-surface rounded-[28px] p-5 sm:p-6 mac-enter" style="animation-delay: 80ms;">
+        <!-- Live Feed Header -->
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1F51FF] opacity-65"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#1F51FF]"></span>
+              </span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Live Feed</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Data Perjalanan Hari Ini</p>
+          </div>
+
+          <button id="btnRefreshFeed" type="button" title="Muat ulang Live Feed"
+            class="p-2 rounded-xl bg-white/80 hover:bg-white border border-slate-200/80 text-slate-500 hover:text-[#1F51FF] transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Total Data Counter (Directly under Live Feed) -->
+        <div class="mt-4 mb-4 p-3.5 rounded-2xl bg-gradient-to-r from-[#0F2EA3]/[0.06] via-[#1F51FF]/[0.07] to-[#3875FF]/[0.06] border border-blue-200/50 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-white/90 shadow-sm flex items-center justify-center text-[#1F51FF]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2Z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Data</p>
+              <p class="text-xs text-slate-600">Laporan masuk hari ini</p>
+            </div>
+          </div>
+          <span id="totalTodayCount" class="font-mono-num text-2xl font-bold text-luminous pr-1">0</span>
+        </div>
+
+        <!-- Scrolling Feed Viewport -->
+        <div id="feedViewport" class="feed-viewport rounded-2xl">
+          <div id="feedEmpty" class="h-full flex flex-col items-center justify-center text-center px-6 text-slate-400">
+            <svg class="w-9 h-9 mb-2.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <p class="text-xs font-semibold text-slate-500">Belum ada data masuk hari ini</p>
+            <p class="text-[11px] text-slate-400 mt-1">Laporan perjalanan dinas yang tersimpan akan tampil otomatis di sini.</p>
+          </div>
+          <div id="feedTrack" class="feed-track hidden"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Simple Footer -->
+  <footer class="py-5 text-center border-t border-slate-200/50 bg-white/40 backdrop-blur-sm">
+    <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      SDI SMK MUHAMMADIYAH WONOSARI
+    </p>
+  </footer>
+
+  <!-- Floating macOS / iOS 27 Quote Notification Modal -->
+  <div id="quoteModal" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-card relative w-full max-w-md rounded-[30px] p-6 sm:p-7">
+      <!-- Close Button -->
+      <button id="btnCloseQuote" type="button" aria-label="Tutup notifikasi"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-900/5 hover:bg-slate-900/10 flex items-center justify-center text-slate-500 hover:text-slate-800 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Save Progress Pill -->
+      <div id="saveStatusPill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/60 text-xs font-semibold text-[#1F51FF] mb-5">
+        <span class="mac-spinner text-[#1F51FF]" style="width:14px;height:14px;" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span id="saveStatusText">Menyimpan data ke Database...</span>
+      </div>
+
+      <!-- Quote Body (Strictly from Spreadsheet QUOTE) -->
+      <div id="quoteContentArea" class="space-y-3">
+        <svg class="w-7 h-7 text-[#1F51FF]/35" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/>
+        </svg>
+        <blockquote id="quoteText" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed"></blockquote>
+        <p id="quoteAuthor" class="text-xs font-bold tracking-wide text-luminous uppercase pt-1"></p>
+      </div>
+
+      <!-- Footer Close Action -->
+      <div class="mt-6 pt-4 border-t border-slate-200/60 flex justify-end">
+        <button id="btnCloseQuoteFooter" type="button"
+          class="px-5 py-2 rounded-xl text-xs font-semibold bg-slate-900/5 hover:bg-slate-900/10 text-slate-700 transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+   <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR, MODIF NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="/navbar.js"></script>
+  
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI: Ganti URL di bawah ini dengan URL Web App Google Apps Script
+     * =========================================================================
+     */
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwGFFfot8SjN3Mef1mvNcOtJrPluxmface3aSC2JvATe_HgQXx8OyBLjkiKP_f4s7y2sw/exec';
+
+    // Kecepatan gulir Live Feed konstan (piksel per detik) - tidak akan bertambah cepat walau data sangat banyak
+    const FEED_SCROLL_SPEED_PX_PER_SEC = 28;
+
+    const appState = {
+      gukar: [],
+      quotes: [],
+      instansiList: [],
+      narasumberList: [],
+      todayFeed: [],
+      location: '-',
+      isSaving: false
+    };
+
+    const comboboxRegistry = {};
+
+    // =========================================================================
+    // INISIALISASI HALAMAN
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHeaderDate();
+      setDefaultTanggal();
+      initComboboxes();
+      bindFormEvents();
+      requestGpsLocation();
+      loadInitialData();
+    });
+
+    function renderHeaderDate() {
+      const now = new Date();
+      const formatted = new Intl.DateTimeFormat('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(now);
+      document.getElementById('headerDateText').textContent = formatted;
+    }
+
+    function setDefaultTanggal() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      document.getElementById('inputTanggal').value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    // =========================================================================
+    // GPS / LOKASI OTOMATIS (SELALU MEMINTA IZIN SAAT DIBUKA)
+    // =========================================================================
+    function requestGpsLocation() {
+      const dot = document.getElementById('gpsDot');
+      const text = document.getElementById('gpsStatusText');
+
+      if (!('geolocation' in navigator)) {
+        appState.location = '-';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        text.textContent = 'GPS tidak didukung (-)';
+        return;
+      }
+
+      dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      text.textContent = 'Meminta izin lokasi GPS...';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          appState.location = `${lat},${lng}`;
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          text.textContent = 'Lokasi GPS aktif';
+        },
+        () => {
+          appState.location = '-';
+          dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+          text.textContent = 'Lokasi tidak diizinkan (-)';
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 12000,
+          maximumAge: 0
+        }
+      );
+    }
+
+    // =========================================================================
+    // AMBIL DATA AWAL DARI SPREADSHEET (TANPA DATA SAMPLE)
+    // =========================================================================
+    async function loadInitialData(showOverlay = true) {
+      const loader = document.getElementById('globalLoader');
+      if (showOverlay) {
+        loader.classList.remove('hidden', 'opacity-0');
+      }
+
+      try {
+        const res = await fetch(`${GAS_WEB_APP_URL}?action=init`, { method: 'GET' });
+        if (!res.ok) throw new Error('Gagal menghubungi server.');
+        const json = await res.json();
+        if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data.');
+
+        appState.gukar = Array.isArray(json.gukar) ? json.gukar : [];
+        appState.quotes = Array.isArray(json.quotes) ? json.quotes : [];
+        appState.instansiList = Array.isArray(json.instansiList) ? json.instansiList : [];
+        appState.narasumberList = Array.isArray(json.narasumberList) ? json.narasumberList : [];
+        appState.todayFeed = Array.isArray(json.todayFeed) ? json.todayFeed : [];
+
+        comboboxRegistry.nama.setOptions(appState.gukar);
+        comboboxRegistry.instansi.setOptions(appState.instansiList);
+        comboboxRegistry.narasumber.setOptions(appState.narasumberList);
+
+        renderLiveFeed();
+      } catch (err) {
+        console.error(err);
+        showFormAlert('Gagal memuat data dari Database. Pastikan database sudah ada.');
+      } finally {
+        if (showOverlay) {
+          loader.classList.add('opacity-0');
+          setTimeout(() => loader.classList.add('hidden'), 450);
+        }
+      }
+    }
+
+    // =========================================================================
+    // KOMPONEN COMBOBOX MODERN (DROPDOWN + KETIK MANUAL)
+    // =========================================================================
+    function initComboboxes() {
+      const configs = [
+        { key: 'nama', inputId: 'inputNama' },
+        { key: 'instansi', inputId: 'inputInstansi' },
+        { key: 'narasumber', inputId: 'inputNarasumber' }
+      ];
+
+      configs.forEach(({ key, inputId }) => {
+        const container = document.querySelector(`[data-combobox="${key}"]`);
+        const input = document.getElementById(inputId);
+        const menu = container.querySelector('.combo-menu');
+        const toggleBtn = container.querySelector('.combo-toggle');
+        const clearBtn = container.querySelector('.combo-clear');
+
+        let options = [];
+        let isOpen = false;
+
+        function updateClearBtn() {
+          clearBtn.classList.toggle('hidden', !input.value.trim() || input.disabled);
+        }
+
+        function renderOptions(filterText = '') {
+          const query = filterText.trim().toLowerCase();
+          const filtered = query
+            ? options.filter((item) => item.toLowerCase().includes(query))
+            : options;
+
+          menu.innerHTML = '';
+
+          if (filtered.length === 0) {
+            const emptyMsg = document.createElement('div');
+            emptyMsg.className = 'px-3.5 py-2.5 text-xs text-slate-400';
+            emptyMsg.textContent = options.length === 0
+              ? 'Belum ada data di daftar — silakan ketik manual.'
+              : 'Tidak ada yang cocok — Anda tetap dapat menggunakan teks yang diketik.';
+            menu.appendChild(emptyMsg);
+            return;
+          }
+
+          filtered.forEach((item) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-slate-700 hover:bg-blue-50 hover:text-[#0F2EA3] transition flex items-center justify-between gap-2';
+            btn.textContent = item;
+            btn.addEventListener('mousedown', (ev) => {
+              ev.preventDefault();
+              input.value = item;
+              input.dispatchEvent(new Event('input', { bubbles: true }));
+              closeMenu();
+            });
+            menu.appendChild(btn);
+          });
+        }
+
+        function openMenu() {
+          if (input.disabled) return;
+          closeAllMenusExcept(key);
+          isOpen = true;
+          renderOptions(input.value);
+          menu.classList.remove('hidden-menu');
+        }
+
+        function closeMenu() {
+          isOpen = false;
+          menu.classList.add('hidden-menu');
+        }
+
+        input.addEventListener('focus', () => openMenu());
+        input.addEventListener('input', () => {
+          updateClearBtn();
+          if (!isOpen) openMenu();
+          else renderOptions(input.value);
+        });
+
+        toggleBtn.addEventListener('click', () => {
+          if (input.disabled) return;
+          if (isOpen) closeMenu();
+          else {
+            input.focus();
+            openMenu();
+          }
+        });
+
+        clearBtn.addEventListener('click', () => {
+          if (input.disabled) return;
+          input.value = '';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.focus();
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!container.contains(e.target)) closeMenu();
+        });
+
+        comboboxRegistry[key] = {
+          setOptions(list) {
+            options = Array.isArray(list) ? list : [];
+            if (isOpen) renderOptions(input.value);
+          },
+          close: closeMenu,
+          syncClear: updateClearBtn
+        };
+      });
+    }
+
+    function closeAllMenusExcept(activeKey) {
+      Object.keys(comboboxRegistry).forEach((k) => {
+        if (k !== activeKey) comboboxRegistry[k].close();
+      });
+    }
+
+    // =========================================================================
+    // LOGIKA AKTIVASI FORM & SIMPAN DATA
+    // =========================================================================
+    function bindFormEvents() {
+      const inputNama = document.getElementById('inputNama');
+      const form = document.getElementById('perdinaForm');
+
+      inputNama.addEventListener('input', syncDependentFieldsState);
+      document.getElementById('gpsStatusBtn').addEventListener('click', requestGpsLocation);
+      document.getElementById('btnRefreshFeed').addEventListener('click', () => loadInitialData(false));
+      document.getElementById('btnCloseQuote').addEventListener('click', closeQuoteModal);
+      document.getElementById('btnCloseQuoteFooter').addEventListener('click', closeQuoteModal);
+
+      form.addEventListener('submit', handleFormSubmit);
+    }
+
+    function syncDependentFieldsState() {
+      const hasNama = document.getElementById('inputNama').value.trim().length > 0;
+      const wrapper = document.getElementById('dependentFields');
+      const btnSimpan = document.getElementById('btnSimpan');
+      const fields = ['inputTanggal', 'inputInstansi', 'inputNarasumber', 'inputUraian'];
+
+      fields.forEach((id) => {
+        document.getElementById(id).disabled = !hasNama;
+      });
+
+      btnSimpan.disabled = !hasNama || appState.isSaving;
+      wrapper.classList.toggle('field-locked', !hasNama);
+      wrapper.classList.toggle('field-unlocked', hasNama);
+
+      comboboxRegistry.instansi.syncClear();
+      comboboxRegistry.narasumber.syncClear();
+    }
+
+    function showFormAlert(msg) {
+      const el = document.getElementById('formAlert');
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      showFormAlert('');
+
+      const payload = {
+        nama: document.getElementById('inputNama').value.trim(),
+        tanggal: document.getElementById('inputTanggal').value.trim(),
+        instansi: document.getElementById('inputInstansi').value.trim(),
+        narasumber: document.getElementById('inputNarasumber').value.trim(),
+        uraian_materi: document.getElementById('inputUraian').value.trim(),
+        lokasi: appState.location || '-'
+      };
+
+      if (!payload.nama || !payload.tanggal || !payload.instansi || !payload.narasumber || !payload.uraian_materi) {
+        showFormAlert('Mohon lengkapi seluruh kolom bertanda (*) sebelum menyimpan.');
+        return;
+      }
+
+      appState.isSaving = true;
+      syncDependentFieldsState();
+
+      // 1. Tampilkan Notifikasi Quote Mengambang (sambil mengirim data ke spreadsheet)
+      openQuoteModalWithRandomQuote();
+
+      // 2. Kirim data ke Google Spreadsheet secara paralel
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'Gagal menyimpan data.');
+        }
+
+        updateModalStatus('success', 'Data berhasil tersimpan');
+
+        // Perbarui Live Feed & daftar combobox lokal secara instan
+        if (json.saved) {
+          appState.todayFeed.unshift({
+            id: json.saved.id,
+            nama: json.saved.nama_gukar,
+            instansi: json.saved.instansi,
+            waktu: json.saved.waktu,
+            timestamp: json.saved.timestamp
+          });
+          if (!appState.instansiList.includes(json.saved.instansi)) {
+            appState.instansiList.push(json.saved.instansi);
+            appState.instansiList.sort((a, b) => a.localeCompare(b, 'id'));
+            comboboxRegistry.instansi.setOptions(appState.instansiList);
+          }
+          if (!appState.narasumberList.includes(json.saved.pemateri)) {
+            appState.narasumberList.push(json.saved.pemateri);
+            appState.narasumberList.sort((a, b) => a.localeCompare(b, 'id'));
+            comboboxRegistry.narasumber.setOptions(appState.narasumberList);
+          }
+          renderLiveFeed();
+        }
+
+        // Reset formulir setelah tersimpan
+        resetFormAfterSave();
+      } catch (err) {
+        console.error(err);
+        updateModalStatus('error', 'Gagal menyimpan data. Silakan coba lagi.');
+      } finally {
+        appState.isSaving = false;
+        syncDependentFieldsState();
+      }
+    }
+
+    function resetFormAfterSave() {
+      document.getElementById('inputNama').value = '';
+      document.getElementById('inputInstansi').value = '';
+      document.getElementById('inputNarasumber').value = '';
+      document.getElementById('inputUraian').value = '';
+      setDefaultTanggal();
+      comboboxRegistry.nama.syncClear();
+      syncDependentFieldsState();
+    }
+
+    // =========================================================================
+    // NOTIFIKASI QUOTE MENGAMBANG (HANYA DARI SPREADSHEET QUOTE)
+    // =========================================================================
+    function openQuoteModalWithRandomQuote() {
+      const modal = document.getElementById('quoteModal');
+      const quoteTextEl = document.getElementById('quoteText');
+      const quoteAuthorEl = document.getElementById('quoteAuthor');
+
+      if (appState.quotes.length > 0) {
+        const randomIndex = Math.floor(Math.random() * appState.quotes.length);
+        const selected = appState.quotes[randomIndex];
+        quoteTextEl.textContent = `“${selected.text}”`;
+        quoteAuthorEl.textContent = `— ${selected.author}`;
+      } else {
+        quoteTextEl.textContent = 'Laporan perjalanan dinas Anda sedang diproses.';
+        quoteAuthorEl.textContent = '';
+      }
+
+      updateModalStatus('loading', 'Menyimpan data ke Database...');
+      modal.classList.remove('modal-hidden');
+    }
+
+    function updateModalStatus(state, message) {
+      const pill = document.getElementById('saveStatusPill');
+      if (state === 'loading') {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/60 text-xs font-semibold text-[#1F51FF] mb-5';
+        pill.innerHTML = `
+          <span class="mac-spinner text-[#1F51FF]" style="width:14px;height:14px;" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span>${escapeHtml(message)}</span>`;
+      } else if (state === 'success') {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700 mb-5';
+        pill.innerHTML = `
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>${escapeHtml(message)}</span>`;
+      } else {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 mb-5';
+        pill.innerHTML = `
+          <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" />
+          </svg>
+          <span>${escapeHtml(message)}</span>`;
+      }
+    }
+
+    function closeQuoteModal() {
+      document.getElementById('quoteModal').classList.add('modal-hidden');
+    }
+
+    // =========================================================================
+    // LIVE FEED (ANIMASI GULIR BAWAH KE ATAS DENGAN KECEPATAN KONSTAN)
+    // =========================================================================
+    function renderLiveFeed() {
+      const countEl = document.getElementById('totalTodayCount');
+      const emptyEl = document.getElementById('feedEmpty');
+      const trackEl = document.getElementById('feedTrack');
+      const items = appState.todayFeed;
+
+      countEl.textContent = items.length;
+
+      if (items.length === 0) {
+        emptyEl.classList.remove('hidden');
+        trackEl.classList.add('hidden');
+        trackEl.classList.remove('is-scrolling');
+        trackEl.innerHTML = '';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      trackEl.classList.remove('hidden', 'is-scrolling');
+      trackEl.innerHTML = '';
+
+      const createGroup = () => {
+        const group = document.createElement('div');
+        group.className = 'flex flex-col gap-2.5 pb-2.5';
+        items.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl bg-white/85 border border-white/95 shadow-sm px-4 py-3 flex items-center justify-between gap-3';
+          card.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(item.nama)}</p>
+              <p class="text-xs text-slate-500 truncate mt-0.5 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#1F51FF] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14" />
+                </svg>
+                <span class="truncate">${escapeHtml(item.instansi)}</span>
+              </p>
+            </div>
+            <div class="shrink-0 text-right">
+              <span class="font-mono-num inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-blue-50/90 text-[#0F2EA3] text-xs font-semibold border border-blue-100">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path stroke-linecap="round" d="M12 7v5l3 2" />
+                </svg>
+                ${escapeHtml(item.waktu || '--:--')}
+              </span>
+            </div>
+          `;
+          group.appendChild(card);
+        });
+        return group;
+      };
+
+      // Gandakan grup agar loop berjalan mulus tanpa jeda
+      const firstGroup = createGroup();
+      const secondGroup = createGroup();
+      trackEl.appendChild(firstGroup);
+      trackEl.appendChild(secondGroup);
+
+      // Hitung tinggi riil 1 grup lalu tentukan durasi = jarak / kecepatan konstan
+      requestAnimationFrame(() => {
+        const singleSetHeight = firstGroup.getBoundingClientRect().height;
+        if (singleSetHeight > 0) {
+          const durationSec = singleSetHeight / FEED_SCROLL_SPEED_PX_PER_SEC;
+          trackEl.style.setProperty('--scroll-distance', `-${singleSetHeight}px`);
+          trackEl.style.setProperty('--scroll-duration', `${durationSec.toFixed(2)}s`);
+          trackEl.classList.add('is-scrolling');
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
