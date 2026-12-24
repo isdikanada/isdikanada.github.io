@@ -18,9 +18,9 @@ const SITE_CONFIG = {
       url: "tpa-baitulilmi/index.html",
       submenus: [
         { label: "Rekap Presensi", url: "tpa-baitulilmi" },
-        { label: "Capaian Hafalan", url: "tpa-baitulilmi/hafalan.html" },
-        { label: "Wisuda TPA 2027", url: "tpa-baitulilmi/wisuda-2027.html" },
-        { label: "Wisuda TPA 2026", url: "tpa-baitulilmi/wisuda-2026.html" }
+        { label: "Capaian Hafalan", url: "hafalan.html" },
+        { label: "Wisuda TPA 2027", url: "wisuda-2027.html" },
+        { label: "Wisuda TPA 2026", url: "wisuda-2026.html" }
       ]
     },
     {
@@ -38,8 +38,8 @@ const SITE_CONFIG = {
       url: "praktik-aik",
       submenus: [
         { label: "Instrumen Praktik", url: "praktik-aik" },
-        { label: "Nilai Praktik", url: "praktik-aik/nilai-praktik.html" },
-        { label: "Rekapitulasi Nilai", url: "praktik-aik/rekap-praktik.html" }
+        { label: "Nilai Praktik", url: "nilai-praktik.html" },
+        { label: "Rekapitulasi Nilai", url: "rekap-praktik.html" }
       ]
     },
     {
