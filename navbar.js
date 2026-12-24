@@ -9,12 +9,13 @@ const SITE_CONFIG = {
       url: "/index.html",
       submenus: [
         { label: "Presensi Giat", url: "/index.html" },
+        { label: "Dinas Luar", url: "/perdina.html" }
         { label: "Rekapitulasi", url: "/rekap-gukar.html" }
       ]
     },
     {
       label: "Perdina",
-      icon: "map",
+      icon: "navigation",
       url: "/perdina/index.html",
       submenus: [
         { label: "Perdina", url: "/perdina/index.html" },
