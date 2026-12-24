@@ -15,7 +15,7 @@ const SITE_CONFIG = {
     {
       label: "TPA",
       icon: "book-open",
-      url: "tpa-baitulilmi",
+      url: "tpa-baitulilmi/index.html",
       submenus: [
         { label: "Rekap Presensi", url: "tpa-baitulilmi" },
         { label: "Capaian Hafalan", url: "tpa-baitulilmi/hafalan.html" },
