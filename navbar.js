@@ -6,7 +6,7 @@ const SITE_CONFIG = {
     {
       label: "Giat Gukar",
       icon: "users",
-      url: "index.html",
+      url: "../index.html",
       submenus: [
         { label: "Presensi Giat", url: "index.html" },
         { label: "Rekapitulasi", url: "rekap-gukar.html" }
