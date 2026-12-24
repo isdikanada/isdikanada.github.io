@@ -13,15 +13,15 @@ const SITE_CONFIG = {
         { label: "Rekapitulasi", url: "/rekap-gukar.html" }
       ]
     },
-    {
-      label: "Perdina",
-      icon: "navigation",
-      url: "/perdina/index.html",
-      submenus: [
-        { label: "Perdina", url: "/perdina/index.html" },
-        { label: "Rekapitulasi", url: "/perdina/rekap-perjalanan.html" }
-      ]
-    },
+  //   {
+  //    label: "Perdina",
+  //    icon: "navigation",
+  //    url: "/perdina/index.html",
+  //    submenus: [
+  //      { label: "Perdina", url: "/perdina/index.html" },
+  //      { label: "Rekapitulasi", url: "/perdina/rekap-perjalanan.html" }
+  //    ]
+  //  },
     {
       label: "TPA",
       icon: "book-open",
