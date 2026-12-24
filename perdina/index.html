@@ -302,7 +302,7 @@
       </div>
       <div>
         <p class="text-sm font-semibold text-slate-800 tracking-tight">Menyelaraskan Data</p>
-        <p class="text-xs text-slate-500 mt-0.5">Menghubungkan ke Google Spreadsheet...</p>
+        <p class="text-xs text-slate-500 mt-0.5">Menghubungkan ke alam semesta...</p>
       </div>
     </div>
   </div>
@@ -577,7 +577,7 @@
           <span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span>
         </span>
-        <span id="saveStatusText">Menyimpan data ke Spreadsheet...</span>
+        <span id="saveStatusText">Menyimpan data ke Database...</span>
       </div>
 
       <!-- Quote Body (Strictly from Spreadsheet QUOTE) -->
@@ -702,7 +702,7 @@
 
       try {
         const res = await fetch(`${GAS_WEB_APP_URL}?action=init`, { method: 'GET' });
-        if (!res.ok) throw new Error('Gagal menghubungi server spreadsheet.');
+        if (!res.ok) throw new Error('Gagal menghubungi server.');
         const json = await res.json();
         if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data.');
 
@@ -719,7 +719,7 @@
         renderLiveFeed();
       } catch (err) {
         console.error(err);
-        showFormAlert('Gagal memuat data dari Google Spreadsheet. Pastikan URL Web App sudah benar dan akses publik aktif.');
+        showFormAlert('Gagal memuat data dari Database. Pastikan database sudah ada.');
       } finally {
         if (showOverlay) {
           loader.classList.add('opacity-0');
@@ -924,7 +924,7 @@
           throw new Error(json.message || 'Gagal menyimpan data.');
         }
 
-        updateModalStatus('success', 'Data berhasil tersimpan di Spreadsheet');
+        updateModalStatus('success', 'Data berhasil tersimpan');
 
         // Perbarui Live Feed & daftar combobox lokal secara instan
         if (json.saved) {
@@ -987,7 +987,7 @@
         quoteAuthorEl.textContent = '';
       }
 
-      updateModalStatus('loading', 'Menyimpan data ke Spreadsheet...');
+      updateModalStatus('loading', 'Menyimpan data ke Database...');
       modal.classList.remove('modal-hidden');
     }
 
