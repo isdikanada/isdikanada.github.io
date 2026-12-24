@@ -35,11 +35,11 @@ const SITE_CONFIG = {
     {
       label: "Praktik Al-Islam",
       icon: "clipboard-check",
-      url: "rubrik-praktik-islam.html",
+      url: "praktik-aik",
       submenus: [
-        { label: "Instrumen Praktik", url: "rubrik-praktik-islam.html" },
-        { label: "Nilai Praktik", url: "nilai-praktik.html" },
-        { label: "Rekapitulasi Nilai", url: "praktik-islam-rekap.html" }
+        { label: "Instrumen Praktik", url: "praktik-aik" },
+        { label: "Nilai Praktik", url: "praktik-aik/nilai-praktik.html" },
+        { label: "Rekapitulasi Nilai", url: "praktik-aik/rekap-praktik.html" }
       ]
     },
     {
