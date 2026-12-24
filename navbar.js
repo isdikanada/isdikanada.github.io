@@ -35,6 +35,7 @@ const SITE_CONFIG = {
         { label: "Wisuda TPA 2026", url: "/tpa-baitulilmi/wisuda-2026.html" }
       ]
     },
+  /*
     {
       label: "Keputrian",
       icon: "sparkles",
@@ -44,6 +45,7 @@ const SITE_CONFIG = {
         { label: "Rekapitulasi", url: "/keputrian/rekap.html" }
       ]
     },
+    */
     {
       label: "Praktik Al-Islam",
       icon: "clipboard-check",
