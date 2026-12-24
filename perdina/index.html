@@ -9,6 +9,9 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Lucide Icons (Tambahan untuk Navbar, MODIF NAVBAR) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -291,7 +294,7 @@
   </style>
 </head>
 <body class="flex flex-col antialiased selection:bg-blue-600/15 selection:text-blue-900">
-
+    
   <!-- macOS Initial Loading Overlay -->
   <div id="globalLoader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-50/75 backdrop-blur-xl transition-opacity duration-500">
     <div class="glass-surface rounded-[26px] px-7 py-5 flex items-center gap-4">
@@ -307,6 +310,11 @@
     </div>
   </div>
 
+   <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT, MODIF NAVBAR (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+  
   <!-- Top Header -->
   <header class="glass-header sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -599,6 +607,11 @@
     </div>
   </div>
 
+   <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR, MODIF NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="/navbar.js"></script>
+  
   <script>
     /**
      * =========================================================================
