@@ -1,1 +1,1298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>ASESMEN PRAKTIK AL-ISLAM - SMK MUHAMMADIYAH WONOSARI</title>
+  <meta name="robots" content="noindex, nofollow" />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (Tambahan untuk Navbar, MODIF NAVBAR) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              green: '#065f46',
+              teal: '#0f766e',
+              blue: '#1e40af',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ZORIN OS + iOS 28 WHITE GLASSMORPHISM & macOS SMOOTH SPRING ANIMATIONS
+       ========================================================================== */
+    :root {
+      --macos-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ios-glass-bg: rgba(255, 255, 255, 0.78);
+      --ios-glass-strong: rgba(255, 255, 255, 0.90);
+      --ios-glass-border: rgba(255, 255, 255, 0.92);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f7f9;
+      background-image:
+        radial-gradient(at 8% 10%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
+        radial-gradient(at 92% 12%, rgba(29, 78, 216, 0.14) 0px, transparent 50%),
+        radial-gradient(at 50% 95%, rgba(13, 148, 136, 0.10) 0px, transparent 55%);
+      background-attachment: fixed;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* White Glass Container ala iOS 28 & Zorin OS */
+    .ios-glass {
+      background: var(--ios-glass-bg);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid var(--ios-glass-border);
+      box-shadow:
+        0 18px 40px -15px rgba(15, 23, 42, 0.08),
+        0 4px 14px -4px rgba(6, 95, 70, 0.05),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .ios-glass-modal {
+      background: var(--ios-glass-strong);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 28px 65px -12px rgba(15, 23, 42, 0.22),
+        0 0 0 1px rgba(15, 118, 110, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+    }
+
+    /* Gradasi Hijau Tua - Biru Modern Elegan */
+    .accent-gradient {
+      background: linear-gradient(135deg, #065f46 0%, #0f766e 50%, #1d4ed8 100%);
+    }
+
+    .accent-gradient-hover {
+      transition: all 0.35s var(--macos-ease);
+    }
+
+    .accent-gradient-hover:hover:not(:disabled) {
+      background: linear-gradient(135deg, #064e3b 0%, #115e59 50%, #1e40af 100%);
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 28px -8px rgba(13, 148, 136, 0.42);
+    }
+
+    .accent-gradient-hover:active:not(:disabled) {
+      transform: scale(0.975);
+    }
+
+    /* Animasi Transisi macOS */
+    @keyframes macosEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes macosModalPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.88) translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes backdropFade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .animate-macos-enter {
+      animation: macosEnter 0.55s var(--macos-ease) forwards;
+    }
+
+    .animate-macos-modal {
+      animation: macosModalPop 0.42s var(--macos-ease) forwards;
+    }
+
+    .animate-backdrop {
+      animation: backdropFade 0.28s ease-out forwards;
+    }
+
+    /* Styling Input & Dropdown iOS 28 Squircle */
+    .ios-input {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(203, 213, 225, 0.85);
+      border-radius: 18px;
+      transition: all 0.28s var(--macos-ease);
+    }
+
+    .ios-input:focus:not(:disabled) {
+      outline: none;
+      background: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+    }
+
+    .ios-input:disabled {
+      background: rgba(241, 245, 249, 0.65);
+      border-color: rgba(226, 232, 240, 0.75);
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Hilangkan panah default input number agar bersih */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Custom Scrollbar Halus ala macOS */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(241, 245, 249, 0.5);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.65);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-teal-700 selection:text-white">
+
+  <!-- ========================================================================
+       FLOATING NOTIFICATION MODAL (macOS + iOS 28 BLUR GLASS)
+       ======================================================================== -->
+  <div id="notifOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/25 backdrop-blur-md animate-backdrop">
+    <div id="notifCard" class="ios-glass-modal w-full max-w-md rounded-[30px] p-6 sm:p-7 text-center animate-macos-modal relative">
+      <!-- Tombol Close Pojok Kanan Atas -->
+      <button type="button" onclick="closeNotification()" aria-label="Tutup Notifikasi"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100/80 hover:bg-slate-200/90 text-slate-600 flex items-center justify-center transition-all duration-200 active:scale-90">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Ikon Status Dinamis -->
+      <div id="notifIconWrapper" class="mx-auto mb-4 w-16 h-16 rounded-[22px] flex items-center justify-center shadow-lg">
+        <!-- Diisi oleh JS -->
+      </div>
+
+      <!-- Judul & Pesan Notifikasi -->
+      <h3 id="notifTitle" class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight mb-1.5">
+        Memproses
+      </h3>
+      <p id="notifMessage" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+        Sabar, data sedang diproses
+      </p>
+
+      <!-- Tombol Tutup -->
+      <button type="button" id="notifCloseBtn" onclick="closeNotification()"
+        class="w-full py-3 px-5 rounded-[18px] font-semibold text-sm text-white accent-gradient accent-gradient-hover shadow-md flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+        <span>Tutup</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT, MODIF NAVBAR (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+  
+  <!-- ========================================================================
+       MAIN CONTAINER
+       ======================================================================== -->
+  <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-10 flex-1">
+
+    <!-- HEADER GLASS -->
+    <header class="ios-glass rounded-[28px] p-4 sm:p-6 mb-5 sm:mb-7 animate-macos-enter">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+        
+        <!-- Kiri: Ikon + Judul & Subjudul -->
+        <div class="flex items-center gap-3.5 sm:gap-4">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-[20px] accent-gradient flex items-center justify-center text-white shadow-lg shadow-emerald-900/20 shrink-0">
+            <!-- Simbol Buku & Bintang Al-Islam -->
+            <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-2xl lg:text-[26px] font-extrabold tracking-tight bg-gradient-to-r from-emerald-900 via-teal-800 to-blue-900 bg-clip-text text-transparent leading-tight">
+              ASESMEN PRAKTIK AL-ISLAM
+            </h1>
+            <p class="text-xs sm:text-sm font-semibold text-slate-500 tracking-wide mt-0.5 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-teal-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+              <span>SMK MUHAMMADIYAH WONOSARI</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Kanan: Tanggal Hari Ini Responsif (HP, Tablet, Laptop) -->
+        <div class="self-start sm:self-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/85 border border-emerald-900/10 shadow-sm text-xs sm:text-[13px] font-semibold text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            <svg class="w-3.5 h-3.5 text-teal-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="3" ry="3"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span id="todayDateBadge">Memuat tanggal...</span>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- BANNER PERINGATAN JIKA URL GAS BELUM DIKONFIGURASI -->
+    <div id="configWarning" class="hidden ios-glass rounded-[24px] p-4 mb-5 border-amber-300 bg-amber-50/80 text-amber-900 text-xs sm:text-sm flex items-start gap-3">
+      <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+      </svg>
+      <div>
+        <p class="font-bold">Konfigurasi Script Diperlukan</p>
+        <p class="mt-0.5 text-amber-800">Silakan isi variabel <code class="font-mono bg-amber-100 px-1.5 py-0.5 rounded">APP_URL</code> Web App Anda agar data dari alam semesta dapat dimuat.</p>
+      </div>
+    </div>
+
+    <!-- CARD FORM INPUT UTAMA -->
+    <section class="ios-glass rounded-[28px] p-5 sm:p-7 mb-6 animate-macos-enter" style="animation-delay: 0.06s;">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200/70">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-[12px] bg-gradient-to-br from-emerald-800/15 to-blue-800/15 text-teal-800 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+          </div>
+          <h2 class="text-sm sm:text-base font-bold text-slate-800">Parameter Input Asesmen</h2>
+        </div>
+
+        <!-- Status Sinkronisasi Spreadsheet -->
+        <div id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-white/70 px-3 py-1 rounded-full border border-slate-200/70">
+          <svg class="w-3.5 h-3.5 animate-spin text-teal-700" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span>Menghubungkan ke alam semesta...</span>
+        </div>
+      </div>
+
+      <!-- GRID 4 INPUT UTAMA -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+
+        <!-- 1. GURU ISMUBA* -->
+        <div>
+          <label for="selectGuru" class="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-slate-700 mb-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-900/10 text-emerald-800 flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+              </svg>
+            </span>
+            <span>GURU ISMUBA<span class="text-rose-600 ml-0.5">*</span></span>
+          </label>
+          <select id="selectGuru" onchange="handleGuruChange()" class="ios-input w-full px-3.5 py-3 text-sm font-medium text-slate-800">
+            <option value="">-- Memuat Data Guru --</option>
+          </select>
+        </div>
+
+        <!-- 2. TANGGAL* (Tidak aktif sebelum GURU ISMUBA dipilih) -->
+        <div>
+          <label for="inputTanggal" class="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-slate-700 mb-2">
+            <span class="w-6 h-6 rounded-lg bg-teal-900/10 text-teal-800 flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="3" ry="3"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </span>
+            <span>TANGGAL<span class="text-rose-600 ml-0.5">*</span></span>
+          </label>
+          <input type="date" id="inputTanggal" disabled class="ios-input w-full px-3.5 py-3 text-sm font-medium text-slate-800" />
+        </div>
+
+        <!-- 3. JENIS PRAKTIK* (Tidak aktif sebelum GURU ISMUBA dipilih) -->
+        <div>
+          <label for="selectJenisPraktik" class="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-slate-700 mb-2">
+            <span class="w-6 h-6 rounded-lg bg-cyan-900/10 text-cyan-800 flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+              </svg>
+            </span>
+            <span>JENIS PRAKTIK<span class="text-rose-600 ml-0.5">*</span></span>
+          </label>
+          <select id="selectJenisPraktik" disabled onchange="handleJenisPraktikChange()" class="ios-input w-full px-3.5 py-3 text-sm font-medium text-slate-800">
+            <option value="">-- Pilih Jenis Praktik --</option>
+          </select>
+        </div>
+
+        <!-- 4. KELAS MURID (Tidak aktif sebelum GURU ISMUBA dipilih) -->
+        <div>
+          <label for="selectKelas" class="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-slate-700 mb-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-900/10 text-blue-800 flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </span>
+            <span>KELAS MURID</span>
+          </label>
+          <select id="selectKelas" disabled onchange="handleKelasChange()" class="ios-input w-full px-3.5 py-3 text-sm font-medium text-slate-800">
+            <option value="">-- Pilih Kelas Murid --</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Petunjuk Aktivasi Form -->
+      <div id="lockHint" class="mt-4 flex items-center gap-2 text-xs text-slate-500 bg-slate-100/70 px-3.5 py-2.5 rounded-2xl border border-slate-200/60">
+        <svg class="w-4 h-4 text-teal-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        <span>Pilih <strong>GURU ISMUBA</strong> terlebih dahulu untuk mengaktifkan kolom Tanggal, Jenis Praktik, dan Kelas Murid.</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TABEL DAFTAR NAMA MURID & INPUT SKOR (MUNCUL SAAT KELAS MURID DIPILIH)
+         ====================================================================== -->
+    <section id="studentTableSection" class="hidden ios-glass rounded-[28px] p-4 sm:p-7 animate-macos-enter">
+      
+      <!-- Header Tabel + Info Max Skor -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 mb-5 border-b border-slate-200/70">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-[12px] accent-gradient text-white flex items-center justify-center shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">
+              Daftar Penilaian Murid — Kelas <span id="activeKelasBadge" class="text-teal-800"></span>
+            </h2>
+          </div>
+          <p class="text-xs text-slate-500 mt-1 ml-10.5">
+            Batas maksimal total <strong>Jumlah</strong> adalah <strong>90</strong>. Klik <strong>Ubah</strong> jika ingin mengedit nilai murid yang sudah tersimpan.
+          </p>
+        </div>
+
+        <!-- Ringkasan Max Skor Rubrik Aktif -->
+        <div id="maxSkorSummaryBar" class="flex flex-wrap items-center gap-2">
+          <!-- Diisi otomatis oleh JS -->
+        </div>
+      </div>
+
+      <!-- Peringatan jika Jenis Praktik belum dipilih saat Kelas sudah dipilih -->
+      <div id="praktikMissingAlert" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50/90 border border-amber-300 text-amber-900 text-xs sm:text-sm flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>Silakan pilih <strong>JENIS PRAKTIK*</strong> pada form di atas untuk menampilkan batas Max Skor dan mengaktifkan pengisian nilai.</span>
+      </div>
+
+      <!-- Wrapper Tabel Responsif -->
+      <div class="overflow-x-auto rounded-[22px] border border-slate-200/80 bg-white/75 shadow-inner">
+        <table class="w-full text-left border-collapse min-w-[920px]">
+          <thead>
+            <tr class="bg-gradient-to-r from-emerald-900/10 via-teal-800/10 to-blue-900/10 text-slate-800 text-xs uppercase tracking-wider border-b border-slate-200/90">
+              <!-- No -->
+              <th class="py-3.5 px-3 font-extrabold text-center w-12 sticky left-0 bg-slate-50/95 backdrop-blur-md z-10">
+                <div class="inline-flex items-center justify-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-emerald-800" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/>
+                  </svg>
+                  <span>No</span>
+                </div>
+              </th>
+
+              <!-- Nama -->
+              <th class="py-3.5 px-4 font-extrabold min-w-[210px] sticky left-12 bg-slate-50/95 backdrop-blur-md z-10 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.06)]">
+                <div class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-teal-800" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                  <span>Nama</span>
+                </div>
+              </th>
+
+              <!-- Jenis Praktik -->
+              <th class="py-3.5 px-4 font-extrabold min-w-[175px]">
+                <div class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-blue-800" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                  <span>Jenis Praktik</span>
+                </div>
+              </th>
+
+              <!-- Skor 1 -->
+              <th class="py-3 px-2.5 font-extrabold text-center w-28">
+                <div class="flex flex-col items-center gap-1">
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                    </svg>
+                    <span>Skor 1</span>
+                  </span>
+                  <span id="thMaxS1" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-800/10 text-emerald-900 normal-case">Max: -</span>
+                </div>
+              </th>
+
+              <!-- Skor 2 -->
+              <th class="py-3 px-2.5 font-extrabold text-center w-28">
+                <div class="flex flex-col items-center gap-1">
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-teal-700" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                    </svg>
+                    <span>Skor 2</span>
+                  </span>
+                  <span id="thMaxS2" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-800/10 text-teal-900 normal-case">Max: -</span>
+                </div>
+              </th>
+
+              <!-- Skor 3 -->
+              <th class="py-3 px-2.5 font-extrabold text-center w-28">
+                <div class="flex flex-col items-center gap-1">
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-cyan-700" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                    </svg>
+                    <span>Skor 3</span>
+                  </span>
+                  <span id="thMaxS3" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-800/10 text-cyan-900 normal-case">Max: -</span>
+                </div>
+              </th>
+
+              <!-- Skor 4 -->
+              <th class="py-3 px-2.5 font-extrabold text-center w-28">
+                <div class="flex flex-col items-center gap-1">
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-blue-700" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                    </svg>
+                    <span>Skor 4</span>
+                  </span>
+                  <span id="thMaxS4" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-800/10 text-blue-900 normal-case">Max: -</span>
+                </div>
+              </th>
+
+              <!-- Jumlah -->
+              <th class="py-3 px-3 font-extrabold text-center w-28">
+                <div class="flex flex-col items-center gap-1">
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-indigo-800" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Jumlah</span>
+                  </span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700 normal-case">Max: 90</span>
+                </div>
+              </th>
+
+              <!-- Ubah -->
+              <th class="py-3.5 px-3 font-extrabold text-center w-28">
+                <div class="inline-flex items-center justify-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                  </svg>
+                  <span>Ubah</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody id="studentTableBody" class="divide-y divide-slate-200/70 text-sm">
+            <!-- Baris murid dirender secara dinamis dari Spreadsheet -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Footer Action Bar: Tombol Simpan -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <div class="text-xs text-slate-500 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+          <span id="tableStatsText">Siap menginput nilai praktik.</span>
+        </div>
+
+        <button type="button" id="btnSimpanSemua" onclick="handleSaveAll()"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-[20px] text-white font-bold text-sm accent-gradient accent-gradient-hover shadow-lg flex items-center justify-center gap-2.5 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+          </svg>
+          <span>Simpan Nilai Praktik</span>
+        </button>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- ========================================================================
+       FOOTER SEDERHANA
+       ======================================================================== -->
+  <footer class="w-full py-4 px-4 text-center">
+    <div class="ios-glass inline-block px-6 py-2.5 rounded-full text-xs font-bold tracking-wider text-slate-600">
+      ASESMEN PRAKTIK AL-ISLAM
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR, MODIF NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="../navbar.js"></script>
+  
+  <!-- ========================================================================
+       APPLICATION LOGIC (100% LIVE SPREADSHEET - TANPA DATA SAMPLE)
+       ======================================================================== -->
+  <script>
+    /**
+     * GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+     */
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzmLSgbkSsQsxNSmFalmvisy2b_ocdwCchrgrUTSUVrfIt0Ep_wIlw6w-JUNqSV18oA/exec';
+
+    // State Aplikasi
+    const appState = {
+      guruList: [],
+      jenisPraktikList: [],
+      kelasList: [],
+      muridList: [],
+      existingNilai: [],
+      rows: [] // State baris murid aktif untuk kelas yang dipilih
+    };
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTodayHeader();
+      setDefaultDateInput();
+      loadInitialData();
+    });
+
+    /**
+     * Menampilkan tanggal hari ini pada bagian kanan header (format Indonesia)
+     */
+    function renderTodayHeader() {
+      const now = new Date();
+      const options = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      };
+      const formatted = new Intl.DateTimeFormat('id-ID', options).format(now);
+      document.getElementById('todayDateBadge').textContent = formatted;
+    }
+
+    /**
+     * Mengatur default nilai input date ke hari ini (YYYY-MM-DD)
+     */
+    function setDefaultDateInput() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      document.getElementById('inputTanggal').value = `${year}-${month}-${day}`;
+    }
+
+    /**
+     * Mengambil data real dari Google Spreadsheet via Google Apps Script
+     */
+    async function loadInitialData() {
+      const syncBadge = document.getElementById('syncStatusBadge');
+      const selectGuru = document.getElementById('selectGuru');
+
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('PASTE_URL_WEB_APP')) {
+        document.getElementById('configWarning').classList.remove('hidden');
+        selectGuru.innerHTML = '<option value="">-- URL GAS Belum Diatur --</option>';
+        syncBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Menunggu Konfigurasi Database</span>`;
+        return;
+      }
+
+      try {
+        const response = await fetch(`${GAS_WEB_APP_URL}?action=getInitData`);
+        const json = await response.json();
+
+        if (json.status !== 'success') {
+          throw new Error(json.message || 'Gagal memuat database');
+        }
+
+        const data = json.data;
+        appState.guruList = (data.guruList || []).sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
+        appState.jenisPraktikList = data.jenisPraktikList || [];
+        appState.kelasList = data.kelasList || [];
+        appState.muridList = data.muridList || [];
+        appState.existingNilai = data.existingNilai || [];
+
+        populateDropdowns();
+
+        syncBadge.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span class="text-emerald-900 font-semibold">Terhubung ke Database</span>
+        `;
+      } catch (err) {
+        selectGuru.innerHTML = '<option value="">-- Gagal Memuat Data --</option>';
+        syncBadge.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+          <span class="text-rose-700 font-semibold">Koneksi Gagal</span>
+        `;
+        showNotification('error', 'Gagal Memuat Data', err.message);
+      }
+    }
+
+    /**
+     * Mengisi dropdown GURU ISMUBA, JENIS PRAKTIK, dan KELAS MURID dari data Spreadsheet
+     */
+    function populateDropdowns() {
+      const selectGuru = document.getElementById('selectGuru');
+      const selectPraktik = document.getElementById('selectJenisPraktik');
+      const selectKelas = document.getElementById('selectKelas');
+
+      // 1. Dropdown GURU ISMUBA (urut abjad)
+      selectGuru.innerHTML = '<option value="">-- Pilih Guru ISMUBA --</option>';
+      appState.guruList.forEach(guru => {
+        const opt = document.createElement('option');
+        opt.value = guru;
+        opt.textContent = guru;
+        selectGuru.appendChild(opt);
+      });
+
+      // 2. Dropdown JENIS PRAKTIK
+      selectPraktik.innerHTML = '<option value="">-- Pilih Jenis Praktik --</option>';
+      appState.jenisPraktikList.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.rubrik;
+        opt.textContent = item.rubrik;
+        selectPraktik.appendChild(opt);
+      });
+
+      // 3. Dropdown KELAS MURID
+      selectKelas.innerHTML = '<option value="">-- Pilih Kelas Murid --</option>';
+      appState.kelasList.forEach(kelas => {
+        const opt = document.createElement('option');
+        opt.value = kelas;
+        opt.textContent = kelas;
+        selectKelas.appendChild(opt);
+      });
+    }
+
+    /**
+     * Aturan: Form TANGGAL, JENIS PRAKTIK, dan KELAS MURID tidak aktif sebelum GURU ISMUBA dipilih
+     */
+    function handleGuruChange() {
+      const guru = document.getElementById('selectGuru').value;
+      const inputTanggal = document.getElementById('inputTanggal');
+      const selectPraktik = document.getElementById('selectJenisPraktik');
+      const selectKelas = document.getElementById('selectKelas');
+      const lockHint = document.getElementById('lockHint');
+
+      const isGuruSelected = Boolean(guru);
+
+      inputTanggal.disabled = !isGuruSelected;
+      selectPraktik.disabled = !isGuruSelected;
+      selectKelas.disabled = !isGuruSelected;
+
+      if (isGuruSelected) {
+        lockHint.classList.add('hidden');
+      } else {
+        lockHint.classList.remove('hidden');
+        selectPraktik.value = '';
+        selectKelas.value = '';
+        document.getElementById('studentTableSection').classList.add('hidden');
+      }
+    }
+
+    /**
+     * Mendapatkan konfigurasi Max Skor berdasarkan JENIS PRAKTIK yang dipilih
+     */
+    function getSelectedPraktikConfig() {
+      const selectedRubrik = document.getElementById('selectJenisPraktik').value;
+      if (!selectedRubrik) return null;
+      return appState.jenisPraktikList.find(p => p.rubrik === selectedRubrik) || null;
+    }
+
+    /**
+     * Saat JENIS PRAKTIK berubah
+     */
+    function handleJenisPraktikChange() {
+      updateMaxSkorHeaders();
+      const kelas = document.getElementById('selectKelas').value;
+      if (kelas) {
+        buildStudentRows(kelas);
+      }
+    }
+
+    /**
+     * Saat KELAS MURID dipilih -> Munculkan tabel Daftar Nama Murid
+     */
+    function handleKelasChange() {
+      const kelas = document.getElementById('selectKelas').value;
+      const tableSection = document.getElementById('studentTableSection');
+
+      if (!kelas) {
+        tableSection.classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('activeKelasBadge').textContent = kelas;
+      updateMaxSkorHeaders();
+      buildStudentRows(kelas);
+      tableSection.classList.remove('hidden');
+    }
+
+    /**
+     * Menampilkan Max Skor S1..S4 pada header kolom tabel & ringkasan rubrik
+     */
+    function updateMaxSkorHeaders() {
+      const config = getSelectedPraktikConfig();
+      const summaryBar = document.getElementById('maxSkorSummaryBar');
+      const missingAlert = document.getElementById('praktikMissingAlert');
+
+      if (!config) {
+        document.getElementById('thMaxS1').textContent = 'Max: -';
+        document.getElementById('thMaxS2').textContent = 'Max: -';
+        document.getElementById('thMaxS3').textContent = 'Max: -';
+        document.getElementById('thMaxS4').textContent = 'Max: -';
+        summaryBar.innerHTML = '';
+        missingAlert.classList.remove('hidden');
+        return;
+      }
+
+      missingAlert.classList.add('hidden');
+      document.getElementById('thMaxS1').textContent = `Max: ${config.maxS1}`;
+      document.getElementById('thMaxS2').textContent = `Max: ${config.maxS2}`;
+      document.getElementById('thMaxS3').textContent = `Max: ${config.maxS3}`;
+      document.getElementById('thMaxS4').textContent = `Max: ${config.maxS4}`;
+
+      summaryBar.innerHTML = `
+        <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-900/10 text-emerald-900 border border-emerald-800/15">S1 Max: ${config.maxS1}</span>
+        <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-teal-900/10 text-teal-900 border border-teal-800/15">S2 Max: ${config.maxS2}</span>
+        <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-cyan-900/10 text-cyan-900 border border-cyan-800/15">S3 Max: ${config.maxS3}</span>
+        <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-blue-900/10 text-blue-900 border border-blue-800/15">S4 Max: ${config.maxS4}</span>
+      `;
+    }
+
+    /**
+     * Menyusun baris tabel murid berdasarkan kelas & mencocokkan nilai yang sudah tersimpan
+     */
+    function buildStudentRows(kelas) {
+      const jenisPraktik = document.getElementById('selectJenisPraktik').value;
+      const muridKelas = appState.muridList.filter(m => m.kelas === kelas);
+
+      appState.rows = muridKelas.map((m, idx) => {
+        // Cek apakah murid + kelas + jenis praktik sudah pernah diinput di NILAI_PRAKTIK
+        const existing = jenisPraktik
+          ? appState.existingNilai.find(
+              n => n.nama_murid.toLowerCase() === m.nama_murid.toLowerCase() &&
+                   n.kelas.toLowerCase() === kelas.toLowerCase() &&
+                   n.jenis_praktik.toLowerCase() === jenisPraktik.toLowerCase()
+            )
+          : null;
+
+        return {
+          index: idx,
+          nama_murid: m.nama_murid,
+          kelas: kelas,
+          jenis_praktik: jenisPraktik,
+          s1: existing ? String(existing.n1) : '',
+          s2: existing ? String(existing.n2) : '',
+          s3: existing ? String(existing.n3) : '',
+          s4: existing ? String(existing.n4) : '',
+          jumlah: existing ? existing.j1_4 : 0,
+          isSaved: Boolean(existing),     // Sudah pernah tersimpan di Database
+          isEditing: false,               // Sedang dalam mode "Ubah"
+          touched: false,                 // User mengetik nilai baru
+          errors: { s1: false, s2: false, s3: false, s4: false, total: false }
+        };
+      });
+
+      renderStudentTable();
+    }
+
+    /**
+     * Merender baris-baris tabel murid ke DOM
+     */
+    function renderStudentTable() {
+      const tbody = document.getElementById('studentTableBody');
+      const config = getSelectedPraktikConfig();
+      const hasPraktik = Boolean(config);
+
+      if (appState.rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-10 px-4 text-center text-slate-500 text-sm">
+              Tidak ditemukan data murid pada kelas ini di sheet <strong>DATA_MURID</strong>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = appState.rows.map((row, idx) => {
+        const isLocked = !hasPraktik || (row.isSaved && !row.isEditing);
+        const rowBgClass = row.isEditing
+          ? 'bg-amber-50/60'
+          : row.isSaved
+            ? 'bg-emerald-50/35'
+            : 'hover:bg-white/90';
+
+        const max1 = config ? config.maxS1 : '';
+        const max2 = config ? config.maxS2 : '';
+        const max3 = config ? config.maxS3 : '';
+        const max4 = config ? config.maxS4 : '';
+
+        return `
+          <tr id="row-${idx}" class="transition-colors duration-200 ${rowBgClass}">
+            <!-- No -->
+            <td class="py-3 px-3 text-center font-bold text-slate-600 sticky left-0 bg-white/95 backdrop-blur-md z-10">
+              ${idx + 1}
+            </td>
+
+            <!-- Nama -->
+            <td class="py-3 px-4 font-semibold text-slate-800 sticky left-12 bg-white/95 backdrop-blur-md z-10 shadow-[4px_0_8px_-4px_rgba(0,0,0,0.06)]">
+              <div class="flex flex-col">
+                <span>${escapeHtml(row.nama_murid)}</span>
+                ${row.isSaved && !row.isEditing ? `
+                  <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 mt-0.5">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Sudah Diinput
+                  </span>
+                ` : ''}
+                ${row.isEditing ? `
+                  <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 mt-0.5">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                    </svg>
+                    Mode Ubah Aktif
+                  </span>
+                ` : ''}
+              </div>
+            </td>
+
+            <!-- Jenis Praktik -->
+            <td class="py-3 px-4 text-xs font-semibold text-slate-600">
+              ${row.jenis_praktik
+                ? `<span class="inline-block px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 border border-slate-200/80">${escapeHtml(row.jenis_praktik)}</span>`
+                : `<span class="text-slate-400 italic">Pilih Jenis Praktik</span>`
+              }
+            </td>
+
+            <!-- Skor 1 -->
+            <td class="py-2.5 px-2 text-center">
+              <input type="number" inputmode="decimal" min="0" ${max1 !== '' ? `max="${max1}"` : ''}
+                id="input-${idx}-s1"
+                value="${row.s1}"
+                placeholder="${max1 !== '' ? '0-' + max1 : '-'}"
+                ${isLocked ? 'disabled' : ''}
+                oninput="handleScoreInput(${idx}, 's1', this.value)"
+                class="ios-input w-20 px-2 py-2 text-center font-bold text-sm ${row.errors.s1 ? '!border-rose-500 !bg-rose-50 text-rose-700 ring-2 ring-rose-500/20' : 'text-slate-800'}" />
+            </td>
+
+            <!-- Skor 2 -->
+            <td class="py-2.5 px-2 text-center">
+              <input type="number" inputmode="decimal" min="0" ${max2 !== '' ? `max="${max2}"` : ''}
+                id="input-${idx}-s2"
+                value="${row.s2}"
+                placeholder="${max2 !== '' ? '0-' + max2 : '-'}"
+                ${isLocked ? 'disabled' : ''}
+                oninput="handleScoreInput(${idx}, 's2', this.value)"
+                class="ios-input w-20 px-2 py-2 text-center font-bold text-sm ${row.errors.s2 ? '!border-rose-500 !bg-rose-50 text-rose-700 ring-2 ring-rose-500/20' : 'text-slate-800'}" />
+            </td>
+
+            <!-- Skor 3 -->
+            <td class="py-2.5 px-2 text-center">
+              <input type="number" inputmode="decimal" min="0" ${max3 !== '' ? `max="${max3}"` : ''}
+                id="input-${idx}-s3"
+                value="${row.s3}"
+                placeholder="${max3 !== '' ? '0-' + max3 : '-'}"
+                ${isLocked ? 'disabled' : ''}
+                oninput="handleScoreInput(${idx}, 's3', this.value)"
+                class="ios-input w-20 px-2 py-2 text-center font-bold text-sm ${row.errors.s3 ? '!border-rose-500 !bg-rose-50 text-rose-700 ring-2 ring-rose-500/20' : 'text-slate-800'}" />
+            </td>
+
+            <!-- Skor 4 -->
+            <td class="py-2.5 px-2 text-center">
+              <input type="number" inputmode="decimal" min="0" ${max4 !== '' ? `max="${max4}"` : ''}
+                id="input-${idx}-s4"
+                value="${row.s4}"
+                placeholder="${max4 !== '' ? '0-' + max4 : '-'}"
+                ${isLocked ? 'disabled' : ''}
+                oninput="handleScoreInput(${idx}, 's4', this.value)"
+                class="ios-input w-20 px-2 py-2 text-center font-bold text-sm ${row.errors.s4 ? '!border-rose-500 !bg-rose-50 text-rose-700 ring-2 ring-rose-500/20' : 'text-slate-800'}" />
+            </td>
+
+            <!-- Jumlah (Otomatis, Max 90) -->
+            <td class="py-2.5 px-3 text-center">
+              <div id="jumlah-${idx}"
+                class="inline-flex items-center justify-center min-w-[64px] px-3 py-2 rounded-2xl font-extrabold text-sm border transition-all ${
+                  row.errors.total
+                    ? 'bg-rose-100 text-rose-700 border-rose-300 ring-2 ring-rose-500/20'
+                    : 'bg-slate-100/90 text-slate-800 border-slate-200/80'
+                }">
+                ${formatNumber(row.jumlah)}
+              </div>
+            </td>
+
+            <!-- Tombol Ubah -->
+            <td class="py-2.5 px-3 text-center">
+              <button type="button"
+                onclick="toggleEditRow(${idx})"
+                ${!hasPraktik ? 'disabled' : ''}
+                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed ${
+                  row.isEditing
+                    ? 'bg-amber-600 text-white shadow-sm hover:bg-amber-700'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:border-teal-700 hover:text-teal-800 shadow-sm'
+                }">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                </svg>
+                <span>${row.isEditing ? 'Selesai Ubah' : 'Ubah'}</span>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      updateStatsText();
+    }
+
+    /**
+     * Validasi & Perhitungan Otomatis saat user menginput Skor 1, Skor 2, Skor 3, atau Skor 4
+     */
+    function handleScoreInput(idx, field, rawValue) {
+      const row = appState.rows[idx];
+      const config = getSelectedPraktikConfig();
+      if (!row || !config) return;
+
+      row.touched = true;
+
+      // Cek angka negatif
+      if (rawValue !== '' && Number(rawValue) < 0) {
+        row[field] = '0';
+        document.getElementById(`input-${idx}-${field}`).value = '0';
+        showNotification('warning', 'Nilai Tidak Valid', 'Skor harus berupa angka positif (minimal 0).');
+      } else {
+        row[field] = rawValue;
+      }
+
+      const maxMap = {
+        s1: { max: config.maxS1, label: 'Skor 1' },
+        s2: { max: config.maxS2, label: 'Skor 2' },
+        s3: { max: config.maxS3, label: 'Skor 3' },
+        s4: { max: config.maxS4, label: 'Skor 4' }
+      };
+
+      const numVal = row[field] === '' ? 0 : Number(row[field]);
+      const maxAllowed = maxMap[field].max;
+
+      // Validasi jika melebihi maksimal skor masing-masing kolom
+      if (numVal > maxAllowed) {
+        row.errors[field] = true;
+        showNotification(
+          'warning',
+          `Melebihi Maksimal ${maxMap[field].label}`,
+          `Nilai ${maxMap[field].label} untuk <strong>${escapeHtml(row.nama_murid)}</strong> (${numVal}) melebihi batas maksimal <strong>${maxAllowed}</strong>!`
+        );
+      } else {
+        row.errors[field] = false;
+      }
+
+      // Hitung Jumlah Otomatis
+      const v1 = row.s1 === '' ? 0 : Number(row.s1);
+      const v2 = row.s2 === '' ? 0 : Number(row.s2);
+      const v3 = row.s3 === '' ? 0 : Number(row.s3);
+      const v4 = row.s4 === '' ? 0 : Number(row.s4);
+
+      const total = Number((v1 + v2 + v3 + v4).toFixed(2));
+      row.jumlah = total;
+
+      // Validasi jika Jumlah > 90
+      if (total > 90) {
+        row.errors.total = true;
+        showNotification(
+          'warning',
+          'Jumlah Skor Melebihi 90',
+          `Total Jumlah skor <strong>${escapeHtml(row.nama_murid)}</strong> saat ini adalah <strong>${formatNumber(total)}</strong>. Batas maksimal Jumlah adalah <strong>90</strong>!`
+        );
+      } else {
+        row.errors.total = false;
+      }
+
+      // Update tampilan sel input & sel Jumlah secara langsung tanpa kehilangan fokus ketik
+      const inputEl = document.getElementById(`input-${idx}-${field}`);
+      if (row.errors[field]) {
+        inputEl.classList.add('!border-rose-500', '!bg-rose-50', 'text-rose-700', 'ring-2', 'ring-rose-500/20');
+      } else {
+        inputEl.classList.remove('!border-rose-500', '!bg-rose-50', 'text-rose-700', 'ring-2', 'ring-rose-500/20');
+      }
+
+      const jumlahEl = document.getElementById(`jumlah-${idx}`);
+      jumlahEl.textContent = formatNumber(total);
+      if (row.errors.total) {
+        jumlahEl.className = 'inline-flex items-center justify-center min-w-[64px] px-3 py-2 rounded-2xl font-extrabold text-sm border transition-all bg-rose-100 text-rose-700 border-rose-300 ring-2 ring-rose-500/20';
+      } else {
+        jumlahEl.className = 'inline-flex items-center justify-center min-w-[64px] px-3 py-2 rounded-2xl font-extrabold text-sm border transition-all bg-slate-100/90 text-slate-800 border-slate-200/80';
+      }
+
+      updateStatsText();
+    }
+
+    /**
+     * Tombol "Ubah" pada setiap baris murid
+     */
+    function toggleEditRow(idx) {
+      const row = appState.rows[idx];
+      if (!row) return;
+
+      if (row.isSaved) {
+        row.isEditing = !row.isEditing;
+        renderStudentTable();
+        if (row.isEditing) {
+          const firstInput = document.getElementById(`input-${idx}-s1`);
+          if (firstInput) firstInput.focus();
+        }
+      } else {
+        // Jika belum tersimpan, fokuskan ke input Skor 1 agar user langsung mengedit
+        const firstInput = document.getElementById(`input-${idx}-s1`);
+        if (firstInput) {
+          firstInput.focus();
+          firstInput.select();
+        }
+      }
+    }
+
+    /**
+     * Update ringkasan jumlah murid yang sudah terisi / tersimpan
+     */
+    function updateStatsText() {
+      const totalMurid = appState.rows.length;
+      const sudahTersimpan = appState.rows.filter(r => r.isSaved).length;
+      document.getElementById('tableStatsText').textContent =
+        `Total ${totalMurid} murid di kelas ini • ${sudahTersimpan} nilai sudah tersimpan.`;
+    }
+
+    /**
+     * Proses Simpan Data ke database
+     */
+    async function handleSaveAll() {
+      const guru = document.getElementById('selectGuru').value;
+      const tanggal = document.getElementById('inputTanggal').value;
+      const jenisPraktik = document.getElementById('selectJenisPraktik').value;
+      const kelas = document.getElementById('selectKelas').value;
+
+      if (!guru || !tanggal || !jenisPraktik || !kelas) {
+        showNotification('warning', 'Form Belum Lengkap', 'Pastikan GURU ISMUBA, TANGGAL, JENIS PRAKTIK, dan KELAS MURID telah dipilih.');
+        return;
+      }
+
+      // Cek apakah ada error validasi skor pada baris manapun
+      const invalidRow = appState.rows.find(
+        r => r.errors.s1 || r.errors.s2 || r.errors.s3 || r.errors.s4 || r.errors.total
+      );
+      if (invalidRow) {
+        showNotification(
+          'error',
+          'Periksa Kembali Nilai',
+          `Nilai milik <strong>${escapeHtml(invalidRow.nama_murid)}</strong> masih melebihi batas maksimal skor atau total melebihi 90.`
+        );
+        return;
+      }
+
+      // Kumpulkan baris yang akan disimpan:
+      // 1) Baris baru yang telah diisi nilainya (touched / minimal salah satu skor terisi)
+      // 2) Baris yang sedang dalam mode "Ubah" (isEditing === true)
+      const recordsToSubmit = [];
+
+      appState.rows.forEach(row => {
+        const hasAnyInput = row.s1 !== '' || row.s2 !== '' || row.s3 !== '' || row.s4 !== '';
+
+        if (row.isEditing) {
+          recordsToSubmit.push({
+            nama_murid: row.nama_murid,
+            kelas: kelas,
+            jenis_praktik: jenisPraktik,
+            n1: row.s1 === '' ? 0 : Number(row.s1),
+            n2: row.s2 === '' ? 0 : Number(row.s2),
+            n3: row.s3 === '' ? 0 : Number(row.s3),
+            n4: row.s4 === '' ? 0 : Number(row.s4),
+            guru_ismuba: guru,
+            tanggal: tanggal,
+            isUpdate: true
+          });
+        } else if (!row.isSaved && hasAnyInput) {
+          recordsToSubmit.push({
+            nama_murid: row.nama_murid,
+            kelas: kelas,
+            jenis_praktik: jenisPraktik,
+            n1: row.s1 === '' ? 0 : Number(row.s1),
+            n2: row.s2 === '' ? 0 : Number(row.s2),
+            n3: row.s3 === '' ? 0 : Number(row.s3),
+            n4: row.s4 === '' ? 0 : Number(row.s4),
+            guru_ismuba: guru,
+            tanggal: tanggal,
+            isUpdate: false
+          });
+        }
+      });
+
+      if (recordsToSubmit.length === 0) {
+        // Cek apakah user mencoba menyimpan ulang murid yang sudah tersimpan tanpa menekan "Ubah"
+        const alreadySavedCount = appState.rows.filter(r => r.isSaved).length;
+        if (alreadySavedCount > 0) {
+          showNotification(
+            'warning',
+            'Data Sudah Pernah Diinput',
+            'Semua nilai yang terisi sudah tersimpan di Database. Klik tombol <strong>"Ubah"</strong> pada baris murid jika ingin mengubah skor.'
+          );
+        } else {
+          showNotification(
+            'warning',
+            'Belum Ada Nilai Diinput',
+            'Silakan isi Skor 1 sampai Skor 4 pada minimal satu murid terlebih dahulu.'
+          );
+        }
+        return;
+      }
+
+      // Tampilkan Notifikasi Mengambang macOS Blur Glass: "Sabar, data sedang diproses"
+      showNotification('loading', 'Memproses Data', 'Sabar, data sedang diproses');
+
+      try {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify({
+            action: 'saveNilai',
+            records: recordsToSubmit
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          if (result.existingNilai) {
+            appState.existingNilai = result.existingNilai;
+          }
+          // Refresh tabel agar status baris berubah menjadi "Sudah Diinput" dan keluar dari mode Ubah
+          buildStudentRows(kelas);
+
+          // Tampilkan pesan sukses: "Josjis, Data Berhasil Disimpan"
+          showNotification('success', 'Berhasil Disimpan', result.message || 'Josjis, Data Berhasil Disimpan');
+        } else if (result.status === 'duplicate') {
+          showNotification('warning', 'Data Dobel Terdeteksi', result.message);
+        } else {
+          showNotification('error', 'Gagal Menyimpan', result.message || 'Terjadi kesalahan saat menyimpan data.');
+        }
+      } catch (err) {
+        showNotification('error', 'Koneksi Bermasalah', 'Gagal terhubung ke server Google Apps Script: ' + err.message);
+      }
+    }
+
+    /**
+     * Kontrol Floating Notification macOS / iOS 28 Glass
+     */
+    function showNotification(type, title, message) {
+      const overlay = document.getElementById('notifOverlay');
+      const iconWrapper = document.getElementById('notifIconWrapper');
+      const titleEl = document.getElementById('notifTitle');
+      const messageEl = document.getElementById('notifMessage');
+
+      titleEl.textContent = title;
+      messageEl.innerHTML = message;
+
+      if (type === 'loading') {
+        iconWrapper.className = 'mx-auto mb-4 w-16 h-16 rounded-[22px] accent-gradient text-white flex items-center justify-center shadow-lg shadow-teal-900/20';
+        iconWrapper.innerHTML = `
+          <svg class="w-8 h-8 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3.5"></circle>
+            <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+        `;
+      } else if (type === 'success') {
+        iconWrapper.className = 'mx-auto mb-4 w-16 h-16 rounded-[22px] bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-lg shadow-emerald-900/25';
+        iconWrapper.innerHTML = `
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+        `;
+      } else if (type === 'warning') {
+        iconWrapper.className = 'mx-auto mb-4 w-16 h-16 rounded-[22px] bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-lg shadow-amber-900/20';
+        iconWrapper.innerHTML = `
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        `;
+      } else {
+        iconWrapper.className = 'mx-auto mb-4 w-16 h-16 rounded-[22px] bg-gradient-to-br from-rose-600 to-red-700 text-white flex items-center justify-center shadow-lg shadow-rose-900/20';
+        iconWrapper.innerHTML = `
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        `;
+      }
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeNotification() {
+      const overlay = document.getElementById('notifOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function formatNumber(num) {
+      if (num === null || num === undefined || isNaN(num)) return '0';
+      return Number.isInteger(num) ? String(num) : num.toFixed(2).replace(/\.?0+$/, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
