@@ -15,10 +15,10 @@ const SITE_CONFIG = {
     {
       label: "Perdina",
       icon: "users",
-      url: "perdina/index.html",
+      url: "/perdina/index.html",
       submenus: [
-        { label: "Perdina", url: "/index.html" },
-        { label: "Rekapitulasi", url: "/rekap-gukar.html" }
+        { label: "Perdina", url: "/perdina/index.html" },
+        { label: "Rekapitulasi", url: "/perdina/rekap-perjalanan.html" }
       ]
     },
     {
