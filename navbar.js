@@ -14,7 +14,7 @@ const SITE_CONFIG = {
     },
     {
       label: "Perdina",
-      icon: "pin-map",
+      icon: "map",
       url: "/perdina/index.html",
       submenus: [
         { label: "Perdina", url: "/perdina/index.html" },
