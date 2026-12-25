@@ -2359,7 +2359,7 @@
         btnText.textContent = 'Memverifikasi...';
 
         try {
-          const namaNorm = nama.toLowerCase().replace(/\s+/g, ' ');
+          const namaNorm = nama.replace(/\s+/g, ' ');
           const authHash = await sha256Hex(`${AUTH_SALT}::${namaNorm}::${pin}`);
 
           const res = await fetch(GAS_WEB_APP_URL, {
