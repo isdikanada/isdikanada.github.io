@@ -279,7 +279,7 @@
     <main class="flex flex-col gap-5 sm:gap-6 mac-enter" style="animation-delay: 0.12s;">
 
       <!-- PANEL FILTER: GURU PENDAMPING, TANGGAL, KELAS -->
-      <section class="glass-surface radius-ios-xl p-4 sm:p-6">
+      <section class="relative z-30 glass-surface radius-ios-xl p-4 sm:p-6">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
 
           <!-- 1. GURU PENDAMPING* -->
@@ -334,7 +334,7 @@
       </section>
 
       <!-- DAFTAR / TABEL MURID (Muncul setelah Kelas dipilih) -->
-      <section id="studentSection" class="hidden glass-surface radius-ios-xl p-4 sm:p-6 mac-enter">
+      <section id="studentSection" class="hidden relative z-10 glass-surface radius-ios-xl p-4 sm:p-6 mac-enter">
 
         <!-- Header Daftar Murid + Aksi Cepat -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-slate-200/60">
@@ -738,12 +738,17 @@
         renderMenu(input.value);
         menu.classList.remove('hidden');
         chevron.querySelector('svg').style.transform = 'rotate(180deg)';
+        // Naikkan z-index baris/kartu agar dropdown tidak tertimpa baris bawahnya
+        const rowParent = container.closest('tr, .radius-ios-lg, .relative');
+        if (rowParent) rowParent.style.zIndex = '50';
       }
 
       function closeMenu() {
         isOpen = false;
         menu.classList.add('hidden');
         chevron.querySelector('svg').style.transform = 'rotate(0deg)';
+        const rowParent = container.closest('tr, .radius-ios-lg, .relative');
+        if (rowParent) rowParent.style.zIndex = '';
       }
 
       input.addEventListener('focus', () => openMenu());
