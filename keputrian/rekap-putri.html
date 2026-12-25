@@ -224,12 +224,11 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <!-- Indikator Sliding Session (120 menit) -->
-        <div id="sessionPill" class="inline-flex items-center gap-2 px-3 py-1.5 glass-surface radius-ios-pill text-[11px] font-semibold text-slate-600">
+        <div id="sessionPill" class="hidden inline-flex items-center gap-2 px-3 py-1.5 glass-surface radius-ios-pill text-[11px] font-semibold text-slate-600">
           <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
           <span>Sesi: <strong id="sessionCountdown" class="text-slate-800">120:00</strong></span>
         </div>
-        <button id="btnEndSession" type="button" title="Akhiri Sesi Sekarang" class="inline-flex items-center gap-1.5 px-3 py-1.5 glass-surface radius-ios-pill text-[11px] font-bold text-rose-600 hover:bg-rose-50 transition">
+        <button id="btnEndSession" type="button" title="Akhiri Sesi Sekarang" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 glass-surface radius-ios-pill text-[11px] font-bold text-rose-600 hover:bg-rose-50 transition">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           <span>Akhiri Sesi</span>
         </button>
@@ -630,8 +629,8 @@
       pagination: { page: 1, pageSize: 10 },
       calendar: { year: new Date().getFullYear(), month: new Date().getMonth(), visible: true },
       editSession: { record: null, authGuru: '', pinHash: '' },
-      sessionDeadline: Date.now() + SESSION_TIMEOUT_MS,
-      sessionEnded: false
+      sessionDeadline: 0,
+      sessionEnded: true
     };
 
     /* ========================================================================
@@ -1421,7 +1420,6 @@
         State.editSession.pinHash = pinHash;
         State.sessionEnded = false;
         State.sessionDeadline = Date.now() + SESSION_TIMEOUT_MS;
-        // Tampilkan kembali indikator sesi & tombol Akhiri Sesi
         document.getElementById('sessionPill').classList.remove('hidden');
         document.getElementById('btnEndSession').classList.remove('hidden');
         closeNotif();
