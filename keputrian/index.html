@@ -1,1 +1,1486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ABSENSI KEPUTRIAN — SMK MUHAMMADIYAH WONOSARI</title>
 
+  <!-- Typography: Plus Jakarta Sans (Clean Zorin/Apple Aesthetic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --aqua-splash: #22d3ee;
+      --aqua-soft: #67e8f9;
+      --butter-yellow: #fde047;
+      --butter-soft: #fef08a;
+      --ink-primary: #0f172a;
+      --ink-muted: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --ease-macos: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      background-color: #f6fafb;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Mesh Canvas: Zorin Light + Aqua Splash & Butter Yellow */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(253, 224, 71, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 75% 85%, rgba(45, 212, 191, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(254, 240, 138, 0.26) 0%, transparent 45%),
+        linear-gradient(160deg, #f9fcfd 0%, #f4f9fb 52%, #fefdf7 100%);
+    }
+
+    /* iOS 27 White Glass Surface */
+    .glass-surface {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 42px -18px rgba(15, 23, 42, 0.1),
+        0 2px 6px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-elevated {
+      background: var(--glass-strong);
+      backdrop-filter: blur(36px) saturate(200%);
+      -webkit-backdrop-filter: blur(36px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 28px 64px -16px rgba(15, 23, 42, 0.18),
+        0 6px 18px -6px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* iOS 27 Squircle Radii */
+    .radius-ios-xl { border-radius: 30px; }
+    .radius-ios-lg { border-radius: 22px; }
+    .radius-ios-md { border-radius: 16px; }
+    .radius-ios-pill { border-radius: 9999px; }
+
+    /* Aqua Splash -> Butter Yellow Signature Accent */
+    .btn-signature {
+      background: linear-gradient(125deg, #06b6d4 0%, #38bdf8 46%, #facc15 100%);
+      color: #082f49;
+      font-weight: 700;
+      box-shadow:
+        0 10px 24px -8px rgba(6, 182, 212, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.32s var(--ease-spring), box-shadow 0.32s var(--ease-macos), filter 0.25s ease;
+    }
+    .btn-signature:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 32px -10px rgba(6, 182, 212, 0.5);
+      filter: brightness(1.03);
+    }
+    .btn-signature:active:not(:disabled) {
+      transform: translateY(0) scale(0.985);
+    }
+    .btn-signature:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+
+    .accent-ring-badge {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(253, 224, 71, 0.32));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* macOS Window & Sheet Animations */
+    @keyframes macEnter {
+      0% { opacity: 0; transform: translateY(14px) scale(0.975); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes macPop {
+      0% { opacity: 0; transform: scale(0.9) translateY(12px); filter: blur(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+    .mac-enter {
+      animation: macEnter 0.55s var(--ease-macos) both;
+    }
+    .mac-pop {
+      animation: macPop 0.38s var(--ease-spring) both;
+    }
+
+    /* Field & Locked State */
+    .glass-field {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: all 0.28s var(--ease-macos);
+    }
+    .glass-field:focus-within {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: #22d3ee;
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18), 0 8px 20px -10px rgba(6, 182, 212, 0.25);
+    }
+    .field-locked {
+      opacity: 0.52;
+      pointer-events: none;
+      filter: saturate(0.4);
+      background: rgba(241, 245, 249, 0.65);
+    }
+
+    /* Custom Combobox Dropdown Menu */
+    .combo-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 60;
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 22px 46px -12px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.06);
+      transform-origin: top center;
+      animation: macPop 0.24s var(--ease-macos) both;
+    }
+    .combo-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      text-align: left;
+      color: var(--ink-primary);
+      transition: background 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+    }
+    .combo-option:hover, .combo-option.active {
+      background: linear-gradient(120deg, rgba(34, 211, 238, 0.16), rgba(253, 224, 71, 0.24));
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+
+    /* Glass Spinner */
+    @keyframes spinSmooth { to { transform: rotate(360deg); } }
+    .spinner-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 3px solid rgba(34, 211, 238, 0.22);
+      border-top-color: #06b6d4;
+      border-right-color: #eab308;
+      animation: spinSmooth 0.85s linear infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-cyan-200/70 selection:text-slate-900">
+
+  <div class="ambient-canvas" aria-hidden="true"></div>
+
+  <!-- Main Shell -->
+  <div class="w-full max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-10 flex-1 flex flex-col gap-5 sm:gap-6">
+
+    <!-- HEADER -->
+    <header class="glass-surface radius-ios-xl px-4 sm:px-7 py-4 sm:py-5 mac-enter">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 radius-ios-lg accent-ring-badge flex items-center justify-center shrink-0 shadow-sm">
+            <!-- Emblem Icon -->
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-cyan-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
+              <path d="M9.5 12.2l1.8 1.8 3.6-4"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              ABSENSI KEPUTRIAN
+            </h1>
+            <p class="text-xs sm:text-sm font-semibold tracking-wide text-slate-600 mt-0.5 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-cyan-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+              <span class="truncate">SMK MUHAMMADIYAH WONOSARI</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Responsive Today Date Pill -->
+        <div class="flex items-center justify-end sm:justify-end">
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 radius-ios-pill accent-ring-badge text-xs sm:text-[13px] font-semibold text-slate-800 shadow-sm">
+            <svg class="w-4 h-4 text-cyan-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="4"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span id="todayDateLabel">--</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB BAR (Struktur rapi siap untuk tab tambahan seperti Rekapitulasi) -->
+    <nav class="flex items-center justify-between gap-3 px-1 mac-enter" style="animation-delay: 0.06s;">
+      <div class="inline-flex items-center p-1.5 glass-surface radius-ios-pill">
+        <button type="button" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-bold text-slate-900 accent-ring-badge shadow-sm">
+          <svg class="w-4 h-4 text-cyan-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          <span>Tab Input</span>
+        </button>
+      </div>
+
+      <div id="connectionStatus" class="inline-flex items-center gap-2 px-3 py-1.5 glass-surface radius-ios-pill text-[11px] sm:text-xs font-semibold text-slate-600">
+        <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="statusText">Memuat data...</span>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT: TAB INPUT -->
+    <main class="flex flex-col gap-5 sm:gap-6 mac-enter" style="animation-delay: 0.12s;">
+
+      <!-- PANEL FILTER: GURU PENDAMPING, TANGGAL, KELAS -->
+      <section class="glass-surface radius-ios-xl p-4 sm:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+
+          <!-- 1. GURU PENDAMPING* -->
+          <div class="relative">
+            <label class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+              <svg class="w-4 h-4 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Guru Pendamping <span class="text-rose-500">*</span></span>
+            </label>
+            <div id="comboGuruContainer"></div>
+          </div>
+
+          <!-- 2. TANGGAL* (Terkunci sebelum Guru Pendamping dipilih) -->
+          <div id="tanggalFieldWrap" class="transition-all duration-300 field-locked radius-ios-md">
+            <label for="inputTanggal" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+              <svg class="w-4 h-4 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="4"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>Tanggal <span class="text-rose-500">*</span></span>
+            </label>
+            <div class="glass-field radius-ios-md flex items-center px-3.5 py-2.5">
+              <input
+                type="date"
+                id="inputTanggal"
+                disabled
+                class="w-full bg-transparent text-sm font-medium text-slate-800 outline-none disabled:cursor-not-allowed"
+              />
+            </div>
+          </div>
+
+          <!-- 3. KELAS* (Terkunci sebelum Guru Pendamping dipilih) -->
+          <div id="kelasFieldWrap" class="relative transition-all duration-300 field-locked radius-ios-md">
+            <label class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+              <svg class="w-4 h-4 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              <span>Kelas <span class="text-rose-500">*</span></span>
+            </label>
+            <div id="comboKelasContainer"></div>
+          </div>
+
+        </div>
+
+        <!-- Petunjuk aktifasi -->
+        <div id="lockHint" class="mt-4 flex items-center gap-2 text-xs font-medium text-slate-500 bg-white/55 border border-white/80 radius-ios-md px-3.5 py-2.5">
+          <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Pilih <strong>Guru Pendamping</strong> terlebih dahulu untuk mengaktifkan pilihan <strong>Tanggal</strong> dan <strong>Kelas</strong>.</span>
+        </div>
+      </section>
+
+      <!-- DAFTAR / TABEL MURID (Muncul setelah Kelas dipilih) -->
+      <section id="studentSection" class="hidden glass-surface radius-ios-xl p-4 sm:p-6 mac-enter">
+
+        <!-- Header Daftar Murid + Aksi Cepat -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-slate-200/60">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <svg class="w-5 h-5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span>Daftar Murid Putri — <span id="selectedClassTitle" class="text-cyan-700"></span></span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Total <strong id="totalFemaleCount">0</strong> siswi &bull; Sudah terinput hari ini: <strong id="recordedCount" class="text-emerald-600">0</strong>
+            </p>
+          </div>
+
+          <!-- Tombol Simpan Utama -->
+          <button
+            id="btnSimpanAll"
+            type="button"
+            class="btn-signature radius-ios-pill px-5 py-2.5 text-sm inline-flex items-center justify-center gap-2 shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+            </svg>
+            <span>Simpan Data</span>
+          </button>
+        </div>
+
+        <!-- Container Tabel Responsif (Desktop/Tablet: Tabel | HP: Kartu Rapi) -->
+        <div class="hidden lg:block overflow-x-visible">
+          <table class="w-full text-left border-separate border-spacing-y-2">
+            <thead>
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-3 py-2 w-12">
+                  <span class="inline-flex items-center gap-1"># NO</span>
+                </th>
+                <th class="px-3 py-2 min-w-[200px]">
+                  <span class="inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    NAMA
+                  </span>
+                </th>
+                <th class="px-3 py-2 w-48">
+                  <span class="inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    REKAM
+                  </span>
+                </th>
+                <th class="px-3 py-2 w-48">
+                  <span class="inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    STATUS
+                  </span>
+                </th>
+                <th class="px-3 py-2 w-52">
+                  <span class="inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    KETERANGAN
+                  </span>
+                </th>
+                <th class="px-3 py-2 w-20 text-center">
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    AKSI
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="desktopTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile & Tablet List Container -->
+        <div id="mobileCardList" class="lg:hidden flex flex-col gap-3.5"></div>
+
+        <!-- Empty State jika tidak ada siswi pada kelas -->
+        <div id="emptyStudentState" class="hidden py-10 text-center text-sm text-slate-500">
+          Tidak ditemukan data murid perempuan (P) pada kelas ini.
+        </div>
+
+        <!-- Tombol Simpan Bawah (memudahkan scroll di HP) -->
+        <div class="mt-6 pt-4 border-t border-slate-200/60 flex justify-end">
+          <button
+            id="btnSimpanBottom"
+            type="button"
+            class="btn-signature radius-ios-pill px-6 py-3 text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+            </svg>
+            <span>Simpan Data Absensi</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER SEDERHANA -->
+  <footer class="w-full py-5 px-4 text-center">
+    <p class="text-xs font-semibold tracking-widest text-slate-500 uppercase">
+      ISMUBA SMK MUHAMMADIYAH WONOSARI
+    </p>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 1: NOTIFIKASI MENGAMBANG (macOS + iOS 27 Glass)                  -->
+  <!-- ====================================================================== -->
+  <div id="notifOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/20 backdrop-blur-md">
+    <div id="notifCard" class="glass-elevated radius-ios-xl w-full max-w-md p-6 text-center mac-pop">
+      <div id="notifIconWrap" class="mx-auto w-14 h-14 radius-ios-lg flex items-center justify-center mb-4"></div>
+      <h3 id="notifTitle" class="text-base sm:text-lg font-extrabold text-slate-900"></h3>
+      <p id="notifMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      <div id="notifActions" class="mt-6 flex justify-center">
+        <button
+          id="btnCloseNotif"
+          type="button"
+          class="px-6 py-2.5 radius-ios-pill text-sm font-bold text-slate-800 accent-ring-badge hover:brightness-95 transition"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 2: VERIFIKASI PIN & UBAH/EDIT DATA                               -->
+  <!-- ====================================================================== -->
+  <div id="editModalOverlay" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-slate-900/25 backdrop-blur-md">
+    <div class="glass-elevated radius-ios-xl w-full max-w-md p-5 sm:p-6 mac-pop relative">
+      <!-- Close X -->
+      <button id="btnCloseEditModal" type="button" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 radius-ios-pill bg-white/80 hover:bg-white flex items-center justify-center text-slate-500 hover:text-slate-800 border border-slate-200/70 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- STEP A: Verifikasi Guru Pendamping & PIN -->
+      <div id="editStepAuth">
+        <div class="flex items-center gap-3 mb-4 pr-8">
+          <div class="w-11 h-11 radius-ios-md accent-ring-badge flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-cyan-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Verifikasi Ubah Data</h3>
+            <p id="authStudentTarget" class="text-xs font-medium text-slate-500"></p>
+          </div>
+        </div>
+
+        <!-- Jika murid punya >1 record di hari yang sama, pilih record yang diubah -->
+        <div id="editRecordPickerWrap" class="hidden mb-4">
+          <label class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+            <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Pilih Data Rekam</span>
+          </label>
+          <select id="editRecordPicker" class="w-full glass-field radius-ios-md px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"></select>
+        </div>
+
+        <div class="space-y-4">
+          <div class="relative">
+            <label class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Nama Guru Pendamping *</span>
+            </label>
+            <div id="comboAuthGuruContainer"></div>
+          </div>
+
+          <div>
+            <label for="inputAuthPin" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              <span>Kode PIN *</span>
+            </label>
+            <div class="glass-field radius-ios-md flex items-center px-3.5 py-2.5 gap-2">
+              <input id="inputAuthPin" type="password" autocomplete="off" placeholder="Masukkan kode PIN..." class="w-full bg-transparent text-sm font-medium text-slate-800 outline-none" />
+              <button type="button" id="togglePinVisibility" class="text-slate-400 hover:text-slate-700 transition" aria-label="Tampilkan PIN">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-end gap-2.5">
+          <button type="button" id="btnCancelAuth" class="px-4 py-2.5 radius-ios-pill text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/50 transition">Batal</button>
+          <button type="button" id="btnVerifyPin" class="btn-signature radius-ios-pill px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Verifikasi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP B: Form Ubah Data (Terbuka setelah PIN valid) -->
+      <div id="editStepForm" class="hidden">
+        <div class="flex items-center gap-3 mb-4 pr-8">
+          <div class="w-11 h-11 radius-ios-md accent-ring-badge flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-cyan-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Ubah Data Absensi</h3>
+            <p id="editStudentMeta" class="text-xs font-medium text-slate-500"></p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="relative">
+            <label class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Rekam *</span>
+            </label>
+            <div id="comboEditRekamContainer"></div>
+          </div>
+
+          <div class="relative">
+            <label class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Status *</span>
+            </label>
+            <div id="comboEditStatusContainer"></div>
+          </div>
+
+          <div>
+            <label for="inputEditKeterangan" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Keterangan (Opsional)</span>
+            </label>
+            <div class="glass-field radius-ios-md px-3.5 py-2.5">
+              <input id="inputEditKeterangan" type="text" placeholder="Catatan tambahan..." class="w-full bg-transparent text-sm font-medium text-slate-800 outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-end gap-2.5">
+          <button type="button" id="btnCancelEditForm" class="px-4 py-2.5 radius-ios-pill text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/50 transition">Batal</button>
+          <button type="button" id="btnSaveEdit" class="btn-signature radius-ios-pill px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+     * KONFIGURASI API & KEAMANAN
+     * ======================================================================== */
+    const GAS_API_URL = 'PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_ANDA_DI_SINI';
+    // HARUS sama persis dengan CONFIG.CRYPTO_KEY di Code.gs
+    const APP_SECRET = 'ISMUBA-SMKMUHWONOSARI-KPT-2026#SecureKey';
+
+    /* ========================================================================
+     * STATE APLIKASI (TANPA DATA SAMPEL)
+     * ======================================================================== */
+    const AppState = {
+      master: { guru: [], kelas: [], murid: [], rekam: [], status: [] },
+      selectedGuru: '',
+      selectedTanggal: getTodayISO(),
+      selectedKelas: '',
+      dailyRecords: [], // Data yang sudah tersimpan di REKAP-KEPUTRIAN untuk tanggal & kelas aktif
+      rowDrafts: {},    // Draft input per murid: { [nama]: { rekam, status, keterangan } }
+      editSession: {
+        studentName: '',
+        records: [],
+        activeRecord: null,
+        verifiedGuru: '',
+        verifiedPinHash: ''
+      }
+    };
+
+    /* ========================================================================
+     * LAYER ENKRIPSI & HASHING (BROWSER <-> GAS)
+     * ======================================================================== */
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    function encryptPayload(plainText) {
+      const salt = Math.random().toString(36).substring(2, 10).padEnd(8, 'x');
+      const keyBytes = new TextEncoder().encode(APP_SECRET + salt);
+      const textBytes = new TextEncoder().encode(plainText);
+      const out = new Uint8Array(textBytes.length);
+      for (let i = 0; i < textBytes.length; i++) {
+        out[i] = textBytes[i] ^ keyBytes[i % keyBytes.length];
+      }
+      let bin = '';
+      out.forEach(b => { bin += String.fromCharCode(b); });
+      return salt + '.' + btoa(bin);
+    }
+
+    function decryptPayload(cipherStr) {
+      const [salt, b64] = String(cipherStr).split('.');
+      if (!salt || !b64) throw new Error('Respons enkripsi tidak valid.');
+      const bin = atob(b64);
+      const rawBytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) rawBytes[i] = bin.charCodeAt(i);
+      const keyBytes = new TextEncoder().encode(APP_SECRET + salt);
+      const out = new Uint8Array(rawBytes.length);
+      for (let i = 0; i < rawBytes.length; i++) {
+        out[i] = rawBytes[i] ^ keyBytes[i % keyBytes.length];
+      }
+      return new TextDecoder().decode(out);
+    }
+
+    async function callApi(payload) {
+      if (!GAS_API_URL || GAS_API_URL.includes('PASTE_URL')) {
+        throw new Error('URL Google Apps Script belum dikonfigurasi pada index.html.');
+      }
+      const encrypted = encryptPayload(JSON.stringify(payload));
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ cipher: encrypted })
+      });
+      const json = await res.json();
+      if (json.cipher) {
+        return JSON.parse(decryptPayload(json.cipher));
+      }
+      return json;
+    }
+
+    /* ========================================================================
+     * KOMPONEN COMBOBOX KEKINIAN (DROPDOWN + KETIK / SEARCHABLE)
+     * ======================================================================== */
+    function createModernCombobox(container, { placeholder, options = [], value = '', disabled = false, compact = false, onChange }) {
+      container.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'relative w-full';
+
+      const field = document.createElement('div');
+      field.className = `glass-field ${compact ? 'rounded-xl px-3 py-2' : 'radius-ios-md px-3.5 py-2.5'} flex items-center gap-2`;
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = value || '';
+      input.placeholder = placeholder || 'Pilih atau ketik...';
+      input.disabled = disabled;
+      input.autocomplete = 'off';
+      input.className = `w-full bg-transparent ${compact ? 'text-xs sm:text-sm' : 'text-sm'} font-medium text-slate-800 placeholder:text-slate-400 outline-none disabled:cursor-not-allowed`;
+
+      const chevron = document.createElement('button');
+      chevron.type = 'button';
+      chevron.tabIndex = -1;
+      chevron.disabled = disabled;
+      chevron.className = 'text-slate-400 hover:text-cyan-600 transition shrink-0';
+      chevron.innerHTML = `<svg class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+
+      field.appendChild(input);
+      field.appendChild(chevron);
+      wrap.appendChild(field);
+
+      const menu = document.createElement('div');
+      menu.className = 'combo-menu hidden';
+      wrap.appendChild(menu);
+
+      let currentOptions = [...options];
+      let isOpen = false;
+
+      function renderMenu(filterText = '') {
+        menu.innerHTML = '';
+        const q = filterText.trim().toLowerCase();
+        const filtered = currentOptions.filter(opt => opt.toLowerCase().includes(q));
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'px-3 py-2.5 text-xs text-slate-400 text-center';
+          empty.textContent = currentOptions.length === 0 ? 'Data belum tersedia' : 'Tidak ditemukan';
+          menu.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `combo-option ${opt === input.value ? 'active font-bold text-cyan-900' : ''}`;
+          btn.innerHTML = `<span>${escapeHtml(opt)}</span>${opt === input.value ? '<svg class="w-4 h-4 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}`;
+          btn.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            input.value = opt;
+            closeMenu();
+            if (onChange) onChange(opt);
+          });
+          menu.appendChild(btn);
+        });
+      }
+
+      function openMenu() {
+        if (input.disabled) return;
+        isOpen = true;
+        renderMenu(input.value);
+        menu.classList.remove('hidden');
+        chevron.querySelector('svg').style.transform = 'rotate(180deg)';
+      }
+
+      function closeMenu() {
+        isOpen = false;
+        menu.classList.add('hidden');
+        chevron.querySelector('svg').style.transform = 'rotate(0deg)';
+      }
+
+      input.addEventListener('focus', () => openMenu());
+      input.addEventListener('input', () => {
+        if (!isOpen) openMenu();
+        else renderMenu(input.value);
+        // Jika dikosongkan, beritahu listener
+        if (input.value.trim() === '' && onChange) onChange('');
+      });
+      input.addEventListener('blur', () => {
+        setTimeout(() => {
+          // Validasi agar nilai cocok dengan daftar opsi
+          const exact = currentOptions.find(o => o.toLowerCase() === input.value.trim().toLowerCase());
+          if (exact) {
+            if (input.value !== exact) {
+              input.value = exact;
+              if (onChange) onChange(exact);
+            }
+          } else if (input.value.trim() !== '') {
+            input.value = '';
+            if (onChange) onChange('');
+          }
+          closeMenu();
+        }, 140);
+      });
+
+      chevron.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        if (isOpen) { closeMenu(); input.blur(); }
+        else { input.focus(); }
+      });
+
+      container.appendChild(wrap);
+
+      return {
+        setOptions(newOpts) {
+          currentOptions = [...newOpts];
+          if (isOpen) renderMenu(input.value);
+        },
+        setValue(val) {
+          input.value = val || '';
+        },
+        getValue() {
+          return input.value.trim();
+        },
+        setDisabled(flag) {
+          input.disabled = flag;
+          chevron.disabled = flag;
+          if (flag) closeMenu();
+        }
+      };
+    }
+
+    /* ========================================================================
+     * NOTIFIKASI MENGAMBANG (macOS + iOS 27 Glass)
+     * ======================================================================== */
+    const notifOverlay = document.getElementById('notifOverlay');
+    const notifIconWrap = document.getElementById('notifIconWrap');
+    const notifTitle = document.getElementById('notifTitle');
+    const notifMessage = document.getElementById('notifMessage');
+    const btnCloseNotif = document.getElementById('btnCloseNotif');
+
+    function showNotif({ type = 'info', title = '', message = '', allowClose = true }) {
+      notifTitle.textContent = title;
+      notifMessage.textContent = message;
+
+      if (type === 'loading') {
+        notifIconWrap.className = 'mx-auto w-14 h-14 radius-ios-lg bg-white/80 border border-white flex items-center justify-center mb-4';
+        notifIconWrap.innerHTML = `<div class="spinner-ring"></div>`;
+      } else if (type === 'success') {
+        notifIconWrap.className = 'mx-auto w-14 h-14 radius-ios-lg bg-gradient-to-br from-cyan-400/25 to-emerald-400/30 border border-white flex items-center justify-center mb-4 text-emerald-700';
+        notifIconWrap.innerHTML = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      } else if (type === 'warning') {
+        notifIconWrap.className = 'mx-auto w-14 h-14 radius-ios-lg bg-amber-100/80 border border-white flex items-center justify-center mb-4 text-amber-600';
+        notifIconWrap.innerHTML = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+      } else {
+        notifIconWrap.className = 'mx-auto w-14 h-14 radius-ios-lg bg-rose-100/80 border border-white flex items-center justify-center mb-4 text-rose-600';
+        notifIconWrap.innerHTML = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+      }
+
+      btnCloseNotif.classList.toggle('hidden', !allowClose);
+      notifOverlay.classList.remove('hidden');
+      notifOverlay.classList.add('flex');
+    }
+
+    function closeNotif() {
+      notifOverlay.classList.add('hidden');
+      notifOverlay.classList.remove('flex');
+    }
+
+    btnCloseNotif.addEventListener('click', closeNotif);
+
+    /* ========================================================================
+     * INISIALISASI HEADER TANGGAL & COMBOBOX UTAMA
+     * ======================================================================== */
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderTodayHeader() {
+      const now = new Date();
+      const formatted = new Intl.DateTimeFormat('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(now);
+      document.getElementById('todayDateLabel').textContent = formatted;
+    }
+
+    let comboGuru, comboKelas, comboAuthGuru, comboEditRekam, comboEditStatus;
+
+    const inputTanggal = document.getElementById('inputTanggal');
+    const tanggalFieldWrap = document.getElementById('tanggalFieldWrap');
+    const kelasFieldWrap = document.getElementById('kelasFieldWrap');
+    const lockHint = document.getElementById('lockHint');
+    const studentSection = document.getElementById('studentSection');
+
+    function initControls() {
+      inputTanggal.value = AppState.selectedTanggal;
+
+      comboGuru = createModernCombobox(document.getElementById('comboGuruContainer'), {
+        placeholder: 'Pilih atau ketik nama guru...',
+        options: [],
+        onChange: (val) => {
+          AppState.selectedGuru = val;
+          const unlocked = Boolean(val);
+          toggleDependentFields(unlocked);
+        }
+      });
+
+      comboKelas = createModernCombobox(document.getElementById('comboKelasContainer'), {
+        placeholder: 'Pilih atau ketik kelas...',
+        options: [],
+        disabled: true,
+        onChange: async (val) => {
+          AppState.selectedKelas = val;
+          AppState.rowDrafts = {};
+          if (val && AppState.selectedTanggal) {
+            await loadDailyRecordsAndRender();
+          } else {
+            studentSection.classList.add('hidden');
+          }
+        }
+      });
+
+      inputTanggal.addEventListener('change', async () => {
+        AppState.selectedTanggal = inputTanggal.value;
+        if (AppState.selectedKelas && AppState.selectedTanggal) {
+          await loadDailyRecordsAndRender();
+        }
+      });
+
+      // Combobox di dalam modal Edit
+      comboAuthGuru = createModernCombobox(document.getElementById('comboAuthGuruContainer'), {
+        placeholder: 'Pilih atau ketik guru pendamping...',
+        options: []
+      });
+
+      comboEditRekam = createModernCombobox(document.getElementById('comboEditRekamContainer'), {
+        placeholder: 'Pilih rekam...',
+        options: []
+      });
+
+      comboEditStatus = createModernCombobox(document.getElementById('comboEditStatusContainer'), {
+        placeholder: 'Pilih status...',
+        options: []
+      });
+    }
+
+    function toggleDependentFields(unlocked) {
+      if (unlocked) {
+        tanggalFieldWrap.classList.remove('field-locked');
+        kelasFieldWrap.classList.remove('field-locked');
+        inputTanggal.disabled = false;
+        comboKelas.setDisabled(false);
+        lockHint.classList.add('hidden');
+      } else {
+        tanggalFieldWrap.classList.add('field-locked');
+        kelasFieldWrap.classList.add('field-locked');
+        inputTanggal.disabled = true;
+        comboKelas.setDisabled(true);
+        comboKelas.setValue('');
+        AppState.selectedKelas = '';
+        studentSection.classList.add('hidden');
+        lockHint.classList.remove('hidden');
+      }
+    }
+
+    /* ========================================================================
+     * MUAT DATA MASTER & DATA HARIAN DARI SPREADSHEET
+     * ======================================================================== */
+    async function loadMasterData() {
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('statusText');
+      try {
+        const res = await callApi({ action: 'getMasterData' });
+        if (!res.ok) throw new Error(res.message || 'Gagal memuat master data.');
+
+        AppState.master = {
+          guru: res.guru || [],
+          kelas: res.kelas || [],
+          murid: res.murid || [],
+          rekam: res.rekam || [],
+          status: res.status || []
+        };
+
+        comboGuru.setOptions(AppState.master.guru);
+        comboKelas.setOptions(AppState.master.kelas);
+        comboAuthGuru.setOptions(AppState.master.guru);
+        comboEditRekam.setOptions(AppState.master.rekam);
+        comboEditStatus.setOptions(AppState.master.status);
+
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        txt.textContent = 'Terhubung';
+      } catch (err) {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        txt.textContent = 'Gagal terhubung';
+        showNotif({
+          type: 'error',
+          title: 'Koneksi Bermasalah',
+          message: err.message
+        });
+      }
+    }
+
+    async function loadDailyRecordsAndRender() {
+      showNotif({
+        type: 'loading',
+        title: 'Memuat Daftar Kelas',
+        message: 'Sabar, data sedang diproses',
+        allowClose: false
+      });
+
+      try {
+        const res = await callApi({
+          action: 'getDailyRecords',
+          tanggal: AppState.selectedTanggal,
+          kelas: AppState.selectedKelas
+        });
+        AppState.dailyRecords = (res && res.ok) ? (res.records || []) : [];
+        closeNotif();
+        renderStudentList();
+      } catch (err) {
+        showNotif({
+          type: 'error',
+          title: 'Gagal Memuat Data',
+          message: err.message
+        });
+      }
+    }
+
+    /* ========================================================================
+     * RENDER DAFTAR MURID PEREMPUAN (DESKTOP TABLE + MOBILE CARDS)
+     * ======================================================================== */
+    function renderStudentList() {
+      const students = AppState.master.murid.filter(
+        m => m.kelas === AppState.selectedKelas && m.jk === 'P'
+      );
+
+      document.getElementById('selectedClassTitle').textContent = AppState.selectedKelas;
+      document.getElementById('totalFemaleCount').textContent = students.length;
+
+      // Kelompokkan record yang sudah terinput hari ini per nama murid
+      const recordsByName = {};
+      AppState.dailyRecords.forEach(rec => {
+        const key = rec.nama.toLowerCase();
+        if (!recordsByName[key]) recordsByName[key] = [];
+        recordsByName[key].push(rec);
+      });
+
+      const recordedStudentsCount = students.filter(s => recordsByName[s.nama.toLowerCase()]?.length > 0).length;
+      document.getElementById('recordedCount').textContent = recordedStudentsCount;
+
+      const desktopBody = document.getElementById('desktopTableBody');
+      const mobileList = document.getElementById('mobileCardList');
+      const emptyState = document.getElementById('emptyStudentState');
+
+      desktopBody.innerHTML = '';
+      mobileList.innerHTML = '';
+      studentSection.classList.remove('hidden');
+
+      if (students.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      students.forEach((student, index) => {
+        const existingRecs = recordsByName[student.nama.toLowerCase()] || [];
+        const hasRecorded = existingRecs.length > 0;
+
+        if (!AppState.rowDrafts[student.nama]) {
+          AppState.rowDrafts[student.nama] = { rekam: '', status: '', keterangan: '' };
+        }
+        const draft = AppState.rowDrafts[student.nama];
+
+        // Badge penanda sudah terinput
+        const badgeHtml = hasRecorded
+          ? `<div class="mt-1 flex flex-wrap gap-1">${existingRecs.map(r =>
+              `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100/90 text-emerald-800 border border-emerald-200/80">
+                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                ${escapeHtml(r.rekam)} &bull; ${escapeHtml(r.status)}
+              </span>`
+            ).join('')}</div>`
+          : '';
+
+        /* --- 1. DESKTOP ROW --- */
+        const tr = document.createElement('tr');
+        tr.className = `${hasRecorded ? 'bg-emerald-50/45' : 'bg-white/60'} hover:bg-white/85 transition`;
+        tr.innerHTML = `
+          <td class="px-3 py-3 text-xs font-bold text-slate-500 rounded-l-2xl border-y border-l border-white/85">${index + 1}</td>
+          <td class="px-3 py-3 border-y border-white/85">
+            <div class="text-sm font-bold text-slate-900">${escapeHtml(student.nama)}</div>
+            ${badgeHtml}
+          </td>
+          <td class="px-2 py-2.5 border-y border-white/85"><div class="slot-rekam"></div></td>
+          <td class="px-2 py-2.5 border-y border-white/85"><div class="slot-status"></div></td>
+          <td class="px-2 py-2.5 border-y border-white/85">
+            <div class="glass-field rounded-xl px-3 py-2">
+              <input type="text" class="slot-ket w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 outline-none" placeholder="Opsional..." value="${escapeHtml(draft.keterangan)}" />
+            </div>
+          </td>
+          <td class="px-3 py-2.5 text-center rounded-r-2xl border-y border-r border-white/85">
+            <button type="button" class="btn-edit-row w-9 h-9 radius-ios-pill inline-flex items-center justify-center transition ${hasRecorded ? 'accent-ring-badge text-cyan-900 hover:scale-105 shadow-sm' : 'bg-slate-100/80 text-slate-300 cursor-not-allowed'}" ${hasRecorded ? '' : 'disabled'} title="${hasRecorded ? 'Ubah / Edit Data' : 'Belum ada data tersimpan untuk diubah'}">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </button>
+          </td>
+        `;
+
+        createModernCombobox(tr.querySelector('.slot-rekam'), {
+          placeholder: 'Pilih Rekam...',
+          options: AppState.master.rekam,
+          value: draft.rekam,
+          compact: true,
+          onChange: (val) => { AppState.rowDrafts[student.nama].rekam = val; }
+        });
+
+        createModernCombobox(tr.querySelector('.slot-status'), {
+          placeholder: 'Pilih Status...',
+          options: AppState.master.status,
+          value: draft.status,
+          compact: true,
+          onChange: (val) => { AppState.rowDrafts[student.nama].status = val; }
+        });
+
+        tr.querySelector('.slot-ket').addEventListener('input', (e) => {
+          AppState.rowDrafts[student.nama].keterangan = e.target.value;
+        });
+
+        if (hasRecorded) {
+          tr.querySelector('.btn-edit-row').addEventListener('click', () => openEditModal(student.nama, existingRecs));
+        }
+
+        desktopBody.appendChild(tr);
+
+        /* --- 2. MOBILE / TABLET CARD --- */
+        const card = document.createElement('div');
+        card.className = `${hasRecorded ? 'bg-emerald-50/55' : 'bg-white/70'} border border-white/90 radius-ios-lg p-4 shadow-sm`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full accent-ring-badge text-[11px] font-extrabold text-cyan-900 inline-flex items-center justify-center shrink-0">${index + 1}</span>
+                <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(student.nama)}</h3>
+              </div>
+              ${badgeHtml}
+            </div>
+            <button type="button" class="btn-edit-mobile w-9 h-9 radius-ios-pill inline-flex items-center justify-center shrink-0 transition ${hasRecorded ? 'accent-ring-badge text-cyan-900' : 'bg-slate-100 text-slate-300 cursor-not-allowed'}" ${hasRecorded ? '' : 'disabled'} title="Ubah / Edit">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1 block">Rekam</label>
+              <div class="m-slot-rekam"></div>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1 block">Status</label>
+              <div class="m-slot-status"></div>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1 block">Keterangan (Opsional)</label>
+              <div class="glass-field rounded-xl px-3 py-2">
+                <input type="text" class="m-slot-ket w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 outline-none" placeholder="Catatan opsional..." value="${escapeHtml(draft.keterangan)}" />
+              </div>
+            </div>
+          </div>
+        `;
+
+        createModernCombobox(card.querySelector('.m-slot-rekam'), {
+          placeholder: 'Pilih Rekam...',
+          options: AppState.master.rekam,
+          value: draft.rekam,
+          compact: true,
+          onChange: (val) => { AppState.rowDrafts[student.nama].rekam = val; }
+        });
+
+        createModernCombobox(card.querySelector('.m-slot-status'), {
+          placeholder: 'Pilih Status...',
+          options: AppState.master.status,
+          value: draft.status,
+          compact: true,
+          onChange: (val) => { AppState.rowDrafts[student.nama].status = val; }
+        });
+
+        card.querySelector('.m-slot-ket').addEventListener('input', (e) => {
+          AppState.rowDrafts[student.nama].keterangan = e.target.value;
+        });
+
+        if (hasRecorded) {
+          card.querySelector('.btn-edit-mobile').addEventListener('click', () => openEditModal(student.nama, existingRecs));
+        }
+
+        mobileList.appendChild(card);
+      });
+    }
+
+    /* ========================================================================
+     * SIMPAN DATA ABSENSI (CEK DUPLIKASI + NOTIFIKASI macOS)
+     * ======================================================================== */
+    async function handleSaveAll() {
+      if (!AppState.selectedGuru || !AppState.selectedTanggal || !AppState.selectedKelas) {
+        showNotif({
+          type: 'warning',
+          title: 'Data Belum Lengkap',
+          message: 'Pastikan Guru Pendamping, Tanggal, dan Kelas sudah dipilih.'
+        });
+        return;
+      }
+
+      const entries = [];
+      const incomplete = [];
+
+      Object.entries(AppState.rowDrafts).forEach(([nama, d]) => {
+        if (d.rekam || d.status) {
+          if (!d.rekam || !d.status) {
+            incomplete.push(nama);
+          } else {
+            entries.push({
+              nama: nama,
+              rekam: d.rekam,
+              status: d.status,
+              keterangan: d.keterangan || ''
+            });
+          }
+        }
+      });
+
+      if (incomplete.length > 0) {
+        showNotif({
+          type: 'warning',
+          title: 'Isian Belum Lengkap',
+          message: `Lengkapi pilihan REKAM dan STATUS untuk: ${incomplete.join(', ')}.`
+        });
+        return;
+      }
+
+      if (entries.length === 0) {
+        showNotif({
+          type: 'warning',
+          title: 'Belum Ada Data Diisi',
+          message: 'Silakan pilih REKAM dan STATUS minimal untuk satu murid sebelum menyimpan.'
+        });
+        return;
+      }
+
+      // Cek duplikasi cepat di sisi klien terhadap data harian yang sudah dimuat
+      const localDups = [];
+      entries.forEach(en => {
+        const exists = AppState.dailyRecords.some(r =>
+          r.nama.toLowerCase() === en.nama.toLowerCase() &&
+          r.kelas.toLowerCase() === AppState.selectedKelas.toLowerCase() &&
+          r.rekam.toLowerCase() === en.rekam.toLowerCase() &&
+          r.tanggal === AppState.selectedTanggal
+        );
+        if (exists) localDups.push(`${en.nama} (${AppState.selectedKelas}) pada Rekam "${en.rekam}"`);
+      });
+
+      if (localDups.length > 0) {
+        showNotif({
+          type: 'warning',
+          title: 'Data Sudah Pernah Diinput',
+          message: `Nama murid berikut sudah terinput pada Rekam yang sama di tanggal ${AppState.selectedTanggal}: ${localDups.join(', ')}.`
+        });
+        return;
+      }
+
+      // Tampilkan notifikasi proses
+      showNotif({
+        type: 'loading',
+        title: 'Menyimpan Data',
+        message: 'Sabar, data sedang diproses',
+        allowClose: false
+      });
+
+      try {
+        const res = await callApi({
+          action: 'saveAttendance',
+          guru_pendamping: AppState.selectedGuru,
+          tanggal: AppState.selectedTanggal,
+          kelas: AppState.selectedKelas,
+          entries: entries
+        });
+
+        if (!res.ok) {
+          showNotif({
+            type: res.code === 'DUPLICATE' ? 'warning' : 'error',
+            title: res.code === 'DUPLICATE' ? 'Data Sudah Pernah Diinput' : 'Gagal Menyimpan',
+            message: res.message || 'Terjadi kendala saat menyimpan data.'
+          });
+          return;
+        }
+
+        // Gabungkan record baru ke dailyRecords dan reset draft yang sudah tersimpan
+        if (res.savedRecords && res.savedRecords.length > 0) {
+          AppState.dailyRecords.push(...res.savedRecords);
+          res.savedRecords.forEach(sr => {
+            AppState.rowDrafts[sr.nama] = { rekam: '', status: '', keterangan: '' };
+          });
+        }
+        renderStudentList();
+
+        showNotif({
+          type: 'success',
+          title: 'Berhasil',
+          message: res.message || 'Josjis, Data Berhasil Disimpan'
+        });
+
+      } catch (err) {
+        showNotif({
+          type: 'error',
+          title: 'Gagal Menyimpan',
+          message: err.message
+        });
+      }
+    }
+
+    document.getElementById('btnSimpanAll').addEventListener('click', handleSaveAll);
+    document.getElementById('btnSimpanBottom').addEventListener('click', handleSaveAll);
+
+    /* ========================================================================
+     * ALUR UBAH / EDIT DATA (VERIFIKASI GURU + PIN TERENKRIPSI)
+     * ======================================================================== */
+    const editModalOverlay = document.getElementById('editModalOverlay');
+    const editStepAuth = document.getElementById('editStepAuth');
+    const editStepForm = document.getElementById('editStepForm');
+    const editRecordPickerWrap = document.getElementById('editRecordPickerWrap');
+    const editRecordPicker = document.getElementById('editRecordPicker');
+    const inputAuthPin = document.getElementById('inputAuthPin');
+    const inputEditKeterangan = document.getElementById('inputEditKeterangan');
+
+    function openEditModal(studentName, records) {
+      AppState.editSession = {
+        studentName: studentName,
+        records: records,
+        activeRecord: records[0],
+        verifiedGuru: '',
+        verifiedPinHash: ''
+      };
+
+      document.getElementById('authStudentTarget').textContent = `${studentName} — ${AppState.selectedKelas}`;
+      comboAuthGuru.setValue(AppState.selectedGuru || '');
+      inputAuthPin.value = '';
+      inputAuthPin.type = 'password';
+
+      // Jika murid memiliki lebih dari 1 rekam di hari yang sama, tampilkan pemilih record
+      if (records.length > 1) {
+        editRecordPickerWrap.classList.remove('hidden');
+        editRecordPicker.innerHTML = records.map((r, i) =>
+          `<option value="${i}">${escapeHtml(r.rekam)} — ${escapeHtml(r.status)} (ID: ${escapeHtml(r.id)})</option>`
+        ).join('');
+        editRecordPicker.onchange = () => {
+          AppState.editSession.activeRecord = records[Number(editRecordPicker.value)];
+        };
+      } else {
+        editRecordPickerWrap.classList.add('hidden');
+      }
+
+      editStepAuth.classList.remove('hidden');
+      editStepForm.classList.add('hidden');
+      editModalOverlay.classList.remove('hidden');
+      editModalOverlay.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      editModalOverlay.classList.add('hidden');
+      editModalOverlay.classList.remove('flex');
+      inputAuthPin.value = '';
+    }
+
+    document.getElementById('btnCloseEditModal').addEventListener('click', closeEditModal);
+    document.getElementById('btnCancelAuth').addEventListener('click', closeEditModal);
+    document.getElementById('btnCancelEditForm').addEventListener('click', closeEditModal);
+
+    document.getElementById('togglePinVisibility').addEventListener('click', () => {
+      inputAuthPin.type = inputAuthPin.type === 'password' ? 'text' : 'password';
+    });
+
+    // Verifikasi Guru Pendamping + PIN ke server (SHA-256)
+    document.getElementById('btnVerifyPin').addEventListener('click', async () => {
+      const guru = comboAuthGuru.getValue();
+      const pinRaw = inputAuthPin.value.trim();
+
+      if (!guru || !pinRaw) {
+        showNotif({
+          type: 'warning',
+          title: 'Lengkapi Verifikasi',
+          message: 'Pilih Nama Guru Pendamping dan masukkan Kode PIN terlebih dahulu.'
+        });
+        return;
+      }
+
+      showNotif({
+        type: 'loading',
+        title: 'Memverifikasi',
+        message: 'Sabar, data sedang diproses',
+        allowClose: false
+      });
+
+      try {
+        const pinHash = await sha256Hex(pinRaw + '::' + APP_SECRET);
+        const res = await callApi({
+          action: 'verifyPin',
+          guru_pendamping: guru,
+          pinHash: pinHash
+        });
+
+        if (!res.ok) {
+          showNotif({
+            type: 'error',
+            title: 'Verifikasi Ditolak',
+            message: 'Maaf, Kode yang dimasukkan tidak sesuai. Ingatanmu salah!'
+          });
+          return;
+        }
+
+        // PIN valid: simpan hash terverifikasi dan buka form edit
+        AppState.editSession.verifiedGuru = guru;
+        AppState.editSession.verifiedPinHash = pinHash;
+        closeNotif();
+
+        const rec = AppState.editSession.activeRecord;
+        document.getElementById('editStudentMeta').textContent = `${rec.nama} (${rec.kelas}) • ID: ${rec.id}`;
+        comboEditRekam.setValue(rec.rekam);
+        comboEditStatus.setValue(rec.status);
+        inputEditKeterangan.value = rec.keterangan || '';
+
+        editStepAuth.classList.add('hidden');
+        editStepForm.classList.remove('hidden');
+
+      } catch (err) {
+        showNotif({
+          type: 'error',
+          title: 'Kesalahan Verifikasi',
+          message: err.message
+        });
+      }
+    });
+
+    // Simpan perubahan berdasarkan kombinasi ID + Nama Murid
+    document.getElementById('btnSaveEdit').addEventListener('click', async () => {
+      const rec = AppState.editSession.activeRecord;
+      const newRekam = comboEditRekam.getValue();
+      const newStatus = comboEditStatus.getValue();
+      const newKet = inputEditKeterangan.value.trim();
+
+      if (!newRekam || !newStatus) {
+        showNotif({
+          type: 'warning',
+          title: 'Data Belum Lengkap',
+          message: 'REKAM dan STATUS wajib diisi.'
+        });
+        return;
+      }
+
+      showNotif({
+        type: 'loading',
+        title: 'Menyimpan Perubahan',
+        message: 'Sabar, data sedang diproses',
+        allowClose: false
+      });
+
+      try {
+        const res = await callApi({
+          action: 'updateAttendance',
+          guru_pendamping: AppState.editSession.verifiedGuru,
+          pinHash: AppState.editSession.verifiedPinHash,
+          id: rec.id,
+          nama: rec.nama,
+          rekam: newRekam,
+          status: newStatus,
+          keterangan: newKet
+        });
+
+        if (!res.ok) {
+          showNotif({
+            type: res.code === 'DUPLICATE' ? 'warning' : 'error',
+            title: 'Gagal Mengubah Data',
+            message: res.message || 'Perubahan gagal disimpan.'
+          });
+          return;
+        }
+
+        // Perbarui state lokal
+        const idx = AppState.dailyRecords.findIndex(r => r.id === rec.id && r.nama === rec.nama);
+        if (idx !== -1 && res.updatedRecord) {
+          AppState.dailyRecords[idx] = res.updatedRecord;
+        }
+        closeEditModal();
+        renderStudentList();
+
+        showNotif({
+          type: 'success',
+          title: 'Berhasil',
+          message: 'Josjis, Data Berhasil Disimpan'
+        });
+
+      } catch (err) {
+        showNotif({
+          type: 'error',
+          title: 'Gagal Mengubah Data',
+          message: err.message
+        });
+      }
+    });
+
+    /* ========================================================================
+     * UTILITAS & BOOTSTRAP
+     * ======================================================================== */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTodayHeader();
+      initControls();
+      loadMasterData();
+    });
+  </script>
+</body>
+</html>
