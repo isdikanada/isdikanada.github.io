@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ABSENSI KEPUTRIAN — SMK MUHAMMADIYAH WONOSARI</title>
+  <meta name="robots" content="noindex, nofollow" />
 
   <!-- Typography: Plus Jakarta Sans (Clean Zorin/Apple Aesthetic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,6 +13,9 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (Tambahan untuk Navbar, MODIF NAVBAR) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     :root {
@@ -208,6 +212,11 @@
 
   <div class="ambient-canvas" aria-hidden="true"></div>
 
+  <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT, MODIF NAVBAR (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+  
   <!-- Main Shell -->
   <div class="w-full max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-10 flex-1 flex flex-col gap-5 sm:gap-6">
 
@@ -571,11 +580,16 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR, MODIF NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="/navbar.js"></script>
+  
   <script>
     /* ========================================================================
      * KONFIGURASI API & KEAMANAN
      * ======================================================================== */
-    const GAS_API_URL = 'PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_ANDA_DI_SINI';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzueyGWP3ktnybdmY4aMdQJiHYGR38wxUsPj-Xs1Kk-fmS5Evog3t2LFFxacZp0QO1BHg/exec';
     // HARUS sama persis dengan CONFIG.CRYPTO_KEY di Code.gs
     const APP_SECRET = 'ISMUBA-SMKMUHWONOSARI-KPT-2026#SecureKey';
 
@@ -638,7 +652,7 @@
 
     async function callApi(payload) {
       if (!GAS_API_URL || GAS_API_URL.includes('PASTE_URL')) {
-        throw new Error('URL Google Apps Script belum dikonfigurasi pada index.html.');
+        throw new Error('Server belum dikonfigurasi.');
       }
       const encrypted = encryptPayload(JSON.stringify(payload));
       const res = await fetch(GAS_API_URL, {
