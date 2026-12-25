@@ -18,10 +18,10 @@ const SITE_CONFIG = {
       icon: "book-open",
       url: "/tpa-baitulilmi/index.html",
       submenus: [
-        { label: "Rekap Presensi", url: "/tpa-baitulilmi/index.html" },
-        { label: "Capaian Hafalan", url: "/tpa-baitulilmi/hafalan.html" },
-        { label: "Wisuda TPA 2027", url: "/tpa-baitulilmi/wisuda-2027.html" },
-        { label: "Wisuda TPA 2026", url: "/tpa-baitulilmi/wisuda-2026.html" }
+        { label: "Rekap Absensi", url: "/tpa-baitulilmi/index.html" },
+        { label: "Capaian Hafalan", url: "/tpa-baitulilmi/hafalan.html" }
+      //  { label: "Wisuda TPA 2027", url: "/tpa-baitulilmi/wisuda-2027.html" },
+    //    { label: "Wisuda TPA 2026", url: "/tpa-baitulilmi/wisuda-2026.html" }
       ]
     },
     {
