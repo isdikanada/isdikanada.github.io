@@ -453,7 +453,7 @@
           </div>
 
           <!-- 3 Combobox Filters: HARI, BULAN, INSTANSI -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
             <!-- HARI -->
             <div class="relative" data-combo="rekapHari">
               <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
@@ -512,6 +512,29 @@
             </div>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+  <!-- ... (biarkan HARI, BULAN, INSTANSI tetap seperti sebelumnya) ... -->
+
+  <!-- SEMESTER -->
+  <div class="relative" data-combo="rekapSemester">
+    <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+      <svg class="w-3.5 h-3.5 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-6-6h12M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" />
+      </svg>
+      <span>Semester</span>
+    </label>
+    <div class="relative">
+      <input id="filterRekapSemester" type="text" placeholder="Semua Semester..." autocomplete="off"
+        class="glass-input w-full rounded-xl pl-3 pr-12 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400" />
+      <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
+        <button type="button" class="combo-clear hidden p-1 rounded-md text-slate-400 hover:text-slate-700"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button type="button" class="combo-toggle p-1 rounded-md text-slate-400 hover:text-[#1F51FF]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="combo-menu hidden-menu absolute left-0 right-0 mt-1.5 rounded-xl max-h-48 overflow-y-auto z-20 p-1"></div>
+  </div>
+</div>
+          
           <!-- Quick Search Input -->
           <div>
             <label for="quickSearchInput" class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
@@ -967,6 +990,7 @@
         hari: '',
         bulan: '',
         instansi: '',
+        semester: '',
         quick: ''
       },
       sort: { field: 'tanggal', dir: 'desc' },
@@ -1090,6 +1114,7 @@
         combos.rekapHari.setOptions(HARI_LIST);
         combos.rekapBulan.setOptions(BULAN_LIST);
         combos.rekapInstansi.setOptions(state.instansiList);
+        combos.rekapSemester.setOptions(state.semesterOptions.map((s) => s.label));
 
         combos.infoNama.setOptions(state.gukarList);
         combos.infoInstansi.setOptions(state.instansiList);
@@ -1209,6 +1234,7 @@
         { key: 'rekapHari', inputId: 'filterRekapHari', onChange: (v) => { state.rekapFilters.hari = v; state.currentPage = 1; applyRekapFilters(); } },
         { key: 'rekapBulan', inputId: 'filterRekapBulan', onChange: (v) => { state.rekapFilters.bulan = v; state.currentPage = 1; applyRekapFilters(); } },
         { key: 'rekapInstansi', inputId: 'filterRekapInstansi', onChange: (v) => { state.rekapFilters.instansi = v; state.currentPage = 1; applyRekapFilters(); } },
+        { key: 'rekapSemester', inputId: 'filterRekapSemester', onChange: (v) => { state.rekapFilters.semester = v; state.currentPage = 1; applyRekapFilters(); } },
         { key: 'infoNama', inputId: 'filterInfoNama', onChange: (v) => { state.infoFilters.nama = v; renderInfografis(); } },
         { key: 'infoInstansi', inputId: 'filterInfoInstansi', onChange: (v) => { state.infoFilters.instansi = v; renderInfografis(); } },
         { key: 'infoHari', inputId: 'filterInfoHari', onChange: (v) => { state.infoFilters.hari = v; renderInfografis(); } },
@@ -1468,10 +1494,11 @@
       });
 
       document.getElementById('btnResetRekap').addEventListener('click', () => {
-        state.rekapFilters = { date: '', hari: '', bulan: '', instansi: '', quick: '' };
+        state.rekapFilters = { date: '', hari: '', bulan: '', instansi: '', semester: '', quick: '' };
         combos.rekapHari.setValue('');
         combos.rekapBulan.setValue('');
         combos.rekapInstansi.setValue('');
+        combos.rekapSemester.setValue('');
         quickInput.value = '';
         clearQuick.classList.add('hidden');
         state.currentPage = 1;
@@ -1519,11 +1546,25 @@
       const f = state.rekapFilters;
       const q = f.quick.toLowerCase();
 
+      let matchedSem = null;
+      if (f.semester) {
+        matchedSem = state.semesterOptions.find((s) => s.label.toLowerCase() === f.semester.toLowerCase());
+        if (!matchedSem) {
+          const m = f.semester.match(/semester\s*([12])[\s\-]*(\d{4})/i);
+          if (m) matchedSem = { sem: Number(m[1]), year: Number(m[2]) };
+        }
+      }
+
       const filtered = state.rawData.filter((row) => {
         if (f.date && row.tanggal_iso !== f.date) return false;
         if (f.hari && !row.hari.toLowerCase().includes(f.hari.toLowerCase())) return false;
         if (f.bulan && !row.bulan.toLowerCase().includes(f.bulan.toLowerCase())) return false;
         if (f.instansi && !row.instansi.toLowerCase().includes(f.instansi.toLowerCase())) return false;
+        if (matchedSem) {
+          if (row.year !== matchedSem.year) return false;
+          if (matchedSem.sem === 1 && (row.monthIndex < 6 || row.monthIndex > 11)) return false;
+          if (matchedSem.sem === 2 && (row.monthIndex < 0 || row.monthIndex > 5)) return false;
+        }
         if (q) {
           const hay = `${row.nama_gukar} ${row.pemateri} ${row.uraian_materi}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1558,6 +1599,7 @@
       if (f.hari) chips.push({ key: 'hari', label: `Hari: ${f.hari}` });
       if (f.bulan) chips.push({ key: 'bulan', label: `Bulan: ${f.bulan}` });
       if (f.instansi) chips.push({ key: 'instansi', label: `Instansi: ${f.instansi}` });
+      if (f.semester) chips.push({ key: 'semester', label: `Semester: ${f.semester}` });
       if (f.quick) chips.push({ key: 'quick', label: `Cari: "${f.quick}"` });
 
       if (chips.length === 0) {
@@ -1580,6 +1622,7 @@
           if (chip.key === 'hari') combos.rekapHari.setValue('');
           if (chip.key === 'bulan') combos.rekapBulan.setValue('');
           if (chip.key === 'instansi') combos.rekapInstansi.setValue('');
+          if (chip.key === 'semester') combos.rekapSemester.setValue('');
           if (chip.key === 'quick') {
             document.getElementById('quickSearchInput').value = '';
             document.getElementById('btnClearQuickSearch').classList.add('hidden');
@@ -1890,6 +1933,7 @@
       if (f.hari) activeList.push(`Hari: ${f.hari}`);
       if (f.bulan) activeList.push(`Bulan: ${f.bulan}`);
       if (f.instansi) activeList.push(`Instansi: ${f.instansi}`);
+      if (f.semester) activeList.push(`Semester: ${f.semester}`);
       if (f.quick) activeList.push(`Kata Kunci: "${f.quick}"`);
 
       doc.setTextColor(51, 65, 85);
