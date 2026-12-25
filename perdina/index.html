@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>REKAPITULASI PERDINA — SMK MUHAMMADIYAH WONOSARI</title>
-   <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="noindex, nofollow" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -171,7 +171,7 @@
 
     /* Combobox Glass Menu */
     .combo-menu {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(24px) saturate(185%);
       -webkit-backdrop-filter: blur(24px) saturate(185%);
       border: 1px solid rgba(226, 232, 240, 0.95);
@@ -254,7 +254,7 @@
 <body class="flex flex-col antialiased selection:bg-blue-600/15 selection:text-blue-900">
 
   <!-- macOS Initial Loading Overlay -->
-  <div id="globalLoader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-50/75 backdrop-blur-xl transition-opacity duration-500">
+  <div id="globalLoader" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-50/75 backdrop-blur-xl transition-opacity duration-500">
     <div class="glass-surface rounded-[26px] px-7 py-5 flex items-center gap-4">
       <div class="mac-spinner lg text-[#1F51FF]" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
@@ -265,6 +265,63 @@
         <p class="text-sm font-semibold text-slate-800 tracking-tight">Memuat Rekapitulasi</p>
         <p class="text-xs text-slate-500 mt-0.5">Mengambil data aktual dari Database...</p>
       </div>
+    </div>
+  </div>
+
+  <!-- Secure Login Gate (Zorin OS + iOS 27 Glass) -->
+  <div id="authGate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-100/75 backdrop-blur-2xl transition-opacity duration-500">
+    <div class="glass-surface w-full max-w-md rounded-[30px] p-6 sm:p-8 mac-panel">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl btn-luminous flex items-center justify-center text-white mb-3.5 shadow-lg">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="3" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">Verifikasi Akses Rekapitulasi</h2>
+        <p class="text-xs font-semibold text-luminous uppercase tracking-wider mt-0.5">SMK MUHAMMADIYAH WONOSARI</p>
+        <p class="text-xs text-slate-500 mt-2">Masukkan Nama dan kode PIN terdaftar untuk membuka data.</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4" autocomplete="off">
+        <div>
+          <label for="loginNama" class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            <svg class="w-3.5 h-3.5 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 1 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+            </svg>
+            <span>Nama Guru / Karyawan</span>
+          </label>
+          <input id="loginNama" type="text" required placeholder="Ketik nama lengkap sesuai data..."
+            class="glass-input w-full rounded-2xl px-4 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+        </div>
+
+        <div>
+          <label for="loginPin" class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            <svg class="w-3.5 h-3.5 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2Zm10-10V7a4 4 0 0 0-8 0v4h8Z" />
+            </svg>
+            <span>Kode PIN</span>
+          </label>
+          <div class="relative">
+            <input id="loginPin" type="password" inputmode="numeric" required placeholder="Masukkan kode PIN..."
+              class="glass-input w-full rounded-2xl pl-4 pr-11 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400" />
+            <button id="togglePinVis" type="button" aria-label="Tampilkan PIN"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#1F51FF] transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-semibold text-rose-700 leading-relaxed"></div>
+
+        <button id="btnLoginSubmit" type="submit"
+          class="btn-luminous w-full rounded-2xl py-3 px-5 text-white font-semibold text-sm flex items-center justify-center gap-2">
+          <span id="loginBtnText">Masuk ke Rekapitulasi</span>
+        </button>
+      </form>
     </div>
   </div>
 
@@ -303,7 +360,7 @@
   <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
 
-    <!-- Segmented Tab Bar + Sync Button -->
+    <!-- Segmented Tab Bar + Session Controls -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
       <div class="inline-flex p-1.5 rounded-2xl bg-white/75 border border-white/95 shadow-sm backdrop-blur-md gap-1">
         <button id="tabBtnRekap" type="button" data-tab="rekap"
@@ -323,22 +380,48 @@
         </button>
       </div>
 
-      <button id="btnSyncAll" type="button"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/85 hover:bg-white border border-slate-200/80 shadow-sm text-xs font-semibold text-slate-600 hover:text-[#1F51FF] transition">
-        <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
-        </svg>
-        <span>Segarkan Data</span>
-      </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="userSessionPill" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-white/85 border border-slate-200/80 shadow-sm text-xs font-semibold text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="sessionUserName" class="max-w-[160px] truncate"></span>
+        </div>
+
+        <button id="btnSyncAll" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/85 hover:bg-white border border-slate-200/80 shadow-sm text-xs font-semibold text-slate-600 hover:text-[#1F51FF] transition">
+          <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
+          </svg>
+          <span>Segarkan Data</span>
+        </button>
+
+        <button id="btnLogout" type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50/90 hover:bg-rose-100 border border-rose-200/80 shadow-sm text-xs font-semibold text-rose-600 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
+          </svg>
+          <span>Akhiri Sesi</span>
+        </button>
+      </div>
     </div>
 
     <!-- Error Banner -->
     <div id="globalError" class="hidden mb-5 rounded-2xl bg-rose-50/95 border border-rose-200 px-4 py-3 text-xs font-medium text-rose-700"></div>
 
+    <!-- Blank State untuk Level Publik -->
+    <section id="publikBlankState" class="hidden glass-surface rounded-[28px] p-10 text-center mac-panel">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2Zm10-10V7a4 4 0 0 0-8 0v4h8Z" />
+        </svg>
+      </div>
+      <p class="text-sm font-bold text-slate-700">Tidak ada data yang ditampilkan</p>
+      <p class="text-xs text-slate-400 mt-1">Akun Anda saat ini berada pada akses tingkat publik.</p>
+    </section>
+
     <!-- ===================================================================== -->
     <!-- TAB 1: REKAP / REKAPITULASI                                           -->
     <!-- ===================================================================== -->
-    <section id="panelRekap" class="mac-panel space-y-5">
+    <section id="panelRekap" class="hidden mac-panel space-y-5">
 
       <!-- Top Control Row: Mini Calendar + Filters -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -369,7 +452,6 @@
 
           <div id="calendarCollapseWrap" class="cal-collapse mt-3.5">
             <div>
-              <!-- Quick Navigation: Prev/Next Month + Year Jump + Today -->
               <div class="flex items-center justify-between gap-1.5 mb-3">
                 <div class="flex items-center gap-1">
                   <button id="calPrevMonth" type="button" title="Bulan sebelumnya"
@@ -394,7 +476,6 @@
                 </button>
               </div>
 
-              <!-- Day Headers (Shortened) -->
               <div class="grid grid-cols-7 text-center text-[10px] font-bold uppercase tracking-wider mb-1.5">
                 <div class="py-1 text-rose-500">Ahd</div>
                 <div class="py-1 text-slate-500">Sen</div>
@@ -405,10 +486,8 @@
                 <div class="py-1 text-slate-500">Sab</div>
               </div>
 
-              <!-- Calendar Grid -->
               <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
 
-              <!-- Legend & Current Month Holiday List -->
               <div class="mt-3 pt-2.5 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
                 <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#1F51FF]"></span>Ada data</span>
                 <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Libur Nasional / Ahad</span>
@@ -452,10 +531,8 @@
             </div>
           </div>
 
-          <!-- 3 Combobox Filters: HARI, BULAN, INSTANSI -->
+          <!-- 4 Combobox Filters: HARI, BULAN, INSTANSI, SEMESTER -->
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-          <!-- ... (biarkan HARI, BULAN, INSTANSI tetap seperti sebelumnya) ... -->
-            
             <!-- HARI -->
             <div class="relative" data-combo="rekapHari">
               <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
@@ -466,7 +543,7 @@
               </label>
               <div class="relative">
                 <input id="filterRekapHari" type="text" placeholder="Semua Hari..." autocomplete="off"
-                  class="glass-input w-full rounded-xl pl-3 pr-12 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400" />
+                  class="glass-input w-full rounded-xl pl-3 pr-11 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400" />
                 <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
                   <button type="button" class="combo-clear hidden p-1 rounded-md text-slate-400 hover:text-slate-700"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg></button>
                   <button type="button" class="combo-toggle p-1 rounded-md text-slate-400 hover:text-[#1F51FF]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
@@ -485,7 +562,7 @@
               </label>
               <div class="relative">
                 <input id="filterRekapBulan" type="text" placeholder="Semua Bulan..." autocomplete="off"
-                  class="glass-input w-full rounded-xl pl-3 pr-12 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400" />
+                  class="glass-input w-full rounded-xl pl-3 pr-11 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400" />
                 <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
                   <button type="button" class="combo-clear hidden p-1 rounded-md text-slate-400 hover:text-slate-700"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg></button>
                   <button type="button" class="combo-toggle p-1 rounded-md text-slate-400 hover:text-[#1F51FF]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
@@ -504,7 +581,26 @@
               </label>
               <div class="relative">
                 <input id="filterRekapInstansi" type="text" placeholder="Semua Instansi..." autocomplete="off"
-                  class="glass-input w-full rounded-xl pl-3 pr-12 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400" />
+                  class="glass-input w-full rounded-xl pl-3 pr-11 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400" />
+                <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
+                  <button type="button" class="combo-clear hidden p-1 rounded-md text-slate-400 hover:text-slate-700"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg></button>
+                  <button type="button" class="combo-toggle p-1 rounded-md text-slate-400 hover:text-[#1F51FF]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
+                </div>
+              </div>
+              <div class="combo-menu hidden-menu absolute left-0 right-0 mt-1.5 rounded-xl max-h-48 overflow-y-auto z-20 p-1"></div>
+            </div>
+
+            <!-- SEMESTER -->
+            <div class="relative" data-combo="rekapSemester">
+              <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                <svg class="w-3.5 h-3.5 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-6-6h12M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" />
+                </svg>
+                <span>Semester</span>
+              </label>
+              <div class="relative">
+                <input id="filterRekapSemester" type="text" placeholder="Semua Semester..." autocomplete="off"
+                  class="glass-input w-full rounded-xl pl-3 pr-11 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400" />
                 <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
                   <button type="button" class="combo-clear hidden p-1 rounded-md text-slate-400 hover:text-slate-700"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg></button>
                   <button type="button" class="combo-toggle p-1 rounded-md text-slate-400 hover:text-[#1F51FF]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
@@ -514,26 +610,6 @@
             </div>
           </div>
 
-        <!-- SEMESTER -->
-        <div class="relative" data-combo="rekapSemester">
-      <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-      <svg class="w-3.5 h-3.5 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-6-6h12M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" />
-      </svg>
-      <span>Semester</span>
-    </label>
-    <div class="relative">
-      <input id="filterRekapSemester" type="text" placeholder="Semua Semester..." autocomplete="off"
-        class="glass-input w-full rounded-xl pl-3 pr-12 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400" />
-      <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
-        <button type="button" class="combo-clear hidden p-1 rounded-md text-slate-400 hover:text-slate-700"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></svg></button>
-        <button type="button" class="combo-toggle p-1 rounded-md text-slate-400 hover:text-[#1F51FF]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-    </div>
-    <div class="combo-menu hidden-menu absolute left-0 right-0 mt-1.5 rounded-xl max-h-48 overflow-y-auto z-20 p-1"></div>
-  </div>
-</div>
-          
           <!-- Quick Search Input -->
           <div>
             <label for="quickSearchInput" class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
@@ -564,7 +640,6 @@
 
       <!-- Data Table Card -->
       <div class="glass-surface rounded-[26px] overflow-hidden">
-        <!-- Table Top Bar (Rows per page & Info) -->
         <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200/60 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2 text-xs text-slate-600">
             <svg class="w-4 h-4 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -586,7 +661,6 @@
           </div>
         </div>
 
-        <!-- Responsive Table -->
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse min-w-[760px]">
             <thead>
@@ -619,7 +693,6 @@
           </table>
         </div>
 
-        <!-- Pagination Footer -->
         <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-3 bg-white/40">
           <p id="paginationSummary" class="text-xs text-slate-500"></p>
           <div id="paginationControls" class="flex flex-wrap items-center gap-1.5"></div>
@@ -733,7 +806,7 @@
             <div class="combo-menu hidden-menu absolute left-0 right-0 mt-1.5 rounded-xl max-h-52 overflow-y-auto z-20 p-1"></div>
           </div>
 
-          <!-- Semester (Otomatis dari Tahun pada Kolom F) -->
+          <!-- Semester -->
           <div class="relative" data-combo="infoSemester">
             <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
               <svg class="w-3.5 h-3.5 text-[#1F51FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -754,10 +827,10 @@
         </div>
       </div>
 
-      <!-- 4 Eye-Catching Gradient Stat Cards (Total Data + Top 3 Instansi) -->
+      <!-- 4 Eye-Catching Gradient Stat Cards -->
       <div id="statCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-      <!-- 3 Grafik Batang Persentase Perjalanan (Harian, Bulanan, Tahunan) -->
+      <!-- 3 Grafik Batang Persentase Perjalanan -->
       <div class="glass-surface rounded-[26px] p-5 sm:p-6">
         <div class="flex items-center gap-2.5 mb-5">
           <div class="w-8 h-8 rounded-xl bg-blue-50 text-[#1F51FF] flex items-center justify-center">
@@ -770,25 +843,21 @@
             <p class="text-[11px] text-slate-500">Perbandingan aktivitas harian, bulan berjalan, dan tahun berjalan</p>
           </div>
         </div>
-
         <div id="periodBarsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
 
       <!-- Bar Charts: Top 7 Instansi & Top 9 Nama -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Top 7 Instansi -->
         <div class="glass-surface rounded-[26px] p-5 sm:p-6">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-blue-50 text-[#1F51FF] flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900">7 Instansi Terbanyak</h3>
-                <p class="text-[11px] text-slate-500">Persentase kunjungan instansi paling sering diikuti</p>
-              </div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-xl bg-blue-50 text-[#1F51FF] flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">7 Instansi Terbanyak</h3>
+              <p class="text-[11px] text-slate-500">Persentase kunjungan instansi paling sering diikuti</p>
             </div>
           </div>
           <div class="relative h-[300px] sm:h-[320px]">
@@ -796,19 +865,16 @@
           </div>
         </div>
 
-        <!-- Top 9 Nama -->
         <div class="glass-surface rounded-[26px] p-5 sm:p-6">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm14 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900">9 Guru / Karyawan Teraktif</h3>
-                <p class="text-[11px] text-slate-500">Persentase pelaksana perjalanan dinas terbanyak</p>
-              </div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm14 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">9 Guru / Karyawan Teraktif</h3>
+              <p class="text-[11px] text-slate-500">Persentase pelaksana perjalanan dinas terbanyak</p>
             </div>
           </div>
           <div class="relative h-[300px] sm:h-[320px]">
@@ -846,7 +912,7 @@
     </div>
   </div>
 
-  <!-- Detail Modal (Grouped / Rumpun Tampilan) -->
+  <!-- Detail Modal -->
   <div id="detailModal" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="modal-card relative w-full max-w-xl rounded-[30px] p-5 sm:p-7 max-h-[90dvh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200/70">
@@ -881,8 +947,10 @@
      * =========================================================================
      */
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwGFFfot8SjN3Mef1mvNcOtJrPluxmface3aSC2JvATe_HgQXx8OyBLjkiKP_f4s7y2sw/exec';
+    const AUTH_SALT = 'SMKMUH_WNS_PERDINA_2026';
+    const SESSION_KEY = 'perdina_rekap_auth_v1';
+    const IDLE_TIMEOUT_MS = 180 * 60 * 1000; // 180 menit
 
-    // Daftar Hari & Bulan Indonesia
     const HARI_LIST = ['Ahad/Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const BULAN_LIST = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -975,17 +1043,15 @@
       rawData: [],
       gukarList: [],
       instansiList: [],
-      semesterOptions: [], // { label, year, sem }
+      semesterOptions: [],
       activeTab: 'rekap',
 
-      // Calendar State
       calYear: new Date().getFullYear(),
       calMonth: new Date().getMonth(),
       calVisible: true,
 
-      // Tab Rekap Filters & Table State
       rekapFilters: {
-        date: '',      // YYYY-MM-DD dari klik kalender
+        date: '',
         hari: '',
         bulan: '',
         instansi: '',
@@ -997,7 +1063,6 @@
       currentPage: 1,
       filteredRekap: [],
 
-      // Tab Infografis Filters
       infoFilters: {
         nama: '',
         instansi: '',
@@ -1013,6 +1078,9 @@
 
     const combos = {};
     let mapHoverTimer = null;
+    let currentSession = null;
+    let idleCheckerTimer = null;
+    let lastActivityPing = 0;
 
     // =========================================================================
     // INIT
@@ -1025,7 +1093,7 @@
       initRekapEvents();
       initInfoEvents();
       initModalAndPopover();
-      loadAllData();
+      initAuthSystem();
     });
 
     function renderHeaderDate() {
@@ -1050,6 +1118,12 @@
             b.classList.toggle('hover:bg-white/80', !active);
           });
 
+          if (!currentSession || currentSession.level !== 'mahajana') {
+            document.getElementById('panelRekap').classList.add('hidden');
+            document.getElementById('panelInfo').classList.add('hidden');
+            return;
+          }
+
           document.getElementById('panelRekap').classList.toggle('hidden', target !== 'rekap');
           document.getElementById('panelInfo').classList.toggle('hidden', target !== 'info');
 
@@ -1063,9 +1137,11 @@
     }
 
     // =========================================================================
-    // FETCH DATA DARI SPREADSHEET (TANPA DATA SAMPLE)
+    // FETCH DATA DARI SPREADSHEET (WAJIB TOKEN SESI VALID)
     // =========================================================================
     async function loadAllData(showOverlay = true) {
+      if (!currentSession || !currentSession.token) return;
+
       const loader = document.getElementById('globalLoader');
       const syncIcon = document.getElementById('syncIcon');
       const errBox = document.getElementById('globalError');
@@ -1075,41 +1151,44 @@
       else syncIcon.classList.add('animate-spin');
 
       try {
-        const res = await fetch(`${GAS_WEB_APP_URL}?action=rekap`, { method: 'GET' });
-        if (!res.ok) throw new Error('Gagal menghubungi server Google Apps Script.');
+        const res = await fetch(`${GAS_WEB_APP_URL}?action=rekap&token=${encodeURIComponent(currentSession.token)}`, { method: 'GET' });
+        if (!res.ok) throw new Error('Gagal menghubungi server.');
         const json = await res.json();
+
+        if (json.status === 'unauthorized') {
+          performLogout(true, 'Sesi Anda telah berakhir. Silakan masuk kembali.');
+          return;
+        }
         if (json.status !== 'success') throw new Error(json.message || 'Respon server tidak valid.');
 
-        let gukarList = Array.isArray(json.gukar) ? json.gukar : [];
-
-        // Fallback otomatis jika Code.gs belum diperbarui agar daftar gukar tetap termuat
-        if (gukarList.length === 0) {
-          try {
-            const initRes = await fetch(`${GAS_WEB_APP_URL}?action=init`, { method: 'GET' });
-            const initJson = await initRes.json();
-            if (initJson.status === 'success' && Array.isArray(initJson.gukar)) {
-              gukarList = initJson.gukar;
-            }
-          } catch (_) {}
+        // Level publik: tampilan kosong/blank
+        if (json.level !== 'mahajana') {
+          state.rawData = [];
+          state.gukarList = [];
+          document.getElementById('panelRekap').classList.add('hidden');
+          document.getElementById('panelInfo').classList.add('hidden');
+          document.getElementById('publikBlankState').classList.remove('hidden');
+          return;
         }
 
+        document.getElementById('publikBlankState').classList.add('hidden');
+        document.getElementById('panelRekap').classList.toggle('hidden', state.activeTab !== 'rekap');
+        document.getElementById('panelInfo').classList.toggle('hidden', state.activeTab !== 'info');
+
         const rawRows = Array.isArray(json.data) ? json.data : [];
+        const gukarList = Array.isArray(json.gukar) ? json.gukar : [];
         state.rawData = rawRows.map((r) => normalizeRecord(r));
 
-        // Pastikan Hj. Athun Fathonah Kurniasari selalu urutan pertama (dengan gelar apa pun)
         state.gukarList = sortGukarWithPriority(
           gukarList.length > 0 ? gukarList : state.rawData.map((d) => d.nama_gukar)
         );
 
-        // Daftar instansi unik terurut abjad
         const instSet = new Set();
         state.rawData.forEach((d) => { if (d.instansi) instSet.add(d.instansi); });
         state.instansiList = Array.from(instSet).sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
 
-        // Bangun daftar semester otomatis berdasarkan tahun yang ada di kolom F (tanggal)
         buildSemesterOptions();
 
-        // Isi opsi seluruh combobox
         combos.rekapHari.setOptions(HARI_LIST);
         combos.rekapBulan.setOptions(BULAN_LIST);
         combos.rekapInstansi.setOptions(state.instansiList);
@@ -1127,7 +1206,7 @@
         if (state.activeTab === 'info') renderInfografis();
       } catch (err) {
         console.error(err);
-        errBox.textContent = 'Gagal memuat data dari Database. Pastikan database sudah ada.';
+        errBox.textContent = 'Gagal memuat data dari Database. Pastikan Database tidak salah alamat.';
         errBox.classList.remove('hidden');
       } finally {
         syncIcon.classList.remove('animate-spin');
@@ -1140,7 +1219,6 @@
 
     function normalizeRecord(r) {
       const isoDate = toIsoDate(r.tanggal);
-      let dateObj = null;
       let hariName = '';
       let bulanName = '';
       let yearNum = null;
@@ -1149,7 +1227,7 @@
 
       if (isoDate) {
         const [y, m, d] = isoDate.split('-').map(Number);
-        dateObj = new Date(y, m - 1, d);
+        const dateObj = new Date(y, m - 1, d);
         hariName = HARI_LIST[dateObj.getDay()];
         bulanName = BULAN_LIST[m - 1];
         yearNum = y;
@@ -1209,13 +1287,10 @@
 
     function buildSemesterOptions() {
       const yearsSet = new Set();
-      state.rawData.forEach((d) => {
-        if (d.year) yearsSet.add(d.year);
-      });
+      state.rawData.forEach((d) => { if (d.year) yearsSet.add(d.year); });
       const years = Array.from(yearsSet).sort((a, b) => a - b);
 
       const opts = [];
-      // Semester 1-{Tahun} (Juli–Desember), Semester 2-{Tahun} (Januari–Juni)
       years.forEach((y) => {
         opts.push({ label: `Semester 1-${y} (Juli ${y}-Desember ${y})`, year: y, sem: 1 });
       });
@@ -1541,18 +1616,19 @@
       });
     }
 
+    function parseSemesterFilter(val) {
+      if (!val) return null;
+      const found = state.semesterOptions.find((s) => s.label.toLowerCase() === val.toLowerCase());
+      if (found) return found;
+      const m = val.match(/semester\s*([12])[\s\-]*(\d{4})/i);
+      if (m) return { sem: Number(m[1]), year: Number(m[2]) };
+      return null;
+    }
+
     function applyRekapFilters() {
       const f = state.rekapFilters;
       const q = f.quick.toLowerCase();
-
-      let matchedSem = null;
-      if (f.semester) {
-        matchedSem = state.semesterOptions.find((s) => s.label.toLowerCase() === f.semester.toLowerCase());
-        if (!matchedSem) {
-          const m = f.semester.match(/semester\s*([12])[\s\-]*(\d{4})/i);
-          if (m) matchedSem = { sem: Number(m[1]), year: Number(m[2]) };
-        }
-      }
+      const matchedSem = parseSemesterFilter(f.semester);
 
       const filtered = state.rawData.filter((row) => {
         if (f.date && row.tanggal_iso !== f.date) return false;
@@ -1571,7 +1647,6 @@
         return true;
       });
 
-      // Sorting
       const { field, dir } = state.sort;
       const mult = dir === 'asc' ? 1 : -1;
       filtered.sort((a, b) => {
@@ -1705,7 +1780,6 @@
         tbody.appendChild(tr);
       });
 
-      // Bind Detail Buttons (Cari berdasarkan kombinasi unik ID + Nama)
       tbody.querySelectorAll('.btn-detail').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.dataset.id;
@@ -1715,7 +1789,6 @@
         });
       });
 
-      // Bind Hover Map Preview
       tbody.querySelectorAll('.loc-trigger').forEach((el) => {
         el.addEventListener('mouseenter', (ev) => scheduleMapPreview(ev.currentTarget));
         el.addEventListener('mouseleave', hideMapPreviewDelayed);
@@ -1844,7 +1917,6 @@
         : `<p class="text-xs text-slate-500">Lokasi GPS tidak terekam (-)</p>`;
 
       document.getElementById('detailModalBody').innerHTML = `
-        <!-- Rumpun 1: Identitas & Waktu -->
         <div class="rounded-2xl bg-white/75 border border-slate-200/70 p-4 space-y-2.5">
           <p class="text-[10px] font-bold uppercase tracking-wider text-[#1F51FF]">Identitas & Waktu</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -1859,7 +1931,6 @@
           </div>
         </div>
 
-        <!-- Rumpun 2: Kegiatan & Penyelenggara -->
         <div class="rounded-2xl bg-white/75 border border-slate-200/70 p-4 space-y-2.5">
           <p class="text-[10px] font-bold uppercase tracking-wider text-[#1F51FF]">Kegiatan & Penyelenggara</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -1874,13 +1945,11 @@
           </div>
         </div>
 
-        <!-- Rumpun 3: Substansi Materi -->
         <div class="rounded-2xl bg-white/75 border border-slate-200/70 p-4 space-y-1.5">
           <p class="text-[10px] font-bold uppercase tracking-wider text-[#1F51FF]">Uraian Materi</p>
           <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(rec.uraian_materi)}</p>
         </div>
 
-        <!-- Rumpun 4: Lokasi GPS -->
         <div class="rounded-2xl bg-white/75 border border-slate-200/70 p-4 space-y-2">
           <p class="text-[10px] font-bold uppercase tracking-wider text-[#1F51FF]">Lokasi Pengisian</p>
           ${locBlock}
@@ -1908,7 +1977,6 @@
       const pageWidth = doc.internal.pageSize.getWidth();
       const pageHeight = doc.internal.pageSize.getHeight();
 
-      // Header Kop Elegan
       doc.setFillColor(15, 46, 163);
       doc.rect(0, 0, pageWidth, 24, 'F');
       doc.setTextColor(255, 255, 255);
@@ -1925,7 +1993,6 @@
       doc.setFontSize(8.5);
       doc.text(`Dicetak: ${printedDate}`, pageWidth - 14, 17.5, { align: 'right' });
 
-      // Ringkasan Filter Aktif
       const f = state.rekapFilters;
       const activeList = [];
       if (f.date) activeList.push(`Tanggal: ${f.date.split('-').reverse().join('/')}`);
@@ -1942,7 +2009,6 @@
         : `Filter Aktif: Semua Data  (Total: ${state.filteredRekap.length} data)`;
       doc.text(filterText, 14, 31);
 
-      // Data Tabel
       const rows = state.filteredRekap.map((r, i) => [
         String(i + 1),
         r.nama_gukar,
@@ -1995,7 +2061,6 @@
         }
       });
 
-      // Blok Tanda Tangan di Paling Bawah Sebelah Kanan
       let sigY = (doc.lastAutoTable ? doc.lastAutoTable.finalY : 40) + 12;
       if (sigY + 42 > pageHeight - 10) {
         doc.addPage();
@@ -2009,8 +2074,6 @@
       doc.text('Wonosari, ........................................', sigX, sigY);
       doc.setFont('helvetica', 'bold');
       doc.text('SDI dan ISMUBA', sigX, sigY + 6);
-
-      // Kolom kosong untuk tanda tangan
       doc.setFont('helvetica', 'normal');
       doc.text('........................................................', sigX, sigY + 28);
       doc.text('NBM. .............................................', sigX, sigY + 34);
@@ -2020,7 +2083,7 @@
     }
 
     // =========================================================================
-    // TAB 2: INFOGRAFIS (FILTER, 4 KARTU, 3 GRAFIK PERIODE, TOP 7 & TOP 9)
+    // TAB 2: INFOGRAFIS
     // =========================================================================
     function initInfoEvents() {
       document.getElementById('btnResetInfo').addEventListener('click', () => {
@@ -2036,16 +2099,7 @@
 
     function getFilteredInfoData() {
       const f = state.infoFilters;
-
-      // Cek apakah filter semester cocok dengan salah satu opsi terstruktur
-      let matchedSem = null;
-      if (f.semester) {
-        matchedSem = state.semesterOptions.find((s) => s.label.toLowerCase() === f.semester.toLowerCase());
-        if (!matchedSem) {
-          const m = f.semester.match(/semester\s*([12])[\s\-]*(\d{4})/i);
-          if (m) matchedSem = { sem: Number(m[1]), year: Number(m[2]) };
-        }
-      }
+      const matchedSem = parseSemesterFilter(f.semester);
 
       return state.rawData.filter((row) => {
         if (f.nama && !row.nama_gukar.toLowerCase().includes(f.nama.toLowerCase())) return false;
@@ -2054,7 +2108,6 @@
         if (f.bulan && !row.bulan.toLowerCase().includes(f.bulan.toLowerCase())) return false;
         if (matchedSem) {
           if (row.year !== matchedSem.year) return false;
-          // Semester 1 = Juli (6) s/d Desember (11); Semester 2 = Januari (0) s/d Juni (5)
           if (matchedSem.sem === 1 && (row.monthIndex < 6 || row.monthIndex > 11)) return false;
           if (matchedSem.sem === 2 && (row.monthIndex < 0 || row.monthIndex > 5)) return false;
         }
@@ -2066,7 +2119,6 @@
       const data = getFilteredInfoData();
       const total = data.length;
 
-      // Hitung frekuensi Instansi & Nama
       const instCounts = {};
       const namaCounts = {};
       data.forEach((d) => {
@@ -2263,6 +2315,234 @@
           }
         }
       });
+    }
+
+    // =========================================================================
+    // SISTEM AUTENTIKASI TERENKRIPSI (SHA-256) & SESI IDLE 180 MENIT
+    // =========================================================================
+    function initAuthSystem() {
+      const form = document.getElementById('loginForm');
+      const pinInput = document.getElementById('loginPin');
+
+      document.getElementById('togglePinVis').addEventListener('click', () => {
+        pinInput.type = pinInput.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', () => {
+        performLogout(false);
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('loginErrorBox');
+        const btn = document.getElementById('btnLoginSubmit');
+        const btnText = document.getElementById('loginBtnText');
+        errBox.classList.add('hidden');
+
+        const nama = document.getElementById('loginNama').value.trim();
+        const pin = pinInput.value.trim();
+        if (!nama || !pin) {
+          showLoginError('Maaf, Nama dan PIN yang dimasukkan tidak sesuai. Ingatanmu salah!');
+          return;
+        }
+
+        btn.disabled = true;
+        btnText.textContent = 'Memverifikasi...';
+
+        try {
+          const namaNorm = nama.toLowerCase().replace(/\s+/g, ' ');
+          const authHash = await sha256Hex(`${AUTH_SALT}::${namaNorm}::${pin}`);
+
+          const res = await fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'login',
+              nama: nama,
+              authHash: authHash
+            })
+          });
+          const json = await res.json();
+
+          if (json.status !== 'success') {
+            showLoginError(json.message || 'Maaf, Nama dan PIN yang dimasukkan tidak sesuai. Ingatanmu salah!');
+            return;
+          }
+
+          pinInput.value = '';
+          saveSession({
+            token: json.token,
+            nama: json.nama,
+            level: json.level,
+            lastActivity: Date.now()
+          });
+          enterAuthenticatedView();
+        } catch (err) {
+          console.error(err);
+          showLoginError('Gagal terhubung ke server verifikasi. Silakan coba lagi.');
+        } finally {
+          btn.disabled = false;
+          btnText.textContent = 'Masuk ke Rekapitulasi';
+        }
+      });
+
+      const saved = loadStoredSession();
+      if (saved) {
+        currentSession = saved;
+        enterAuthenticatedView();
+      } else {
+        document.getElementById('globalLoader').classList.add('hidden');
+        document.getElementById('authGate').classList.remove('hidden', 'opacity-0');
+      }
+    }
+
+    function showLoginError(msg) {
+      const box = document.getElementById('loginErrorBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function saveSession(sess) {
+      currentSession = sess;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    }
+
+    function loadStoredSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed.token || !parsed.lastActivity) return null;
+        if (Date.now() - parsed.lastActivity > IDLE_TIMEOUT_MS) {
+          localStorage.removeItem(SESSION_KEY);
+          return null;
+        }
+        return parsed;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function enterAuthenticatedView() {
+      const gate = document.getElementById('authGate');
+      gate.classList.add('opacity-0');
+      setTimeout(() => gate.classList.add('hidden'), 350);
+
+      document.getElementById('sessionUserName').textContent = currentSession.nama;
+      document.getElementById('userSessionPill').classList.remove('hidden');
+      document.getElementById('userSessionPill').classList.add('inline-flex');
+      document.getElementById('btnLogout').classList.remove('hidden');
+
+      startIdleMonitor();
+      loadAllData(true);
+    }
+
+    function startIdleMonitor() {
+      const touchActivity = () => {
+        if (!currentSession) return;
+        const now = Date.now();
+        if (now - lastActivityPing > 15000) {
+          lastActivityPing = now;
+          currentSession.lastActivity = now;
+          localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+        }
+      };
+
+      ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, touchActivity, { passive: true });
+      });
+
+      clearInterval(idleCheckerTimer);
+      idleCheckerTimer = setInterval(() => {
+        if (!currentSession) return;
+        if (Date.now() - currentSession.lastActivity > IDLE_TIMEOUT_MS) {
+          performLogout(true, 'Sesi berakhir otomatis karena tidak ada aktivitas selama 180 menit.');
+        }
+      }, 30000);
+    }
+
+    function performLogout(isAuto = false, reasonMsg = '') {
+      const tokenToRevoke = currentSession ? currentSession.token : '';
+      currentSession = null;
+      clearInterval(idleCheckerTimer);
+      localStorage.removeItem(SESSION_KEY);
+
+      if (tokenToRevoke) {
+        fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'logout', token: tokenToRevoke })
+        }).catch(() => {});
+      }
+
+      state.rawData = [];
+      state.filteredRekap = [];
+      document.getElementById('rekapTableBody').innerHTML = '';
+      document.getElementById('panelRekap').classList.add('hidden');
+      document.getElementById('panelInfo').classList.add('hidden');
+      document.getElementById('publikBlankState').classList.add('hidden');
+      document.getElementById('userSessionPill').classList.add('hidden');
+      document.getElementById('btnLogout').classList.add('hidden');
+
+      const gate = document.getElementById('authGate');
+      gate.classList.remove('hidden');
+      requestAnimationFrame(() => gate.classList.remove('opacity-0'));
+
+      if (isAuto && reasonMsg) showLoginError(reasonMsg);
+      else document.getElementById('loginErrorBox').classList.add('hidden');
+    }
+
+    async function sha256Hex(message) {
+      if (window.crypto && window.crypto.subtle) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+      const maxWord = Math.pow(2, 32);
+      let result = '', words = [], asciiBitLength = message.length * 8;
+      let hash = [], k = [], primeCounter = 0, isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      message += '\x80';
+      while (message.length % 64 - 56) message += '\x00';
+      for (let i = 0; i < message.length; i++) {
+        const j = message.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16), oldHash = hash.slice(0);
+        hash = hash.slice(0, 8);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+            + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
     }
 
     function escapeHtml(str) {
