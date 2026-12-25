@@ -1580,12 +1580,16 @@
     const panelInfo = document.getElementById('panelInfo');
 
     tabBtnRekap.addEventListener('click', () => {
-      panelRekap.classList.remove('hidden'); panelInfo.classList.add('hidden');
+      panelRekap.classList.remove('hidden');
+      panelInfo.classList.add('hidden');
+      panelInfo.classList.remove('flex');
       tabBtnRekap.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-bold transition-all duration-300 accent-ring-badge text-slate-900 shadow-sm';
       tabBtnInfo.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900';
     });
     tabBtnInfo.addEventListener('click', () => {
-      panelInfo.classList.remove('hidden'); panelRekap.classList.add('hidden');
+      panelInfo.classList.remove('hidden');
+      panelInfo.classList.add('flex');
+      panelRekap.classList.add('hidden');
       tabBtnInfo.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-bold transition-all duration-300 accent-ring-badge text-slate-900 shadow-sm';
       tabBtnRekap.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900';
       renderInfografis();
