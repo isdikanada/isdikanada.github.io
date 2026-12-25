@@ -10,20 +10,9 @@ const SITE_CONFIG = {
       submenus: [
         { label: "Presensi Giat", url: "/index.html" },
         { label: "Dinas Luar", url: "/perdina.html" },
-        { label: "Rekapitulasi", url: "/rekap-gukar.html" }
+        { label: "Rekap Presensi", url: "/rekap-gukar.html" }
       ]
     },
-  /*
-  {
-      label: "Perdina",
-      icon: "navigation",
-      url: "/perdina/index.html",
-      submenus: [
-        { label: "Perdina", url: "/perdina/index.html" },
-        { label: "Rekapitulasi", url: "/perdina/rekap-perjalanan.html" }
-      ]
-    }, 
-  */
     {
       label: "TPA",
       icon: "book-open",
@@ -35,7 +24,6 @@ const SITE_CONFIG = {
         { label: "Wisuda TPA 2026", url: "/tpa-baitulilmi/wisuda-2026.html" }
       ]
     },
-  /*
     {
       label: "Keputrian",
       icon: "sparkles",
@@ -45,7 +33,6 @@ const SITE_CONFIG = {
         { label: "Rekapitulasi", url: "/keputrian/rekap.html" }
       ]
     },
-    */
     {
       label: "Praktik Al-Islam",
       icon: "clipboard-check",
@@ -60,6 +47,11 @@ const SITE_CONFIG = {
       label: "Teka-Teki",
       icon: "puzzle",
       url: "/teka-teki.html"
+    },
+    {
+      label: "ID",
+      icon: "route",
+      url: "/perdina/index.html"
     }
   ]
 };
