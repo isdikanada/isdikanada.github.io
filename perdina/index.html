@@ -9,9 +9,6 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Lucide Icons (Tambahan untuk Navbar, MODIF NAVBAR) -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
   <!-- Chart.js untuk Infografis -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
@@ -19,6 +16,9 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 
+  <!-- Lucide Icons (Tambahan untuk Navbar, MODIF NAVBAR) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -254,12 +254,7 @@
     ::-webkit-scrollbar-track { background: transparent; }
   </style>
 </head>
-<body class="flex flex-col antialiased selection:bg-blue-600/15 selection:text-blue-900">
-
-  <!-- ========================================================= -->
-  <!-- WADAH NAVBAR TERPUSAT, MODIF NAVBAR (Otomatis diisi oleh navbar.js)     -->
-  <!-- ========================================================= -->
-  <div id="app-navbar" class="relative z-50"></div>
+<body class="flex flex-col antialiased selection:bg-blue-600/15 selection:text-blue-900"> 
   
   <!-- macOS Initial Loading Overlay -->
   <div id="globalLoader" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-50/75 backdrop-blur-xl transition-opacity duration-500">
@@ -333,6 +328,11 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT, MODIF NAVBAR (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+  
   <!-- Top Header -->
   <header class="glass-header sticky top-0 z-40">  
     
@@ -948,13 +948,6 @@
       </div>
     </div>
   </div>
-
-  <!-- ========================================================= -->
-  <!-- SCRIPT PUSAT MENU NAVBAR, MODIF NAVBAR                                  -->
-  <!-- ========================================================= -->
-  <script src="/navbar.js"></script>
-  
-  <script>
   
   <script>
     /**
@@ -2571,5 +2564,10 @@
       return escapeHtml(str);
     }
   </script>
+
+  <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR, MODIF NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="/navbar.js"></script>
 </body>
 </html>
