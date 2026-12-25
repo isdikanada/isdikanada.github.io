@@ -1,1 +1,1620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>REKAPITULASI ABSENSI KEPUTRIAN — SMK MUHAMMADIYAH WONOSARI</title>
+  <meta name="robots" content="noindex, nofollow" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jsPDF + AutoTable untuk Ekspor PDF Profesional -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <style>
+    :root {
+      --ink-primary: #0f172a;
+      --ink-muted: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-strong: rgba(255, 255, 255, 0.89);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --ease-macos: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      background: #f6fafb;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Mesh Canvas: Zorin Light + Aqua Splash & Butter Yellow */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(253, 224, 71, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 76% 88%, rgba(45, 212, 191, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 18% 84%, rgba(254, 240, 138, 0.25) 0%, transparent 45%),
+        linear-gradient(160deg, #f9fcfd 0%, #f3f9fb 52%, #fefdf7 100%);
+    }
+
+    .glass-surface {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-elevated {
+      background: var(--glass-strong);
+      backdrop-filter: blur(36px) saturate(200%);
+      -webkit-backdrop-filter: blur(36px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 28px 64px -16px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .radius-ios-xl { border-radius: 30px; }
+    .radius-ios-lg { border-radius: 22px; }
+    .radius-ios-md { border-radius: 16px; }
+    .radius-ios-pill { border-radius: 9999px; }
+
+    .btn-signature {
+      background: linear-gradient(125deg, #06b6d4 0%, #38bdf8 46%, #facc15 100%);
+      color: #082f49;
+      font-weight: 700;
+      box-shadow: 0 10px 24px -8px rgba(6, 182, 212, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-macos), filter 0.22s ease;
+    }
+    .btn-signature:hover:not(:disabled) {
+      transform: translateY(-1.5px) scale(1.01);
+      box-shadow: 0 16px 32px -10px rgba(6, 182, 212, 0.5);
+      filter: brightness(1.03);
+    }
+    .btn-signature:active:not(:disabled) { transform: scale(0.98); }
+
+    .accent-ring-badge {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(253, 224, 71, 0.32));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .glass-field {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: all 0.25s var(--ease-macos);
+    }
+    .glass-field:focus-within {
+      background: #fff;
+      border-color: #22d3ee;
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18);
+    }
+
+    /* Portal Dropdown (Fixed ke body agar 100% tidak pernah tertimpa kartu/tabel) */
+    .combo-menu {
+      position: fixed;
+      z-index: 9999;
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 22px 46px -12px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.08);
+      transform-origin: top center;
+      animation: macPop 0.2s var(--ease-macos) both;
+    }
+    .combo-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      text-align: left;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .combo-option:hover, .combo-option.active {
+      background: linear-gradient(120deg, rgba(34, 211, 238, 0.18), rgba(253, 224, 71, 0.26));
+    }
+
+    /* macOS Transitions */
+    @keyframes macEnter {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); filter: blur(5px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes macPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); filter: blur(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+    .mac-enter { animation: macEnter 0.48s var(--ease-macos) both; }
+    .mac-pop { animation: macPop 0.32s var(--ease-spring) both; }
+
+    /* Bar Chart Transition */
+    .bar-fill { transition: width 0.65s var(--ease-macos); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.36); border-radius: 99px; }
+
+    @keyframes spinSmooth { to { transform: rotate(360deg); } }
+    .spinner-ring {
+      width: 34px; height: 34px; border-radius: 9999px;
+      border: 3px solid rgba(34, 211, 238, 0.22);
+      border-top-color: #06b6d4;
+      border-right-color: #eab308;
+      animation: spinSmooth 0.85s linear infinite;
+    }
+
+    /* Sortable Header */
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: #0891b2; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-cyan-200/70">
+
+  <div class="ambient-canvas" aria-hidden="true"></div>
+
+  <div class="w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 flex-1 flex flex-col gap-4 sm:gap-5">
+
+    <!-- HEADER -->
+    <header class="glass-surface radius-ios-xl px-4 sm:px-7 py-4 sm:py-5 mac-enter">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 radius-ios-lg accent-ring-badge flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-cyan-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              REKAPITULASI ABSENSI KEPUTRIAN
+            </h1>
+            <p class="text-xs sm:text-sm font-semibold tracking-wide text-slate-600 mt-0.5 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-cyan-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+              <span class="truncate">SMK MUHAMMADIYAH WONOSARI</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 flex-wrap">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 radius-ios-pill accent-ring-badge text-xs font-semibold text-slate-800 shadow-sm">
+            <svg class="w-3.5 h-3.5 text-cyan-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="4"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span id="todayDateLabel">--</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGASI 2 TAB + STATUS SESI -->
+    <nav class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-0.5 mac-enter" style="animation-delay:0.05s;">
+      <div class="inline-flex items-center p-1.5 glass-surface radius-ios-pill self-start">
+        <button id="tabBtnRekap" type="button" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-bold transition-all duration-300 accent-ring-badge text-slate-900 shadow-sm">
+          <svg class="w-4 h-4 text-cyan-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Rekapitulasi</span>
+        </button>
+        <button id="tabBtnInfo" type="button" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          <span>Infografis</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Indikator Sliding Session (120 menit) -->
+        <div id="sessionPill" class="inline-flex items-center gap-2 px-3 py-1.5 glass-surface radius-ios-pill text-[11px] font-semibold text-slate-600">
+          <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+          <span>Sesi: <strong id="sessionCountdown" class="text-slate-800">120:00</strong></span>
+        </div>
+        <button id="btnEndSession" type="button" title="Akhiri Sesi Sekarang" class="inline-flex items-center gap-1.5 px-3 py-1.5 glass-surface radius-ios-pill text-[11px] font-bold text-rose-600 hover:bg-rose-50 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Akhiri Sesi</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- TAB 1: REKAPITULASI                                                -->
+    <!-- ================================================================== -->
+    <main id="panelRekap" class="flex flex-col gap-4 sm:gap-5 mac-enter">
+
+      <!-- BARIS ATAS: KALENDER MINI + TOGGLE + FILTER PENCARIAN -->
+      <section class="glass-surface radius-ios-xl p-4 sm:p-6 flex flex-col gap-4">
+
+        <!-- Toggle Kalender & Indikator Filter Aktif -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btnToggleCalendar" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 radius-ios-pill text-xs font-bold accent-ring-badge text-slate-800 hover:brightness-95 transition">
+              <svg class="w-4 h-4 text-cyan-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="4"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="calendarToggleText">Sembunyikan Kalender</span>
+            </button>
+            <div id="activeFilterBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 radius-ios-pill bg-amber-100/90 border border-amber-200 text-[11px] font-bold text-amber-800">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span id="activeFilterCountText">0 filter aktif</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btnResetRekapFilter" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 radius-ios-pill bg-white/80 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-600 hover:text-rose-600 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>Reset Filter</span>
+            </button>
+            <button id="btnExportPdf" type="button" class="btn-signature radius-ios-pill px-4 py-2 text-xs inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+              <span>Ekspor PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Kalender Mini (Kiri) + Panel Filter (Kanan) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+          <!-- KALENDER INDONESIA MINI -->
+          <div id="calendarWrapper" class="lg:col-span-4 bg-white/65 border border-white/90 radius-ios-lg p-3.5 shadow-sm">
+            <div class="flex items-center justify-between gap-1.5 mb-2.5">
+              <button id="calPrevMonth" type="button" title="Bulan Sebelumnya" class="w-7 h-7 radius-ios-pill bg-white/90 hover:bg-cyan-50 border border-slate-200/70 flex items-center justify-center text-slate-600 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="calMonthLabel" class="text-xs font-extrabold text-slate-800 truncate"></span>
+                <select id="calYearSelect" title="Lompat Tahun" class="bg-white/90 border border-slate-200/80 rounded-lg px-1.5 py-0.5 text-[11px] font-bold text-cyan-800 outline-none cursor-pointer"></select>
+              </div>
+              <button id="calNextMonth" type="button" title="Bulan Berikutnya" class="w-7 h-7 radius-ios-pill bg-white/90 hover:bg-cyan-50 border border-slate-200/70 flex items-center justify-center text-slate-600 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between mb-2">
+              <button id="calTodayBtn" type="button" class="text-[10px] font-bold px-2.5 py-0.5 radius-ios-pill accent-ring-badge text-cyan-900 hover:brightness-95 transition">
+                Hari Ini
+              </button>
+              <span id="calHolidayHoverInfo" class="text-[10px] font-medium text-rose-600 truncate max-w-[180px]"></span>
+            </div>
+
+            <!-- Singkatan Nama Hari -->
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-rose-500">Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+            </div>
+            <div id="calDaysGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+
+            <!-- Legenda -->
+            <div class="mt-2.5 pt-2 border-t border-slate-200/50 flex items-center justify-between text-[9.5px] font-semibold text-slate-500">
+              <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Ada Data</span>
+              <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Libur Nasional</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-300"></span>Dipilih</span>
+            </div>
+          </div>
+
+          <!-- PANEL FILTER PENCARIAN -->
+          <div id="filterPanelWrap" class="lg:col-span-8 flex flex-col gap-3">
+            <!-- Pencarian Cepat -->
+            <div>
+              <label for="quickSearchInput" class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>Pencarian Cepat (Nama Murid, Kelas, Guru Pendamping)</span>
+              </label>
+              <div class="glass-field radius-ios-md flex items-center px-3.5 py-2.5 gap-2">
+                <input id="quickSearchInput" type="text" placeholder="Ketik nama murid, kelas, atau guru pendamping..." class="w-full bg-transparent text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400" />
+              </div>
+            </div>
+
+            <!-- 5 Filter Combobox -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div>
+                <label class="flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  <span>Kelas</span>
+                </label>
+                <div id="rfKelas"></div>
+              </div>
+              <div>
+                <label class="flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>Rekam</span>
+                </label>
+                <div id="rfRekam"></div>
+              </div>
+              <div>
+                <label class="flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span>Status</span>
+                </label>
+                <div id="rfStatus"></div>
+              </div>
+              <div>
+                <label class="flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span>Guru Pendamping</span>
+                </label>
+                <div id="rfGuru"></div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                  <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <span>Semester</span>
+                </label>
+                <div id="rfSemester"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TABEL DATA REKAPITULASI + PAGINATION -->
+      <section class="glass-surface radius-ios-xl p-4 sm:p-6">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-separate border-spacing-y-1.5 min-w-[760px]">
+            <thead>
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-3 py-2 w-12"># NO</th>
+                <th class="px-3 py-2 sortable" data-sort="nama">
+                  <span class="inline-flex items-center gap-1">NAMA <span class="sort-ind text-[10px]">↕</span></span>
+                </th>
+                <th class="px-3 py-2 sortable" data-sort="kelas">
+                  <span class="inline-flex items-center gap-1">KELAS <span class="sort-ind text-[10px]">↕</span></span>
+                </th>
+                <th class="px-3 py-2 sortable" data-sort="rekam">
+                  <span class="inline-flex items-center gap-1">REKAM <span class="sort-ind text-[10px]">↕</span></span>
+                </th>
+                <th class="px-3 py-2 sortable" data-sort="status">
+                  <span class="inline-flex items-center gap-1">STATUS <span class="sort-ind text-[10px]">↕</span></span>
+                </th>
+                <th class="px-3 py-2">KETERANGAN</th>
+                <th class="px-3 py-2 sortable" data-sort="tanggalIso">
+                  <span class="inline-flex items-center gap-1">TANGGAL <span class="sort-ind text-[10px]">↕</span></span>
+                </th>
+                <th class="px-3 py-2 text-center w-28">AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="rekapTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="rekapEmptyState" class="hidden py-10 text-center text-sm text-slate-500">
+          Tidak ada data rekapitulasi yang sesuai dengan filter.
+        </div>
+
+        <!-- Pagination Lengkap -->
+        <div class="mt-4 pt-4 border-t border-slate-200/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3 flex-wrap">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600">
+              <span>Tampilkan:</span>
+              <select id="pageSizeSelect" class="glass-field rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 outline-none cursor-pointer">
+                <option value="10">10</option>
+                <option value="30">30</option>
+                <option value="70">70</option>
+                <option value="200">200</option>
+                <option value="ALL">Semua</option>
+              </select>
+            </div>
+            <span id="paginationInfo" class="text-xs font-medium text-slate-500">Menampilkan 0 data</span>
+          </div>
+
+          <div id="paginationButtons" class="flex items-center gap-1.5 flex-wrap"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- TAB 2: INFOGRAFIS                                                  -->
+    <!-- ================================================================== -->
+    <main id="panelInfo" class="hidden flex-col gap-4 sm:gap-5 mac-enter">
+
+      <!-- FILTER DROPDOWN INTERAKTIF INFOGRAFIS -->
+      <section class="glass-surface radius-ios-xl p-4 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span>Filter Infografis Interaktif</span>
+          </h2>
+          <button id="btnResetInfoFilter" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 radius-ios-pill bg-white/80 hover:bg-white border border-slate-200/80 text-xs font-bold text-slate-600 hover:text-rose-600 transition">
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div>
+            <label class="text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Kelas</label>
+            <div id="ifKelas"></div>
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Rekam</label>
+            <div id="ifRekam"></div>
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Status</label>
+            <div id="ifStatus"></div>
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Guru Pendamping</label>
+            <div id="ifGuru"></div>
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Hari</label>
+            <div id="ifHari"></div>
+          </div>
+          <div>
+            <label class="text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Semester</label>
+            <div id="ifSemester"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. KARTU STATISTIK PER KELAS -->
+      <section class="glass-surface radius-ios-xl p-4 sm:p-6">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3.5 flex items-center gap-2">
+          <svg class="w-4 h-4 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Total Murid Setiap Kelas</span>
+        </h3>
+        <div id="classStatsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+      </section>
+
+      <!-- 2 & 3. GRAFIK BATANG PERSENTASE: REKAM & STATUS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <section class="glass-surface radius-ios-xl p-4 sm:p-6">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3.5 flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Perbandingan Persentase per Rekam</span>
+          </h3>
+          <div id="chartRekamWrap" class="flex flex-col gap-3"></div>
+        </section>
+
+        <section class="glass-surface radius-ios-xl p-4 sm:p-6">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3.5 flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>Perbandingan Persentase per Status</span>
+          </h3>
+          <div id="chartStatusWrap" class="flex flex-col gap-3"></div>
+        </section>
+      </div>
+
+      <!-- 4. GRAFIK BATANG PERSENTASE: KOMBINASI REKAM & STATUS -->
+      <section class="glass-surface radius-ios-xl p-4 sm:p-6">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3.5 flex items-center gap-2">
+          <svg class="w-4 h-4 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Perbandingan Jumlah Murid: Rekam &amp; Status</span>
+        </h3>
+        <div id="chartRekamStatusWrap" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="w-full py-5 px-4 text-center">
+    <p class="text-xs font-semibold tracking-widest text-slate-500 uppercase">
+      ISMUBA SMK MUHAMMADIYAH WONOSARI
+    </p>
+  </footer>
+
+  <!-- MODAL NOTIFIKASI UMUM (macOS Glass) -->
+  <div id="notifOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/20 backdrop-blur-md">
+    <div class="glass-elevated radius-ios-xl w-full max-w-md p-6 text-center mac-pop">
+      <div id="notifIconWrap" class="mx-auto w-14 h-14 radius-ios-lg flex items-center justify-center mb-4"></div>
+      <h3 id="notifTitle" class="text-base font-extrabold text-slate-900"></h3>
+      <p id="notifMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      <div class="mt-5 flex justify-center">
+        <button id="btnCloseNotif" type="button" class="px-6 py-2 radius-ios-pill text-sm font-bold text-slate-800 accent-ring-badge">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL (macOS Glass, per kategori/rumpun) -->
+  <div id="detailOverlay" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-slate-900/25 backdrop-blur-md">
+    <div class="glass-elevated radius-ios-xl w-full max-w-lg p-5 sm:p-6 mac-pop relative max-h-[90vh] overflow-y-auto">
+      <button id="btnCloseDetail" type="button" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 radius-ios-pill bg-white/80 hover:bg-white flex items-center justify-center text-slate-500 border border-slate-200/70">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 pr-8 flex items-center gap-2">
+        <svg class="w-5 h-5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Detail Data Absensi</span>
+      </h3>
+      <div id="detailContent" class="mt-4 flex flex-col gap-3"></div>
+      <div class="mt-5 flex justify-end">
+        <button id="btnCloseDetailBottom" type="button" class="px-5 py-2 radius-ios-pill text-xs sm:text-sm font-bold accent-ring-badge text-slate-800">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL UBAH/EDIT (Verifikasi Guru + PIN -> Cek Level "mahajana") -->
+  <div id="editOverlay" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-slate-900/25 backdrop-blur-md">
+    <div class="glass-elevated radius-ios-xl w-full max-w-md p-5 sm:p-6 mac-pop relative">
+      <button id="btnCloseEdit" type="button" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 radius-ios-pill bg-white/80 hover:bg-white flex items-center justify-center text-slate-500 border border-slate-200/70">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Step 1: Auth -->
+      <div id="editStepAuth">
+        <h3 class="text-base font-extrabold text-slate-900 pr-8">Verifikasi Edit Data</h3>
+        <p id="editAuthTarget" class="text-xs font-medium text-slate-500 mt-0.5 mb-4"></p>
+        <div class="space-y-3.5">
+          <div>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Nama Guru *</label>
+            <div id="editAuthGuruCombo"></div>
+          </div>
+          <div>
+            <label for="editAuthPin" class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Kode PIN *</label>
+            <div class="glass-field radius-ios-md px-3.5 py-2.5 flex items-center gap-2">
+              <input id="editAuthPin" type="password" autocomplete="off" placeholder="Masukkan kode PIN..." class="w-full bg-transparent text-sm outline-none" />
+              <button type="button" id="toggleEditPin" class="text-slate-400 hover:text-slate-700 text-xs font-bold">Lihat</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-end gap-2">
+          <button id="btnCancelEditAuth" type="button" class="px-4 py-2 radius-ios-pill text-xs font-semibold text-slate-600 hover:bg-slate-200/60">Batal</button>
+          <button id="btnSubmitVerify" type="button" class="btn-signature radius-ios-pill px-5 py-2 text-xs">Verifikasi</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Form Edit (Level mahajana) -->
+      <div id="editStepForm" class="hidden">
+        <h3 class="text-base font-extrabold text-slate-900 pr-8">Ubah Data Absensi</h3>
+        <p id="editFormMeta" class="text-xs font-medium text-slate-500 mt-0.5 mb-4"></p>
+        <div class="space-y-3">
+          <div>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Rekam *</label>
+            <div id="editRekamCombo"></div>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Status *</label>
+            <div id="editStatusCombo"></div>
+          </div>
+          <div>
+            <label for="editKeterangan" class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Keterangan</label>
+            <div class="glass-field radius-ios-md px-3.5 py-2">
+              <input id="editKeterangan" type="text" class="w-full bg-transparent text-sm outline-none" placeholder="Catatan..." />
+            </div>
+          </div>
+          <div>
+            <label for="editTanggal" class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Tanggal *</label>
+            <div class="glass-field radius-ios-md px-3.5 py-2">
+              <input id="editTanggal" type="date" class="w-full bg-transparent text-sm outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1 block">Nama Guru Pendamping *</label>
+            <div id="editGuruCombo"></div>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-end gap-2">
+          <button id="btnCancelEditForm" type="button" class="px-4 py-2 radius-ios-pill text-xs font-semibold text-slate-600 hover:bg-slate-200/60">Batal</button>
+          <button id="btnSaveEditChanges" type="button" class="btn-signature radius-ios-pill px-5 py-2 text-xs">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+     * KONFIGURASI API, KEAMANAN & AUTO-DRAFT
+     * ======================================================================== */
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzueyGWP3ktnybdmY4aMdQJiHYGR38wxUsPj-Xs1Kk-fmS5Evog3t2LFFxacZp0QO1BHg/exec';
+    const APP_SECRET = 'ISMUBA-SMKMUHWONOSARI-KPT-2026#SecureKey';
+    const DRAFT_STORAGE_KEY = 'kpt_rekap_draft_v1';
+    const SESSION_TIMEOUT_MS = 120 * 60 * 1000; // 120 menit
+
+    const DAYS_ID = ['Ahad/Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    const State = {
+      master: { guru: [], kelas: [], rekam: [], status: [] },
+      allRecords: [],
+      semesters: [],
+      rekapFilter: { search: '', kelas: '', rekam: '', status: '', guru: '', semester: '', tanggalIso: '' },
+      infoFilter: { kelas: '', rekam: '', status: '', guru: '', hari: '', semester: '' },
+      sort: { key: 'tanggalIso', dir: 'desc' },
+      pagination: { page: 1, pageSize: 10 },
+      calendar: { year: new Date().getFullYear(), month: new Date().getMonth(), visible: true },
+      editSession: { record: null, authGuru: '', pinHash: '' },
+      sessionDeadline: Date.now() + SESSION_TIMEOUT_MS,
+      sessionEnded: false
+    };
+
+    /* ========================================================================
+     * ENKRIPSI & API
+     * ======================================================================== */
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function encryptPayload(plainText) {
+      const salt = Math.random().toString(36).substring(2, 10).padEnd(8, 'x');
+      const keyBytes = new TextEncoder().encode(APP_SECRET + salt);
+      const textBytes = new TextEncoder().encode(plainText);
+      const out = new Uint8Array(textBytes.length);
+      for (let i = 0; i < textBytes.length; i++) out[i] = textBytes[i] ^ keyBytes[i % keyBytes.length];
+      let bin = '';
+      out.forEach(b => { bin += String.fromCharCode(b); });
+      return salt + '.' + btoa(bin);
+    }
+    function decryptPayload(cipherStr) {
+      const [salt, b64] = String(cipherStr).split('.');
+      const bin = atob(b64);
+      const raw = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
+      const keyBytes = new TextEncoder().encode(APP_SECRET + salt);
+      const out = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) out[i] = raw[i] ^ keyBytes[i % keyBytes.length];
+      return new TextDecoder().decode(out);
+    }
+    async function callApi(payload) {
+      if (!GAS_API_URL || GAS_API_URL.includes('PASTE_URL')) {
+        throw new Error('Tidak terkoneksi dengan server.');
+      }
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ cipher: encryptPayload(JSON.stringify(payload)) })
+      });
+      const json = await res.json();
+      return json.cipher ? JSON.parse(decryptPayload(json.cipher)) : json;
+    }
+
+    /* ========================================================================
+     * AUTO-DRAFT (< 2 KB di localStorage) & SLIDING SESSION (120 MENIT)
+     * ======================================================================== */
+    function saveDraftToStorage() {
+      try {
+        const draft = { rf: State.rekapFilter, inf: State.infoFilter };
+        const str = JSON.stringify(draft);
+        if (str.length < 2048) localStorage.setItem(DRAFT_STORAGE_KEY, str);
+      } catch (e) {}
+    }
+    function loadDraftFromStorage() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.rf) Object.assign(State.rekapFilter, parsed.rf);
+        if (parsed.inf) Object.assign(State.infoFilter, parsed.inf);
+      } catch (e) {}
+    }
+    function clearDraftStorage() {
+      try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) {}
+    }
+
+    function resetIdleTimer() {
+      if (State.sessionEnded) return;
+      State.sessionDeadline = Date.now() + SESSION_TIMEOUT_MS;
+    }
+    function endSessionNow(reason = 'Sesi telah diakhiri.') {
+      State.sessionEnded = true;
+      State.editSession = { record: null, authGuru: '', pinHash: '' };
+      clearDraftStorage();
+      document.getElementById('sessionCountdown').textContent = 'Berakhir';
+      showNotif({
+        type: 'warning',
+        title: 'Sesi Berakhir',
+        message: reason + ' Muat ulang halaman untuk memulai sesi baru.'
+      });
+    }
+    setInterval(() => {
+      if (State.sessionEnded) return;
+      const remain = Math.max(0, State.sessionDeadline - Date.now());
+      if (remain === 0) {
+        endSessionNow('Sesi otomatis berakhir karena tidak ada aktivitas selama 120 menit.');
+        return;
+      }
+      const m = Math.floor(remain / 60000);
+      const s = Math.floor((remain % 60000) / 1000);
+      document.getElementById('sessionCountdown').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }, 1000);
+    ['click', 'keydown', 'mousemove', 'scroll', 'touchstart'].forEach(ev =>
+      window.addEventListener(ev, resetIdleTimer, { passive: true })
+    );
+    document.getElementById('btnEndSession').addEventListener('click', () => endSessionNow('Anda mengakhiri sesi secara manual.'));
+
+    /* ========================================================================
+     * COMBOBOX PORTAL (Dropdown + Ketik, anti tertimpa)
+     * ======================================================================== */
+    function createModernCombobox(container, { placeholder, options = [], value = '', onChange }) {
+      container.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'relative w-full';
+
+      const field = document.createElement('div');
+      field.className = 'glass-field rounded-xl px-3 py-2 flex items-center gap-1.5';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = value || '';
+      input.placeholder = placeholder || 'Pilih atau ketik...';
+      input.autocomplete = 'off';
+      input.className = 'w-full bg-transparent text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 outline-none';
+
+      const chevron = document.createElement('button');
+      chevron.type = 'button';
+      chevron.tabIndex = -1;
+      chevron.className = 'text-slate-400 hover:text-cyan-600 transition shrink-0';
+      chevron.innerHTML = `<svg class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>`;
+
+      field.appendChild(input);
+      field.appendChild(chevron);
+      wrap.appendChild(field);
+
+      const menu = document.createElement('div');
+      menu.className = 'combo-menu hidden';
+      document.body.appendChild(menu);
+
+      let currentOptions = [...options];
+      let isOpen = false;
+
+      function positionMenu() {
+        const rect = field.getBoundingClientRect();
+        menu.style.left = rect.left + 'px';
+        menu.style.width = Math.max(rect.width, 160) + 'px';
+        const spaceBelow = window.innerHeight - rect.bottom;
+        if (spaceBelow < 240 && rect.top > 240) {
+          menu.style.top = 'auto';
+          menu.style.bottom = (window.innerHeight - rect.top + 6) + 'px';
+        } else {
+          menu.style.bottom = 'auto';
+          menu.style.top = (rect.bottom + 6) + 'px';
+        }
+      }
+
+      function renderMenu(qText = '') {
+        menu.innerHTML = '';
+        const q = qText.trim().toLowerCase();
+        const filtered = currentOptions.filter(o => o.toLowerCase().includes(q));
+        if (filtered.length === 0) {
+          menu.innerHTML = `<div class="px-3 py-2 text-xs text-slate-400 text-center">Tidak ditemukan</div>`;
+          return;
+        }
+        filtered.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `combo-option ${opt === input.value ? 'active font-bold text-cyan-900' : ''}`;
+          btn.innerHTML = `<span>${escapeHtml(opt)}</span>`;
+          btn.addEventListener('mousedown', e => {
+            e.preventDefault();
+            input.value = opt;
+            closeMenu();
+            if (onChange) onChange(opt);
+          });
+          menu.appendChild(btn);
+        });
+      }
+
+      function openMenu() {
+        isOpen = true;
+        renderMenu(input.value);
+        positionMenu();
+        menu.classList.remove('hidden');
+        chevron.querySelector('svg').style.transform = 'rotate(180deg)';
+      }
+      function closeMenu() {
+        isOpen = false;
+        menu.classList.add('hidden');
+        chevron.querySelector('svg').style.transform = 'rotate(0deg)';
+      }
+
+      input.addEventListener('focus', openMenu);
+      input.addEventListener('input', () => {
+        if (!isOpen) openMenu(); else renderMenu(input.value);
+        if (input.value.trim() === '' && onChange) onChange('');
+      });
+      input.addEventListener('blur', () => {
+        setTimeout(() => {
+          const exact = currentOptions.find(o => o.toLowerCase() === input.value.trim().toLowerCase());
+          if (exact) {
+            if (input.value !== exact) { input.value = exact; if (onChange) onChange(exact); }
+          } else if (input.value.trim() !== '') {
+            input.value = '';
+            if (onChange) onChange('');
+          }
+          closeMenu();
+        }, 140);
+      });
+      chevron.addEventListener('mousedown', e => {
+        e.preventDefault();
+        if (isOpen) { closeMenu(); input.blur(); } else { input.focus(); }
+      });
+      window.addEventListener('scroll', () => { if (isOpen) positionMenu(); }, true);
+      window.addEventListener('resize', () => { if (isOpen) positionMenu(); });
+
+      container.appendChild(wrap);
+      return {
+        setOptions(opts) { currentOptions = [...opts]; if (isOpen) renderMenu(input.value); },
+        setValue(v) { input.value = v || ''; },
+        getValue() { return input.value.trim(); }
+      };
+    }
+
+    /* ========================================================================
+     * HARI LIBUR NASIONAL INDONESIA (Otomatis untuk setiap tahun)
+     * ======================================================================== */
+    function getIndonesiaHolidays(year) {
+      const h = {
+        [`${year}-01-01`]: 'Tahun Baru Masehi',
+        [`${year}-05-01`]: 'Hari Buruh Internasional',
+        [`${year}-06-01`]: 'Hari Lahir Pancasila',
+        [`${year}-08-17`]: 'HUT Kemerdekaan RI',
+        [`${year}-12-25`]: 'Hari Raya Natal'
+      };
+      // Hari libur nasional tetap & hari raya keagamaan aktual 2025-2027
+      const dynamicByYear = {
+        2025: {
+          '2025-01-27': 'Isra Mikraj', '2025-01-29': 'Tahun Baru Imlek', '2025-03-29': 'Hari Suci Nyepi',
+          '2025-03-31': 'Idul Fitri', '2025-04-01': 'Idul Fitri', '2025-04-18': 'Wafat Yesus Kristus',
+          '2025-05-12': 'Hari Raya Waisak', '2025-05-29': 'Kenaikan Yesus Kristus', '2025-06-06': 'Idul Adha',
+          '2025-06-27': 'Tahun Baru Islam', '2025-09-05': 'Maulid Nabi'
+        },
+        2026: {
+          '2026-01-16': 'Isra Mikraj', '2026-02-17': 'Tahun Baru Imlek', '2026-03-19': 'Hari Suci Nyepi',
+          '2026-03-20': 'Idul Fitri', '2026-03-21': 'Idul Fitri', '2026-04-03': 'Wafat Yesus Kristus',
+          '2026-05-14': 'Kenaikan Yesus Kristus', '2026-05-27': 'Idul Adha', '2026-05-31': 'Hari Raya Waisak',
+          '2026-06-16': 'Tahun Baru Islam', '2026-08-25': 'Maulid Nabi'
+        },
+        2027: {
+          '2027-01-05': 'Isra Mikraj', '2027-02-06': 'Tahun Baru Imlek', '2027-03-09': 'Idul Fitri',
+          '2027-03-10': 'Idul Fitri', '2027-03-26': 'Wafat Yesus Kristus', '2027-05-06': 'Kenaikan Yesus Kristus',
+          '2027-05-16': 'Idul Adha', '2027-05-20': 'Hari Raya Waisak', '2027-06-06': 'Tahun Baru Islam',
+          '2027-08-15': 'Maulid Nabi'
+        }
+      };
+      return Object.assign(h, dynamicByYear[year] || {});
+    }
+
+    function renderCalendar() {
+      const y = State.calendar.year;
+      const m = State.calendar.month;
+      document.getElementById('calMonthLabel').textContent = MONTHS_ID[m];
+
+      const yearSel = document.getElementById('calYearSelect');
+      if (yearSel.options.length === 0) {
+        const curY = new Date().getFullYear();
+        for (let yr = curY - 4; yr <= curY + 5; yr++) {
+          const opt = document.createElement('option');
+          opt.value = yr; opt.textContent = yr;
+          yearSel.appendChild(opt);
+        }
+      }
+      yearSel.value = y;
+
+      const holidays = getIndonesiaHolidays(y);
+      const datesWithData = new Set(State.allRecords.map(r => r.tanggalIso).filter(Boolean));
+      const todayIso = getTodayISO();
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const totalDays = new Date(y, m + 1, 0).getDate();
+      const grid = document.getElementById('calDaysGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div></div>`;
+
+      for (let d = 1; d <= totalDays; d++) {
+        const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dow = new Date(y, m, d).getDay();
+        const isHoliday = Boolean(holidays[iso]);
+        const isSunday = dow === 0;
+        const hasData = datesWithData.has(iso);
+        const isSelected = State.rekapFilter.tanggalIso === iso;
+        const isToday = iso === todayIso;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = holidays[iso] || (hasData ? 'Ada data tersimpan' : iso);
+        btn.className = `relative h-7 rounded-lg text-[11px] font-semibold flex flex-col items-center justify-center transition ${
+          isSelected
+            ? 'bg-amber-300 text-slate-900 font-extrabold shadow-sm'
+            : isToday
+              ? 'accent-ring-badge text-cyan-900 font-extrabold'
+              : (isHoliday || isSunday)
+                ? 'text-rose-500 hover:bg-rose-50'
+                : 'text-slate-700 hover:bg-cyan-50'
+        }`;
+        btn.innerHTML = `<span>${d}</span>
+          <span class="flex gap-0.5 absolute bottom-0.5">
+            ${hasData ? '<span class="w-1 h-1 rounded-full bg-cyan-500"></span>' : ''}
+            ${isHoliday ? '<span class="w-1 h-1 rounded-full bg-rose-500"></span>' : ''}
+          </span>`;
+
+        btn.addEventListener('mouseenter', () => {
+          document.getElementById('calHolidayHoverInfo').textContent = holidays[iso] || '';
+        });
+        btn.addEventListener('click', () => {
+          State.rekapFilter.tanggalIso = (State.rekapFilter.tanggalIso === iso) ? '' : iso;
+          State.pagination.page = 1;
+          saveDraftToStorage();
+          renderCalendar();
+          renderRekapTable();
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    /* ========================================================================
+     * HELPER SEMESTER (Otomatis dari kolom H = tanggal)
+     * Semester 2-YYYY (Jan-Jun), Semester 1-YYYY (Jul-Des)
+     * ======================================================================== */
+    function getSemesterLabelFromIso(iso) {
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-/);
+      if (!m) return '';
+      const yr = Number(m[1]);
+      const mo = Number(m[2]);
+      return mo <= 6
+        ? `Semester 2-${yr} (Januari ${yr}-Juni ${yr})`
+        : `Semester 1-${yr} (Juli ${yr}-Desember ${yr})`;
+    }
+
+    function buildSemesterOptions() {
+      const set = new Set();
+      const curY = new Date().getFullYear();
+      set.add(`Semester 2-${curY} (Januari ${curY}-Juni ${curY})`);
+      set.add(`Semester 1-${curY} (Juli ${curY}-Desember ${curY})`);
+      State.allRecords.forEach(r => {
+        const s = getSemesterLabelFromIso(r.tanggalIso);
+        if (s) set.add(s);
+      });
+      return Array.from(set).sort((a, b) => b.localeCompare(a, 'id'));
+    }
+
+    /* ========================================================================
+     * FILTER, SORT, PAGINATION & RENDER TABEL REKAPITULASI
+     * ======================================================================== */
+    function getFilteredRekapRecords() {
+      const f = State.rekapFilter;
+      const q = f.search.trim().toLowerCase();
+      let list = State.allRecords.filter(r => {
+        if (q && !(r.nama.toLowerCase().includes(q) || r.kelas.toLowerCase().includes(q) || r.guru_pendamping.toLowerCase().includes(q))) return false;
+        if (f.kelas && r.kelas !== f.kelas) return false;
+        if (f.rekam && r.rekam !== f.rekam) return false;
+        if (f.status && r.status !== f.status) return false;
+        if (f.guru && r.guru_pendamping !== f.guru) return false;
+        if (f.tanggalIso && r.tanggalIso !== f.tanggalIso) return false;
+        if (f.semester && getSemesterLabelFromIso(r.tanggalIso) !== f.semester) return false;
+        return true;
+      });
+
+      const { key, dir } = State.sort;
+      list.sort((a, b) => {
+        const av = String(a[key] || '');
+        const bv = String(b[key] || '');
+        const cmp = av.localeCompare(bv, 'id', { numeric: true });
+        return dir === 'asc' ? cmp : -cmp;
+      });
+      return list;
+    }
+
+    function updateActiveFilterBadge() {
+      const f = State.rekapFilter;
+      const count = [f.search, f.kelas, f.rekam, f.status, f.guru, f.semester, f.tanggalIso].filter(Boolean).length;
+      const badge = document.getElementById('activeFilterBadge');
+      if (count > 0) {
+        badge.classList.remove('hidden');
+        document.getElementById('activeFilterCountText').textContent = `${count} filter aktif`;
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderRekapTable() {
+      updateActiveFilterBadge();
+      const filtered = getFilteredRekapRecords();
+      const total = filtered.length;
+      const size = State.pagination.pageSize === 'ALL' ? (total || 1) : Number(State.pagination.pageSize);
+      const totalPages = Math.max(1, Math.ceil(total / size));
+      if (State.pagination.page > totalPages) State.pagination.page = totalPages;
+
+      const start = (State.pagination.page - 1) * size;
+      const pageItems = filtered.slice(start, start + size);
+
+      const tbody = document.getElementById('rekapTableBody');
+      const empty = document.getElementById('rekapEmptyState');
+      tbody.innerHTML = '';
+
+      if (pageItems.length === 0) {
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        pageItems.forEach((r, idx) => {
+          const tr = document.createElement('tr');
+          tr.className = 'bg-white/65 hover:bg-white/95 transition text-xs sm:text-sm';
+          tr.innerHTML = `
+            <td class="px-3 py-2.5 font-bold text-slate-500 rounded-l-xl border-y border-l border-white/90">${start + idx + 1}</td>
+            <td class="px-3 py-2.5 font-bold text-slate-900 border-y border-white/90">${escapeHtml(r.nama)}</td>
+            <td class="px-3 py-2.5 font-semibold text-slate-700 border-y border-white/90">${escapeHtml(r.kelas)}</td>
+            <td class="px-3 py-2.5 border-y border-white/90"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-50 text-cyan-800 border border-cyan-100">${escapeHtml(r.rekam)}</span></td>
+            <td class="px-3 py-2.5 border-y border-white/90"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70">${escapeHtml(r.status)}</span></td>
+            <td class="px-3 py-2.5 text-slate-600 border-y border-white/90">${escapeHtml(r.keterangan || '-')}</td>
+            <td class="px-3 py-2.5 font-semibold text-slate-700 border-y border-white/90 whitespace-nowrap">${escapeHtml(r.tanggal)}</td>
+            <td class="px-3 py-2.5 text-center rounded-r-xl border-y border-r border-white/90">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" class="btn-detail w-8 h-8 radius-ios-pill bg-cyan-50 hover:bg-cyan-100 text-cyan-800 inline-flex items-center justify-center transition" title="Detail">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+                <button type="button" class="btn-edit w-8 h-8 radius-ios-pill accent-ring-badge text-cyan-900 hover:scale-105 inline-flex items-center justify-center transition" title="Ubah / Edit">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+              </div>
+            </td>
+          `;
+          tr.querySelector('.btn-detail').addEventListener('click', () => openDetailModal(r.id, r.nama));
+          tr.querySelector('.btn-edit').addEventListener('click', () => openEditModal(r));
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Info & Tombol Pagination
+      const from = total === 0 ? 0 : start + 1;
+      const to = Math.min(start + size, total);
+      document.getElementById('paginationInfo').textContent = `Menampilkan ${from}–${to} dari ${total} data`;
+
+      const pBtns = document.getElementById('paginationButtons');
+      pBtns.innerHTML = '';
+
+      const makeBtn = (label, target, disabled, active = false) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.disabled = disabled;
+        b.className = `px-3 py-1.5 radius-ios-pill text-xs font-bold transition ${
+          active
+            ? 'btn-signature'
+            : 'bg-white/80 hover:bg-white border border-slate-200/80 text-slate-700 disabled:opacity-40'
+        }`;
+        b.addEventListener('click', () => { State.pagination.page = target; renderRekapTable(); });
+        return b;
+      };
+
+      pBtns.appendChild(makeBtn('Prev', State.pagination.page - 1, State.pagination.page <= 1));
+      const startPage = Math.max(1, State.pagination.page - 2);
+      const endPage = Math.min(totalPages, startPage + 4);
+      for (let p = startPage; p <= endPage; p++) {
+        pBtns.appendChild(makeBtn(String(p), p, false, p === State.pagination.page));
+      }
+      pBtns.appendChild(makeBtn('Next', State.pagination.page + 1, State.pagination.page >= totalPages));
+    }
+
+    /* ========================================================================
+     * MODAL DETAIL (Berdasarkan ID + Nama, berdasar kategori/rumpun)
+     * ======================================================================== */
+    function openDetailModal(id, nama) {
+      const rec = State.allRecords.find(r => r.id === id && r.nama === nama);
+      if (!rec) return;
+
+      // Hitung akumulasi setiap STATUS (dari sheet STATUS) milik murid ini
+      const studentRecords = State.allRecords.filter(r => r.nama.toLowerCase() === rec.nama.toLowerCase() && r.kelas === rec.kelas);
+      const statusCounts = {};
+      State.master.status.forEach(s => { statusCounts[s] = 0; });
+      studentRecords.forEach(r => {
+        statusCounts[r.status] = (statusCounts[r.status] || 0) + 1;
+      });
+
+      const statusRowsHtml = Object.entries(statusCounts).map(([st, cnt]) => `
+        <div class="flex items-center justify-between bg-white/75 rounded-xl px-3 py-2 border border-white">
+          <span class="text-xs font-semibold text-slate-600">${escapeHtml(st)}</span>
+          <span class="text-xs font-extrabold text-cyan-800">${cnt} kali</span>
+        </div>
+      `).join('');
+
+      document.getElementById('detailContent').innerHTML = `
+        <div class="bg-white/60 border border-white/90 radius-ios-lg p-3.5">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-700 mb-2">Identitas Murid</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div><span class="text-slate-400 block">Nama</span><strong class="text-slate-900">${escapeHtml(rec.nama)}</strong></div>
+            <div><span class="text-slate-400 block">Kelas</span><strong class="text-slate-900">${escapeHtml(rec.kelas)}</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-white/60 border border-white/90 radius-ios-lg p-3.5">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-700 mb-2">Catatan Presensi</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div><span class="text-slate-400 block">Rekam</span><strong class="text-slate-900">${escapeHtml(rec.rekam)}</strong></div>
+            <div><span class="text-slate-400 block">Status</span><strong class="text-slate-900">${escapeHtml(rec.status)}</strong></div>
+            <div class="col-span-2"><span class="text-slate-400 block">Keterangan</span><strong class="text-slate-800">${escapeHtml(rec.keterangan || '-')}</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-white/60 border border-white/90 radius-ios-lg p-3.5">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-700 mb-2">Rekap Jumlah Status (Sakit/Izin/Alpha/Dll)</p>
+          <div class="grid grid-cols-2 gap-2">${statusRowsHtml || '<span class="text-xs text-slate-400">Belum ada status</span>'}</div>
+        </div>
+
+        <div class="bg-white/60 border border-white/90 radius-ios-lg p-3.5">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-700 mb-2">Administrasi</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div><span class="text-slate-400 block">Guru Pendamping</span><strong class="text-slate-900">${escapeHtml(rec.guru_pendamping)}</strong></div>
+            <div><span class="text-slate-400 block">Tanggal</span><strong class="text-slate-900">${escapeHtml(rec.tanggal)}</strong></div>
+          </div>
+        </div>
+      `;
+
+      const ov = document.getElementById('detailOverlay');
+      ov.classList.remove('hidden'); ov.classList.add('flex');
+    }
+
+    ['btnCloseDetail', 'btnCloseDetailBottom'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        const ov = document.getElementById('detailOverlay');
+        ov.classList.add('hidden'); ov.classList.remove('flex');
+      });
+    });
+
+    /* ========================================================================
+     * EKSPOR PDF PROFESIONAL (Data sesuai filter + kolom TTD Guru ISMUBA & NBM)
+     * ======================================================================== */
+    document.getElementById('btnExportPdf').addEventListener('click', () => {
+      const data = getFilteredRekapRecords();
+      if (data.length === 0) {
+        showNotif({ type: 'warning', title: 'Data Kosong', message: 'Tidak ada data untuk diekspor sesuai filter saat ini.' });
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      // Header Dokumen
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.text('REKAPITULASI ABSENSI KEPUTRIAN', 105, 16, { align: 'center' });
+      doc.setFontSize(11);
+      doc.text('SMK MUHAMMADIYAH WONOSARI', 105, 22, { align: 'center' });
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.text(`Total Data: ${data.length} | Dicetak: ${document.getElementById('todayDateLabel').textContent}`, 14, 30);
+
+      const rows = data.map((r, i) => [
+        i + 1,
+        r.nama,
+        r.kelas,
+        r.rekam,
+        r.status,
+        r.keterangan || '-',
+        r.tanggal
+      ]);
+
+      doc.autoTable({
+        startY: 34,
+        head: [['No', 'Nama', 'Kelas', 'Rekam', 'Status', 'Keterangan', 'Tanggal']],
+        body: rows,
+        styles: { font: 'helvetica', fontSize: 8.5, cellPadding: 2.8, textColor: [15, 23, 42] },
+        headStyles: { fillColor: [6, 182, 212], textColor: [255, 255, 255], fontStyle: 'bold' },
+        alternateRowStyles: { fillColor: [244, 250, 252] },
+        margin: { left: 14, right: 14 }
+      });
+
+      let finalY = doc.lastAutoTable.finalY + 12;
+      if (finalY > 245) { doc.addPage(); finalY = 20; }
+
+      // Blok Tanda Tangan Kanan
+      const sigX = 132;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.text('Wonosari, ........................', sigX, finalY);
+      doc.text('Guru ISMUBA', sigX, finalY + 6);
+      doc.text('........................................', sigX, finalY + 28);
+      doc.text('NBM.', sigX, finalY + 34);
+
+      doc.save('Rekapitulasi-Absensi-Keputrian-SMK-Muh-Wonosari.pdf');
+    });
+
+    /* ========================================================================
+     * TAB 2: INFOGRAFIS (Kartu Kelas + Grafik Batang Persentase)
+     * ======================================================================== */
+    const CARD_GRADIENTS = [
+      'from-cyan-400/30 via-sky-200/40 to-yellow-200/45',
+      'from-teal-400/25 via-emerald-200/35 to-amber-200/40',
+      'from-sky-400/30 via-cyan-200/35 to-lime-200/35',
+      'from-amber-300/35 via-yellow-200/45 to-cyan-200/35'
+    ];
+
+    function getFilteredInfoRecords() {
+      const f = State.infoFilter;
+      return State.allRecords.filter(r => {
+        if (f.kelas && r.kelas !== f.kelas) return false;
+        if (f.rekam && r.rekam !== f.rekam) return false;
+        if (f.status && r.status !== f.status) return false;
+        if (f.guru && r.guru_pendamping !== f.guru) return false;
+        if (f.semester && getSemesterLabelFromIso(r.tanggalIso) !== f.semester) return false;
+        if (f.hari) {
+          const dt = new Date(r.tanggalIso + 'T00:00:00');
+          if (isNaN(dt.getTime()) || DAYS_ID[dt.getDay()] !== f.hari) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderInfografis() {
+      const records = getFilteredInfoRecords();
+      const total = records.length;
+
+      // 1. Kartu Statistik per KELAS (menggunakan jumlah record / murid unik per kelas)
+      const classMap = {};
+      records.forEach(r => {
+        if (!classMap[r.kelas]) classMap[r.kelas] = new Set();
+        classMap[r.kelas].add(r.nama);
+      });
+      const classGrid = document.getElementById('classStatsGrid');
+      classGrid.innerHTML = '';
+      const classes = Object.keys(classMap).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+      if (classes.length === 0) {
+        classGrid.innerHTML = `<div class="col-span-full text-xs text-slate-500 text-center py-4">Belum ada data untuk filter ini.</div>`;
+      } else {
+        classes.forEach((cls, idx) => {
+          const count = classMap[cls].size;
+          const grad = CARD_GRADIENTS[idx % CARD_GRADIENTS.length];
+          classGrid.innerHTML += `
+            <div class="bg-gradient-to-br ${grad} border border-white/90 radius-ios-lg p-3.5 shadow-sm">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-extrabold text-slate-700 truncate">${escapeHtml(cls)}</span>
+                <svg class="w-4 h-4 text-cyan-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <div class="text-2xl font-extrabold text-slate-900">${count}</div>
+              <div class="text-[10px] font-semibold text-slate-600">Murid tercatat</div>
+            </div>
+          `;
+        });
+      }
+
+      // 2. Grafik Batang Persentase per REKAM
+      const rekamCounts = {};
+      records.forEach(r => { rekamCounts[r.rekam] = (rekamCounts[r.rekam] || 0) + 1; });
+      renderBarList('chartRekamWrap', rekamCounts, total, 'from-cyan-400 to-sky-400');
+
+      // 3. Grafik Batang Persentase per STATUS
+      const statusCounts = {};
+      records.forEach(r => { statusCounts[r.status] = (statusCounts[r.status] || 0) + 1; });
+      renderBarList('chartStatusWrap', statusCounts, total, 'from-amber-400 to-yellow-300');
+
+      // 4. Grafik Batang Persentase REKAM & STATUS
+      const rsMap = {};
+      records.forEach(r => {
+        if (!rsMap[r.rekam]) rsMap[r.rekam] = {};
+        rsMap[r.rekam][r.status] = (rsMap[r.rekam][r.status] || 0) + 1;
+      });
+      const rsWrap = document.getElementById('chartRekamStatusWrap');
+      rsWrap.innerHTML = '';
+      const rsKeys = Object.keys(rsMap);
+      if (rsKeys.length === 0) {
+        rsWrap.innerHTML = `<div class="col-span-full text-xs text-slate-500 text-center py-4">Belum ada data.</div>`;
+      } else {
+        rsKeys.forEach(rekam => {
+          const groupTotal = Object.values(rsMap[rekam]).reduce((a, b) => a + b, 0);
+          const card = document.createElement('div');
+          card.className = 'bg-white/60 border border-white/90 radius-ios-lg p-3.5';
+          const barsHtml = Object.entries(rsMap[rekam]).map(([st, cnt]) => {
+            const pct = groupTotal ? ((cnt / groupTotal) * 100).toFixed(1) : 0;
+            return `
+              <div class="mb-2 last:mb-0">
+                <div class="flex justify-between text-[11px] font-bold text-slate-700 mb-1">
+                  <span>${escapeHtml(st)}</span><span>${cnt} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200/60 rounded-full overflow-hidden">
+                  <div class="bar-fill h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-300" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          card.innerHTML = `<div class="text-xs font-extrabold text-cyan-900 mb-2.5">${escapeHtml(rekam)} (${groupTotal})</div>${barsHtml}`;
+          rsWrap.appendChild(card);
+        });
+      }
+    }
+
+    function renderBarList(elId, countsObj, total, gradClass) {
+      const wrap = document.getElementById(elId);
+      wrap.innerHTML = '';
+      const entries = Object.entries(countsObj).sort((a, b) => b[1] - a[1]);
+      if (entries.length === 0) {
+        wrap.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">Belum ada data.</div>`;
+        return;
+      }
+      entries.forEach(([label, cnt]) => {
+        const pct = total ? ((cnt / total) * 100).toFixed(1) : 0;
+        wrap.innerHTML += `
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>${escapeHtml(label)}</span>
+              <span>${cnt} <span class="text-slate-400">(${pct}%)</span></span>
+            </div>
+            <div class="w-full h-3 bg-slate-200/60 rounded-full overflow-hidden">
+              <div class="bar-fill h-full rounded-full bg-gradient-to-r ${gradClass}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    /* ========================================================================
+     * EDIT MODAL (Verifikasi Guru + PIN -> Level mahajana)
+     * ======================================================================== */
+    let cAuthGuru, cEditRekam, cEditStatus, cEditGuru;
+
+    function openEditModal(record) {
+      State.editSession = { record, authGuru: '', pinHash: '' };
+      document.getElementById('editAuthTarget').textContent = `${record.nama} (${record.kelas}) • ${record.tanggal}`;
+      cAuthGuru.setValue('');
+      document.getElementById('editAuthPin').value = '';
+      document.getElementById('editStepAuth').classList.remove('hidden');
+      document.getElementById('editStepForm').classList.add('hidden');
+      const ov = document.getElementById('editOverlay');
+      ov.classList.remove('hidden'); ov.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      const ov = document.getElementById('editOverlay');
+      ov.classList.add('hidden'); ov.classList.remove('flex');
+    }
+
+    ['btnCloseEdit', 'btnCancelEditAuth', 'btnCancelEditForm'].forEach(id => {
+      document.getElementById(id).addEventListener('click', closeEditModal);
+    });
+    document.getElementById('toggleEditPin').addEventListener('click', e => {
+      const inp = document.getElementById('editAuthPin');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      e.target.textContent = inp.type === 'password' ? 'Lihat' : 'Tutup';
+    });
+
+    document.getElementById('btnSubmitVerify').addEventListener('click', async () => {
+      const guru = cAuthGuru.getValue();
+      const pin = document.getElementById('editAuthPin').value.trim();
+      if (!guru || !pin) {
+        showNotif({ type: 'warning', title: 'Belum Lengkap', message: 'Pilih Nama Guru dan masukkan Kode PIN.' });
+        return;
+      }
+      showNotif({ type: 'loading', title: 'Memverifikasi...', message: 'Mohon tunggu sebentar', allowClose: false });
+      try {
+        const pinHash = await sha256Hex(pin + '::' + APP_SECRET);
+        const res = await callApi({ action: 'verifyMahajana', guru_pendamping: guru, pinHash });
+        if (!res.ok) {
+          showNotif({ type: 'error', title: 'Akses Ditolak', message: res.message });
+          return;
+        }
+        State.editSession.authGuru = guru;
+        State.editSession.pinHash = pinHash;
+        closeNotif();
+
+        const r = State.editSession.record;
+        document.getElementById('editFormMeta').textContent = `${r.nama} (${r.kelas}) • ID: ${r.id}`;
+        cEditRekam.setValue(r.rekam);
+        cEditStatus.setValue(r.status);
+        document.getElementById('editKeterangan').value = r.keterangan || '';
+        document.getElementById('editTanggal').value = r.tanggalIso || '';
+        cEditGuru.setValue(r.guru_pendamping);
+
+        document.getElementById('editStepAuth').classList.add('hidden');
+        document.getElementById('editStepForm').classList.remove('hidden');
+      } catch (err) {
+        showNotif({ type: 'error', title: 'Kesalahan', message: err.message });
+      }
+    });
+
+    document.getElementById('btnSaveEditChanges').addEventListener('click', async () => {
+      const r = State.editSession.record;
+      const rekam = cEditRekam.getValue();
+      const status = cEditStatus.getValue();
+      const keterangan = document.getElementById('editKeterangan').value.trim();
+      const tanggalIso = document.getElementById('editTanggal').value;
+      const guru_pendamping = cEditGuru.getValue();
+
+      if (!rekam || !status || !tanggalIso || !guru_pendamping) {
+        showNotif({ type: 'warning', title: 'Belum Lengkap', message: 'Rekam, Status, Tanggal, dan Guru Pendamping wajib diisi.' });
+        return;
+      }
+
+      showNotif({ type: 'loading', title: 'Menyimpan Perubahan...', message: 'Mohon tunggu sebentar', allowClose: false });
+      try {
+        const res = await callApi({
+          action: 'updateRekapRecord',
+          authGuru: State.editSession.authGuru,
+          pinHash: State.editSession.pinHash,
+          id: r.id,
+          nama: r.nama,
+          rekam, status, keterangan, tanggalIso, guru_pendamping
+        });
+        if (!res.ok) {
+          showNotif({ type: 'error', title: 'Gagal Mengubah Data', message: res.message });
+          return;
+        }
+        const idx = State.allRecords.findIndex(x => x.id === r.id && x.nama === r.nama);
+        if (idx !== -1 && res.updatedRecord) State.allRecords[idx] = res.updatedRecord;
+        closeEditModal();
+        renderCalendar();
+        renderRekapTable();
+        renderInfografis();
+        showNotif({ type: 'success', title: 'Berhasil Diubah', message: res.message });
+      } catch (err) {
+        showNotif({ type: 'error', title: 'Gagal Mengubah Data', message: err.message });
+      }
+    });
+
+    /* ========================================================================
+     * NOTIFIKASI, NAVIGASI TAB & BOOTSTRAP
+     * ======================================================================== */
+    function showNotif({ type = 'info', title = '', message = '', allowClose = true }) {
+      document.getElementById('notifTitle').textContent = title;
+      document.getElementById('notifMessage').textContent = message;
+      const icon = document.getElementById('notifIconWrap');
+      if (type === 'loading') {
+        icon.className = 'mx-auto w-14 h-14 radius-ios-lg bg-white/80 flex items-center justify-center mb-4';
+        icon.innerHTML = `<div class="spinner-ring"></div>`;
+      } else if (type === 'success') {
+        icon.className = 'mx-auto w-14 h-14 radius-ios-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4';
+        icon.innerHTML = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+      } else if (type === 'warning') {
+        icon.className = 'mx-auto w-14 h-14 radius-ios-lg bg-amber-100 text-amber-600 flex items-center justify-center mb-4';
+        icon.innerHTML = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>`;
+      } else {
+        icon.className = 'mx-auto w-14 h-14 radius-ios-lg bg-rose-100 text-rose-600 flex items-center justify-center mb-4';
+        icon.innerHTML = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+      }
+      document.getElementById('btnCloseNotif').classList.toggle('hidden', !allowClose);
+      const ov = document.getElementById('notifOverlay');
+      ov.classList.remove('hidden'); ov.classList.add('flex');
+    }
+    function closeNotif() {
+      const ov = document.getElementById('notifOverlay');
+      ov.classList.add('hidden'); ov.classList.remove('flex');
+    }
+    document.getElementById('btnCloseNotif').addEventListener('click', closeNotif);
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Tab Switcher
+    const tabBtnRekap = document.getElementById('tabBtnRekap');
+    const tabBtnInfo = document.getElementById('tabBtnInfo');
+    const panelRekap = document.getElementById('panelRekap');
+    const panelInfo = document.getElementById('panelInfo');
+
+    tabBtnRekap.addEventListener('click', () => {
+      panelRekap.classList.remove('hidden'); panelInfo.classList.add('hidden');
+      tabBtnRekap.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-bold transition-all duration-300 accent-ring-badge text-slate-900 shadow-sm';
+      tabBtnInfo.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900';
+    });
+    tabBtnInfo.addEventListener('click', () => {
+      panelInfo.classList.remove('hidden'); panelRekap.classList.add('hidden');
+      tabBtnInfo.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-bold transition-all duration-300 accent-ring-badge text-slate-900 shadow-sm';
+      tabBtnRekap.className = 'inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-slate-900';
+      renderInfografis();
+    });
+
+    // Calendar Controls
+    document.getElementById('btnToggleCalendar').addEventListener('click', () => {
+      State.calendar.visible = !State.calendar.visible;
+      document.getElementById('calendarWrapper').classList.toggle('hidden', !State.calendar.visible);
+      document.getElementById('filterPanelWrap').classList.toggle('lg:col-span-8', State.calendar.visible);
+      document.getElementById('filterPanelWrap').classList.toggle('lg:col-span-12', !State.calendar.visible);
+      document.getElementById('calendarToggleText').textContent = State.calendar.visible ? 'Sembunyikan Kalender' : 'Tampilkan Kalender';
+    });
+    document.getElementById('calPrevMonth').addEventListener('click', () => {
+      State.calendar.month--; if (State.calendar.month < 0) { State.calendar.month = 11; State.calendar.year--; } renderCalendar();
+    });
+    document.getElementById('calNextMonth').addEventListener('click', () => {
+      State.calendar.month++; if (State.calendar.month > 11) { State.calendar.month = 0; State.calendar.year++; } renderCalendar();
+    });
+    document.getElementById('calYearSelect').addEventListener('change', e => {
+      State.calendar.year = Number(e.target.value); renderCalendar();
+    });
+    document.getElementById('calTodayBtn').addEventListener('click', () => {
+      const now = new Date();
+      State.calendar.year = now.getFullYear(); State.calendar.month = now.getMonth();
+      State.rekapFilter.tanggalIso = getTodayISO();
+      State.pagination.page = 1;
+      saveDraftToStorage();
+      renderCalendar(); renderRekapTable();
+    });
+
+    // Sorting Table
+    document.querySelectorAll('th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (State.sort.key === key) State.sort.dir = State.sort.dir === 'asc' ? 'desc' : 'asc';
+        else { State.sort.key = key; State.sort.dir = 'asc'; }
+        renderRekapTable();
+      });
+    });
+
+    document.getElementById('pageSizeSelect').addEventListener('change', e => {
+      State.pagination.pageSize = e.target.value;
+      State.pagination.page = 1;
+      renderRekapTable();
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('todayDateLabel').textContent = new Intl.DateTimeFormat('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }).format(new Date());
+
+      loadDraftFromStorage();
+      const qs = document.getElementById('quickSearchInput');
+      qs.value = State.rekapFilter.search || '';
+      qs.addEventListener('input', e => {
+        State.rekapFilter.search = e.target.value;
+        State.pagination.page = 1;
+        saveDraftToStorage();
+        renderRekapTable();
+      });
+
+      const rfKelas = createModernCombobox(document.getElementById('rfKelas'), { placeholder: 'Semua Kelas', value: State.rekapFilter.kelas, onChange: v => { State.rekapFilter.kelas = v; State.pagination.page = 1; saveDraftToStorage(); renderRekapTable(); } });
+      const rfRekam = createModernCombobox(document.getElementById('rfRekam'), { placeholder: 'Semua Rekam', value: State.rekapFilter.rekam, onChange: v => { State.rekapFilter.rekam = v; State.pagination.page = 1; saveDraftToStorage(); renderRekapTable(); } });
+      const rfStatus = createModernCombobox(document.getElementById('rfStatus'), { placeholder: 'Semua Status', value: State.rekapFilter.status, onChange: v => { State.rekapFilter.status = v; State.pagination.page = 1; saveDraftToStorage(); renderRekapTable(); } });
+      const rfGuru = createModernCombobox(document.getElementById('rfGuru'), { placeholder: 'Semua Guru', value: State.rekapFilter.guru, onChange: v => { State.rekapFilter.guru = v; State.pagination.page = 1; saveDraftToStorage(); renderRekapTable(); } });
+      const rfSemester = createModernCombobox(document.getElementById('rfSemester'), { placeholder: 'Semua Semester', value: State.rekapFilter.semester, onChange: v => { State.rekapFilter.semester = v; State.pagination.page = 1; saveDraftToStorage(); renderRekapTable(); } });
+
+      const ifKelas = createModernCombobox(document.getElementById('ifKelas'), { placeholder: 'Semua Kelas', value: State.infoFilter.kelas, onChange: v => { State.infoFilter.kelas = v; saveDraftToStorage(); renderInfografis(); } });
+      const ifRekam = createModernCombobox(document.getElementById('ifRekam'), { placeholder: 'Semua Rekam', value: State.infoFilter.rekam, onChange: v => { State.infoFilter.rekam = v; saveDraftToStorage(); renderInfografis(); } });
+      const ifStatus = createModernCombobox(document.getElementById('ifStatus'), { placeholder: 'Semua Status', value: State.infoFilter.status, onChange: v => { State.infoFilter.status = v; saveDraftToStorage(); renderInfografis(); } });
+      const ifGuru = createModernCombobox(document.getElementById('ifGuru'), { placeholder: 'Semua Guru', value: State.infoFilter.guru, onChange: v => { State.infoFilter.guru = v; saveDraftToStorage(); renderInfografis(); } });
+      const ifHari = createModernCombobox(document.getElementById('ifHari'), { placeholder: 'Semua Hari', options: DAYS_ID, value: State.infoFilter.hari, onChange: v => { State.infoFilter.hari = v; saveDraftToStorage(); renderInfografis(); } });
+      const ifSemester = createModernCombobox(document.getElementById('ifSemester'), { placeholder: 'Semua Semester', value: State.infoFilter.semester, onChange: v => { State.infoFilter.semester = v; saveDraftToStorage(); renderInfografis(); } });
+
+      cAuthGuru = createModernCombobox(document.getElementById('editAuthGuruCombo'), { placeholder: 'Pilih atau ketik nama guru...' });
+      cEditRekam = createModernCombobox(document.getElementById('editRekamCombo'), { placeholder: 'Pilih Rekam...' });
+      cEditStatus = createModernCombobox(document.getElementById('editStatusCombo'), { placeholder: 'Pilih Status...' });
+      cEditGuru = createModernCombobox(document.getElementById('editGuruCombo'), { placeholder: 'Pilih Guru Pendamping...' });
+
+      document.getElementById('btnResetRekapFilter').addEventListener('click', () => {
+        State.rekapFilter = { search: '', kelas: '', rekam: '', status: '', guru: '', semester: '', tanggalIso: '' };
+        qs.value = '';
+        [rfKelas, rfRekam, rfStatus, rfGuru, rfSemester].forEach(c => c.setValue(''));
+        State.pagination.page = 1;
+        clearDraftStorage();
+        renderCalendar();
+        renderRekapTable();
+      });
+      document.getElementById('btnResetInfoFilter').addEventListener('click', () => {
+        State.infoFilter = { kelas: '', rekam: '', status: '', guru: '', hari: '', semester: '' };
+        [ifKelas, ifRekam, ifStatus, ifGuru, ifHari, ifSemester].forEach(c => c.setValue(''));
+        clearDraftStorage();
+        renderInfografis();
+      });
+
+      showNotif({ type: 'loading', title: 'Memuat Data Rekapitulasi', message: 'Sabar, data sedang diproses', allowClose: false });
+      try {
+        const res = await callApi({ action: 'getRekapBundle' });
+        if (!res.ok) throw new Error(res.message || 'Gagal memuat data.');
+
+        State.master = res.master || { guru: [], kelas: [], rekam: [], status: [] };
+        State.allRecords = res.records || [];
+        State.semesters = buildSemesterOptions();
+
+        [rfKelas, ifKelas].forEach(c => c.setOptions(State.master.kelas));
+        [rfRekam, ifRekam, cEditRekam].forEach(c => c.setOptions(State.master.rekam));
+        [rfStatus, ifStatus, cEditStatus].forEach(c => c.setOptions(State.master.status));
+        [rfGuru, ifGuru, cAuthGuru, cEditGuru].forEach(c => c.setOptions(State.master.guru));
+        [rfSemester, ifSemester].forEach(c => c.setOptions(State.semesters));
+
+        closeNotif();
+        renderCalendar();
+        renderRekapTable();
+        renderInfografis();
+      } catch (err) {
+        showNotif({ type: 'error', title: 'Gagal Terhubung', message: err.message });
+      }
+    });
+  </script>
+</body>
+</html>
