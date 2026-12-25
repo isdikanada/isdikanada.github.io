@@ -705,11 +705,15 @@
       State.sessionEnded = true;
       State.editSession = { record: null, authGuru: '', pinHash: '' };
       clearDraftStorage();
-      document.getElementById('sessionCountdown').textContent = 'Berakhir';
+
+      // Sembunyikan indikator sesi & tombol Akhiri Sesi
+      document.getElementById('sessionPill').classList.add('hidden');
+      document.getElementById('btnEndSession').classList.add('hidden');
+
       showNotif({
         type: 'warning',
         title: 'Sesi Berakhir',
-        message: reason + ' Muat ulang halaman untuk memulai sesi baru.'
+        message: reason + ' Anda akan diminta login ulang saat mengubah data.'
       });
     }
     setInterval(() => {
@@ -1417,6 +1421,9 @@
         State.editSession.pinHash = pinHash;
         State.sessionEnded = false;
         State.sessionDeadline = Date.now() + SESSION_TIMEOUT_MS;
+        // Tampilkan kembali indikator sesi & tombol Akhiri Sesi
+        document.getElementById('sessionPill').classList.remove('hidden');
+        document.getElementById('btnEndSession').classList.remove('hidden');
         closeNotif();
 
         const r = State.editSession.record;
