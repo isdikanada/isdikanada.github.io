@@ -17,6 +17,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
+  <!-- Lucide Icons (Tambahan untuk Navbar, MODIF NAVBAR) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
     :root {
       --ink-primary: #0f172a;
@@ -191,6 +194,11 @@
 
   <div class="ambient-canvas" aria-hidden="true"></div>
 
+  <!-- ========================================================= -->
+  <!-- WADAH NAVBAR TERPUSAT, MODIF NAVBAR (Otomatis diisi oleh navbar.js)     -->
+  <!-- ========================================================= -->
+  <div id="app-navbar" class="relative z-50"></div>
+  
   <div class="w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-10 flex-1 flex flex-col gap-4 sm:gap-5">
 
     <!-- HEADER -->
@@ -1710,5 +1718,10 @@
       }
     });
   </script>
+
+  <!-- ========================================================= -->
+  <!-- SCRIPT PUSAT MENU NAVBAR, MODIF NAVBAR                                  -->
+  <!-- ========================================================= -->
+  <script src="/navbar.js"></script>
 </body>
 </html>
