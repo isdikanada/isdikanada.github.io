@@ -30,7 +30,7 @@ const SITE_CONFIG = {
       url: "/keputrian/index.html", // Sesuaikan nama folder jika berbeda
       submenus: [
         { label: "Presensi Keputrian", url: "/keputrian/index.html" },
-        { label: "Rekapitulasi", url: "/keputrian/rekap.html" }
+        { label: "Rekapitulasi", url: "/keputrian/rekap-putri.html" }
       ]
     },
     {
