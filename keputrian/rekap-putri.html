@@ -1348,14 +1348,40 @@
     let cAuthGuru, cEditRekam, cEditStatus, cEditGuru;
 
     function openEditModal(record) {
-      State.editSession = { record, authGuru: '', pinHash: '' };
-      document.getElementById('editAuthTarget').textContent = `${record.nama} (${record.kelas}) • ${record.tanggal}`;
-      cAuthGuru.setValue('');
-      document.getElementById('editAuthPin').value = '';
-      document.getElementById('editStepAuth').classList.remove('hidden');
-      document.getElementById('editStepForm').classList.add('hidden');
+      State.editSession.record = record;
+
+      const isSessionStillValid =
+        !State.sessionEnded &&
+        Date.now() < State.sessionDeadline &&
+        Boolean(State.editSession.authGuru) &&
+        Boolean(State.editSession.pinHash);
+
       const ov = document.getElementById('editOverlay');
-      ov.classList.remove('hidden'); ov.classList.add('flex');
+
+      if (isSessionStillValid) {
+        // Sesi masih aktif: langsung buka form Ubah Data tanpa tanya Nama Guru & PIN lagi
+        document.getElementById('editFormMeta').textContent = `${record.nama} (${record.kelas}) • ID: ${record.id}`;
+        cEditRekam.setValue(record.rekam);
+        cEditStatus.setValue(record.status);
+        document.getElementById('editKeterangan').value = record.keterangan || '';
+        document.getElementById('editTanggal').value = record.tanggalIso || '';
+        cEditGuru.setValue(record.guru_pendamping);
+
+        document.getElementById('editStepAuth').classList.add('hidden');
+        document.getElementById('editStepForm').classList.remove('hidden');
+      } else {
+        // Belum login atau sesi sudah berakhir: minta verifikasi Nama Guru & PIN
+        State.editSession.authGuru = '';
+        State.editSession.pinHash = '';
+        document.getElementById('editAuthTarget').textContent = `${record.nama} (${record.kelas}) • ${record.tanggal}`;
+        cAuthGuru.setValue('');
+        document.getElementById('editAuthPin').value = '';
+        document.getElementById('editStepAuth').classList.remove('hidden');
+        document.getElementById('editStepForm').classList.add('hidden');
+      }
+
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
     }
 
     function closeEditModal() {
@@ -1389,6 +1415,8 @@
         }
         State.editSession.authGuru = guru;
         State.editSession.pinHash = pinHash;
+        State.sessionEnded = false;
+        State.sessionDeadline = Date.now() + SESSION_TIMEOUT_MS;
         closeNotif();
 
         const r = State.editSession.record;
