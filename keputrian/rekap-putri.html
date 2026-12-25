@@ -22,8 +22,8 @@
       --ink-primary: #0f172a;
       --ink-muted: #475569;
       --glass-bg: rgba(255, 255, 255, 0.74);
-      --glass-strong: rgba(255, 255, 255, 0.89);
-      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(255, 255, 255, 0.94);
       --ease-macos: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
     }
@@ -91,6 +91,23 @@
     .accent-ring-badge {
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(253, 224, 71, 0.32));
       border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* Badge tanggal bergaya feminin (soft blush-aqua-cream) */
+    .date-pill-feminine {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: linear-gradient(125deg, rgba(240, 249, 255, 0.96) 0%, rgba(255, 241, 242, 0.9) 55%, rgba(254, 249, 195, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px -4px rgba(14, 165, 233, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
     }
 
     .glass-field {
@@ -166,7 +183,6 @@
       animation: spinSmooth 0.85s linear infinite;
     }
 
-    /* Sortable Header */
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { color: #0891b2; }
   </style>
@@ -210,7 +226,7 @@
       </div>
     </header>
 
-    <!-- NAVIGASI 2 TAB + STATUS SESI -->
+    <!-- NAVIGASI 2 TAB + STATUS SESI (tersembunyi sejak awal sebelum login mahajana) -->
     <nav class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-0.5 mac-enter" style="animation-delay:0.05s;">
       <div class="inline-flex items-center p-1.5 glass-surface radius-ios-pill self-start">
         <button id="tabBtnRekap" type="button" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 radius-ios-pill text-xs sm:text-sm font-bold transition-all duration-300 accent-ring-badge text-slate-900 shadow-sm">
@@ -243,7 +259,6 @@
       <!-- BARIS ATAS: KALENDER MINI + TOGGLE + FILTER PENCARIAN -->
       <section class="glass-surface radius-ios-xl p-4 sm:p-6 flex flex-col gap-4">
 
-        <!-- Toggle Kalender & Indikator Filter Aktif -->
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2 flex-wrap">
             <button id="btnToggleCalendar" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 radius-ios-pill text-xs font-bold accent-ring-badge text-slate-800 hover:brightness-95 transition">
@@ -268,7 +283,6 @@
           </div>
         </div>
 
-        <!-- Grid Kalender Mini (Kiri) + Panel Filter (Kanan) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
           <!-- KALENDER INDONESIA MINI -->
@@ -293,13 +307,11 @@
               <span id="calHolidayHoverInfo" class="text-[10px] font-medium text-rose-600 truncate max-w-[180px]"></span>
             </div>
 
-            <!-- Singkatan Nama Hari -->
             <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-1">
               <span class="text-rose-500">Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
             </div>
             <div id="calDaysGrid" class="grid grid-cols-7 gap-1 text-center"></div>
 
-            <!-- Legenda -->
             <div class="mt-2.5 pt-2 border-t border-slate-200/50 flex items-center justify-between text-[9.5px] font-semibold text-slate-500">
               <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Ada Data</span>
               <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Libur Nasional</span>
@@ -309,7 +321,6 @@
 
           <!-- PANEL FILTER PENCARIAN -->
           <div id="filterPanelWrap" class="lg:col-span-8 flex flex-col gap-3">
-            <!-- Pencarian Cepat -->
             <div>
               <label for="quickSearchInput" class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                 <svg class="w-3.5 h-3.5 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -320,7 +331,6 @@
               </div>
             </div>
 
-            <!-- 5 Filter Combobox -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <div>
                 <label class="flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-600 mb-1">
@@ -366,7 +376,7 @@
       <!-- TABEL DATA REKAPITULASI + PAGINATION -->
       <section class="glass-surface radius-ios-xl p-4 sm:p-6">
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-separate border-spacing-y-1.5 min-w-[760px]">
+          <table class="w-full text-left border-separate border-spacing-y-1.5 min-w-[780px]">
             <thead>
               <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <th class="px-3 py-2 w-12"># NO</th>
@@ -609,15 +619,17 @@
 
   <script>
     /* ========================================================================
-     * KONFIGURASI API, KEAMANAN & AUTO-DRAFT
+     * KONFIGURASI API, KEAMANAN, AUTO-DRAFT & PERSISTENSI SESI
      * ======================================================================== */
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzueyGWP3ktnybdmY4aMdQJiHYGR38wxUsPj-Xs1Kk-fmS5Evog3t2LFFxacZp0QO1BHg/exec';
     const APP_SECRET = 'ISMUBA-SMKMUHWONOSARI-KPT-2026#SecureKey';
     const DRAFT_STORAGE_KEY = 'kpt_rekap_draft_v1';
+    const SESSION_STORAGE_KEY = 'kpt_rekap_session_v1';
     const SESSION_TIMEOUT_MS = 120 * 60 * 1000; // 120 menit
 
     const DAYS_ID = ['Ahad/Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const MONTHS_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
     const State = {
       master: { guru: [], kelas: [], rekam: [], status: [] },
@@ -632,6 +644,23 @@
       sessionDeadline: 0,
       sessionEnded: true
     };
+
+    /* Format tanggal ke "25 Des 2026" */
+    function formatTanggalCantik(isoOrDisplay) {
+      const s = String(isoOrDisplay || '').trim();
+      let d, m, y;
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (isoMatch) {
+        y = isoMatch[1]; m = Number(isoMatch[2]) - 1; d = Number(isoMatch[3]);
+      } else if (slashMatch) {
+        d = Number(slashMatch[1]); m = Number(slashMatch[2]) - 1; y = slashMatch[3];
+      } else {
+        return s || '-';
+      }
+      if (m < 0 || m > 11 || isNaN(d)) return s || '-';
+      return `${d} ${MONTHS_SHORT_ID[m]} ${y}`;
+    }
 
     /* ========================================================================
      * ENKRIPSI & API
@@ -662,7 +691,7 @@
     }
     async function callApi(payload) {
       if (!GAS_API_URL || GAS_API_URL.includes('PASTE_URL')) {
-        throw new Error('Tidak terkoneksi dengan server.');
+        throw new Error('URL Google Apps Script belum dikonfigurasi pada rekap.html.');
       }
       const res = await fetch(GAS_API_URL, {
         method: 'POST',
@@ -674,7 +703,7 @@
     }
 
     /* ========================================================================
-     * AUTO-DRAFT (< 2 KB di localStorage) & SLIDING SESSION (120 MENIT)
+     * AUTO-DRAFT (< 2 KB) & SLIDING SESSION PERSISTEN (120 MENIT)
      * ======================================================================== */
     function saveDraftToStorage() {
       try {
@@ -696,16 +725,52 @@
       try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) {}
     }
 
+    function saveSessionToStorage() {
+      try {
+        if (!State.sessionEnded && State.editSession.authGuru && State.editSession.pinHash) {
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+            authGuru: State.editSession.authGuru,
+            pinHash: State.editSession.pinHash,
+            sessionDeadline: State.sessionDeadline
+          }));
+        }
+      } catch (e) {}
+    }
+    function restoreSessionFromStorage() {
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved.authGuru && saved.pinHash && saved.sessionDeadline > Date.now()) {
+          State.editSession.authGuru = saved.authGuru;
+          State.editSession.pinHash = saved.pinHash;
+          State.sessionDeadline = saved.sessionDeadline;
+          State.sessionEnded = false;
+          document.getElementById('sessionPill').classList.remove('hidden');
+          document.getElementById('btnEndSession').classList.remove('hidden');
+        } else {
+          clearSessionStorage();
+        }
+      } catch (e) {
+        clearSessionStorage();
+      }
+    }
+    function clearSessionStorage() {
+      try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+    }
+
     function resetIdleTimer() {
       if (State.sessionEnded) return;
       State.sessionDeadline = Date.now() + SESSION_TIMEOUT_MS;
+      saveSessionToStorage();
     }
     function endSessionNow(reason = 'Sesi telah diakhiri.') {
       State.sessionEnded = true;
+      State.sessionDeadline = 0;
       State.editSession = { record: null, authGuru: '', pinHash: '' };
       clearDraftStorage();
+      clearSessionStorage();
 
-      // Sembunyikan indikator sesi & tombol Akhiri Sesi
       document.getElementById('sessionPill').classList.add('hidden');
       document.getElementById('btnEndSession').classList.add('hidden');
 
@@ -849,7 +914,7 @@
     }
 
     /* ========================================================================
-     * HARI LIBUR NASIONAL INDONESIA (Otomatis untuk setiap tahun)
+     * HARI LIBUR NASIONAL INDONESIA
      * ======================================================================== */
     function getIndonesiaHolidays(year) {
       const h = {
@@ -859,7 +924,6 @@
         [`${year}-08-17`]: 'HUT Kemerdekaan RI',
         [`${year}-12-25`]: 'Hari Raya Natal'
       };
-      // Hari libur nasional tetap & hari raya keagamaan aktual 2025-2027
       const dynamicByYear = {
         2025: {
           '2025-01-27': 'Isra Mikraj', '2025-01-29': 'Tahun Baru Imlek', '2025-03-29': 'Hari Suci Nyepi',
@@ -921,7 +985,7 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.title = holidays[iso] || (hasData ? 'Ada data tersimpan' : iso);
+        btn.title = holidays[iso] || (hasData ? 'Ada data tersimpan' : formatTanggalCantik(iso));
         btn.className = `relative h-7 rounded-lg text-[11px] font-semibold flex flex-col items-center justify-center transition ${
           isSelected
             ? 'bg-amber-300 text-slate-900 font-extrabold shadow-sm'
@@ -952,8 +1016,7 @@
     }
 
     /* ========================================================================
-     * HELPER SEMESTER (Otomatis dari kolom H = tanggal)
-     * Semester 2-YYYY (Jan-Jun), Semester 1-YYYY (Jul-Des)
+     * SEMESTER HELPER
      * ======================================================================== */
     function getSemesterLabelFromIso(iso) {
       const m = String(iso || '').match(/^(\d{4})-(\d{2})-/);
@@ -964,7 +1027,6 @@
         ? `Semester 2-${yr} (Januari ${yr}-Juni ${yr})`
         : `Semester 1-${yr} (Juli ${yr}-Desember ${yr})`;
     }
-
     function buildSemesterOptions() {
       const set = new Set();
       const curY = new Date().getFullYear();
@@ -1036,6 +1098,7 @@
       } else {
         empty.classList.add('hidden');
         pageItems.forEach((r, idx) => {
+          const tglCantik = formatTanggalCantik(r.tanggalIso || r.tanggal);
           const tr = document.createElement('tr');
           tr.className = 'bg-white/65 hover:bg-white/95 transition text-xs sm:text-sm';
           tr.innerHTML = `
@@ -1045,7 +1108,14 @@
             <td class="px-3 py-2.5 border-y border-white/90"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-50 text-cyan-800 border border-cyan-100">${escapeHtml(r.rekam)}</span></td>
             <td class="px-3 py-2.5 border-y border-white/90"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70">${escapeHtml(r.status)}</span></td>
             <td class="px-3 py-2.5 text-slate-600 border-y border-white/90">${escapeHtml(r.keterangan || '-')}</td>
-            <td class="px-3 py-2.5 font-semibold text-slate-700 border-y border-white/90 whitespace-nowrap">${escapeHtml(r.tanggal)}</td>
+            <td class="px-3 py-2.5 border-y border-white/90">
+              <span class="date-pill-feminine">
+                <svg class="w-3 h-3 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="4" width="18" height="18" rx="4"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>${escapeHtml(tglCantik)}</span>
+              </span>
+            </td>
             <td class="px-3 py-2.5 text-center rounded-r-xl border-y border-r border-white/90">
               <div class="inline-flex items-center gap-1.5">
                 <button type="button" class="btn-detail w-8 h-8 radius-ios-pill bg-cyan-50 hover:bg-cyan-100 text-cyan-800 inline-flex items-center justify-center transition" title="Detail">
@@ -1063,7 +1133,6 @@
         });
       }
 
-      // Info & Tombol Pagination
       const from = total === 0 ? 0 : start + 1;
       const to = Math.min(start + size, total);
       document.getElementById('paginationInfo').textContent = `Menampilkan ${from}–${to} dari ${total} data`;
@@ -1095,19 +1164,16 @@
     }
 
     /* ========================================================================
-     * MODAL DETAIL (Berdasarkan ID + Nama, berdasar kategori/rumpun)
+     * MODAL DETAIL (Berdasarkan ID + Nama)
      * ======================================================================== */
     function openDetailModal(id, nama) {
       const rec = State.allRecords.find(r => r.id === id && r.nama === nama);
       if (!rec) return;
 
-      // Hitung akumulasi setiap STATUS (dari sheet STATUS) milik murid ini
       const studentRecords = State.allRecords.filter(r => r.nama.toLowerCase() === rec.nama.toLowerCase() && r.kelas === rec.kelas);
       const statusCounts = {};
       State.master.status.forEach(s => { statusCounts[s] = 0; });
-      studentRecords.forEach(r => {
-        statusCounts[r.status] = (statusCounts[r.status] || 0) + 1;
-      });
+      studentRecords.forEach(r => { statusCounts[r.status] = (statusCounts[r.status] || 0) + 1; });
 
       const statusRowsHtml = Object.entries(statusCounts).map(([st, cnt]) => `
         <div class="flex items-center justify-between bg-white/75 rounded-xl px-3 py-2 border border-white">
@@ -1141,9 +1207,9 @@
 
         <div class="bg-white/60 border border-white/90 radius-ios-lg p-3.5">
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-700 mb-2">Administrasi</p>
-          <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="grid grid-cols-2 gap-2 text-xs items-center">
             <div><span class="text-slate-400 block">Guru Pendamping</span><strong class="text-slate-900">${escapeHtml(rec.guru_pendamping)}</strong></div>
-            <div><span class="text-slate-400 block">Tanggal</span><strong class="text-slate-900">${escapeHtml(rec.tanggal)}</strong></div>
+            <div><span class="text-slate-400 block mb-1">Tanggal</span><span class="date-pill-feminine">${escapeHtml(formatTanggalCantik(rec.tanggalIso || rec.tanggal))}</span></div>
           </div>
         </div>
       `;
@@ -1160,7 +1226,7 @@
     });
 
     /* ========================================================================
-     * EKSPOR PDF PROFESIONAL (Data sesuai filter + kolom TTD Guru ISMUBA & NBM)
+     * EKSPOR PDF PROFESIONAL
      * ======================================================================== */
     document.getElementById('btnExportPdf').addEventListener('click', () => {
       const data = getFilteredRekapRecords();
@@ -1172,7 +1238,6 @@
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
-      // Header Dokumen
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(14);
       doc.text('REKAPITULASI ABSENSI KEPUTRIAN', 105, 16, { align: 'center' });
@@ -1190,7 +1255,7 @@
         r.rekam,
         r.status,
         r.keterangan || '-',
-        r.tanggal
+        formatTanggalCantik(r.tanggalIso || r.tanggal)
       ]);
 
       doc.autoTable({
@@ -1206,7 +1271,6 @@
       let finalY = doc.lastAutoTable.finalY + 12;
       if (finalY > 245) { doc.addPage(); finalY = 20; }
 
-      // Blok Tanda Tangan Kanan
       const sigX = 132;
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
@@ -1219,7 +1283,7 @@
     });
 
     /* ========================================================================
-     * TAB 2: INFOGRAFIS (Kartu Kelas + Grafik Batang Persentase)
+     * TAB 2: INFOGRAFIS
      * ======================================================================== */
     const CARD_GRADIENTS = [
       'from-cyan-400/30 via-sky-200/40 to-yellow-200/45',
@@ -1248,7 +1312,6 @@
       const records = getFilteredInfoRecords();
       const total = records.length;
 
-      // 1. Kartu Statistik per KELAS (menggunakan jumlah record / murid unik per kelas)
       const classMap = {};
       records.forEach(r => {
         if (!classMap[r.kelas]) classMap[r.kelas] = new Set();
@@ -1276,17 +1339,14 @@
         });
       }
 
-      // 2. Grafik Batang Persentase per REKAM
       const rekamCounts = {};
       records.forEach(r => { rekamCounts[r.rekam] = (rekamCounts[r.rekam] || 0) + 1; });
       renderBarList('chartRekamWrap', rekamCounts, total, 'from-cyan-400 to-sky-400');
 
-      // 3. Grafik Batang Persentase per STATUS
       const statusCounts = {};
       records.forEach(r => { statusCounts[r.status] = (statusCounts[r.status] || 0) + 1; });
       renderBarList('chartStatusWrap', statusCounts, total, 'from-amber-400 to-yellow-300');
 
-      // 4. Grafik Batang Persentase REKAM & STATUS
       const rsMap = {};
       records.forEach(r => {
         if (!rsMap[r.rekam]) rsMap[r.rekam] = {};
@@ -1346,7 +1406,7 @@
     }
 
     /* ========================================================================
-     * EDIT MODAL (Verifikasi Guru + PIN -> Level mahajana)
+     * EDIT MODAL (Verifikasi Guru + PIN -> Level mahajana + auto-bypass sesi)
      * ======================================================================== */
     let cAuthGuru, cEditRekam, cEditStatus, cEditGuru;
 
@@ -1362,7 +1422,6 @@
       const ov = document.getElementById('editOverlay');
 
       if (isSessionStillValid) {
-        // Sesi masih aktif: langsung buka form Ubah Data tanpa tanya Nama Guru & PIN lagi
         document.getElementById('editFormMeta').textContent = `${record.nama} (${record.kelas}) • ID: ${record.id}`;
         cEditRekam.setValue(record.rekam);
         cEditStatus.setValue(record.status);
@@ -1373,18 +1432,16 @@
         document.getElementById('editStepAuth').classList.add('hidden');
         document.getElementById('editStepForm').classList.remove('hidden');
       } else {
-        // Belum login atau sesi sudah berakhir: minta verifikasi Nama Guru & PIN
         State.editSession.authGuru = '';
         State.editSession.pinHash = '';
-        document.getElementById('editAuthTarget').textContent = `${record.nama} (${record.kelas}) • ${record.tanggal}`;
+        document.getElementById('editAuthTarget').textContent = `${record.nama} (${record.kelas}) • ${formatTanggalCantik(record.tanggalIso || record.tanggal)}`;
         cAuthGuru.setValue('');
         document.getElementById('editAuthPin').value = '';
         document.getElementById('editStepAuth').classList.remove('hidden');
         document.getElementById('editStepForm').classList.add('hidden');
       }
 
-      ov.classList.remove('hidden');
-      ov.classList.add('flex');
+      ov.classList.remove('hidden'); ov.classList.add('flex');
     }
 
     function closeEditModal() {
@@ -1420,6 +1477,7 @@
         State.editSession.pinHash = pinHash;
         State.sessionEnded = false;
         State.sessionDeadline = Date.now() + SESSION_TIMEOUT_MS;
+        saveSessionToStorage();
         document.getElementById('sessionPill').classList.remove('hidden');
         document.getElementById('btnEndSession').classList.remove('hidden');
         closeNotif();
@@ -1516,7 +1574,6 @@
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    // Tab Switcher
     const tabBtnRekap = document.getElementById('tabBtnRekap');
     const tabBtnInfo = document.getElementById('tabBtnInfo');
     const panelRekap = document.getElementById('panelRekap');
@@ -1534,7 +1591,6 @@
       renderInfografis();
     });
 
-    // Calendar Controls
     document.getElementById('btnToggleCalendar').addEventListener('click', () => {
       State.calendar.visible = !State.calendar.visible;
       document.getElementById('calendarWrapper').classList.toggle('hidden', !State.calendar.visible);
@@ -1560,7 +1616,6 @@
       renderCalendar(); renderRekapTable();
     });
 
-    // Sorting Table
     document.querySelectorAll('th.sortable').forEach(th => {
       th.addEventListener('click', () => {
         const key = th.dataset.sort;
@@ -1582,6 +1637,8 @@
       }).format(new Date());
 
       loadDraftFromStorage();
+      restoreSessionFromStorage();
+
       const qs = document.getElementById('quickSearchInput');
       qs.value = State.rekapFilter.search || '';
       qs.addEventListener('input', e => {
