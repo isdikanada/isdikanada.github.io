@@ -29,8 +29,8 @@ const SITE_CONFIG = {
       icon: "sparkles",
       url: "/keputrian/index.html", // Sesuaikan nama folder jika berbeda
       submenus: [
-        { label: "Presensi Keputrian", url: "/keputrian/index.html" },
-        { label: "Rekapitulasi", url: "/keputrian/rekap-putri.html" }
+        { label: "Absensi Keputrian", url: "/keputrian/index.html" },
+        { label: "Rekap Absensi", url: "/keputrian/rekap-putri.html" }
       ]
     },
     {
